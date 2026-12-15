@@ -40,6 +40,8 @@ jobs:
   build-and-deploy:
     name: Deploy to prod
     runs-on: ubuntu-latest
+    # One deploy at a time, so an older one cannot finish last
+    concurrency: deploy
     needs: check
     if: github.event_name == 'push'
     environment: production
