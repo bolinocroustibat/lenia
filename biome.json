@@ -1,5 +1,4 @@
 {
-	"root": false,
 	"files": {
 		"includes": ["**", "!dist", "!scripts/222.json"]
 	},
