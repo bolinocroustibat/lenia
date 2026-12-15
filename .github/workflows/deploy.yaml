@@ -8,53 +8,22 @@ on:
       - "*"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  bump-version:
-    name: Bump version to ${{ github.ref_name }}
-    if: startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Bump version in package.json to ${{ github.ref_name }}
-        run: sed -E -i 's/"version":[[:space:]]"[0-9]+.[0-9]+.[0-9]+"/"version":\ "${{ github.ref_name }}"/g' ./package.json
-
-      - name: Commit and push updated package.json
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          branch: main
-          commit_message: "chore: bump version to ${{ github.ref_name }}"
-          commit_user_name: Adrien Carpentier
-          commit_user_email: me@adriencarpentier.com
-          commit_author: Adrien Carpentier <me@adriencarpentier.com>
-
   build-and-deploy:
     name: Deploy to prod
-    # Skip the follow-up main push from bump-version to avoid a double deploy on tags.
-    if: |
-      always() &&
-      (needs.bump-version.result == 'success' || needs.bump-version.result == 'skipped') &&
-      !(github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'chore: bump version'))
     runs-on: ubuntu-latest
     environment: production
-    needs: bump-version
     env:
       VITE_SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
       VITE_ENVIRONMENT: "production"
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          # After a tag bump, deploy the updated main; otherwise the pushed commit.
-          ref: ${{ startsWith(github.ref, 'refs/tags/') && 'main' || github.sha }}
+        uses: actions/checkout@v7
 
       - name: Cache Bun dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: ${{ runner.os }}-bun-${{ hashFiles('**/bun.lock') }}
@@ -74,7 +43,7 @@ jobs:
         run: bun run build
 
       - name: Setup SSH key
-        uses: webfactory/ssh-agent@v0.9.1
+        uses: webfactory/ssh-agent@v0.10.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
@@ -85,7 +54,7 @@ jobs:
         run: rsync -avz --exclude '.git' --chown=github:www-data --chmod=Dg=rwx,Fg=rwx ./dist/* ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SERVER_PATH_PROD }} # We set directory (D) and files (F) permission for group www-data to rwx so that the same users can overwrite later
 
       - name: Relaunch nginx on server
-        uses: appleboy/ssh-action@master
+        uses: appleboy/ssh-action@v1.2.5
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
