@@ -1,8 +1,29 @@
 # Lenia
 
-Standalone TypeScript / WebGL2 project for a future Lenia simulation. It is not wired into the cellular automata app next to it.
+A GPU Lenia simulation in the browser, written in TypeScript and WebGL2.
 
-`biome.json` sets `"root": false` so the formatter can live inside that app. Delete the field if you move this folder into its own repository.
+## What is Lenia?
+
+[Lenia](https://chakazul.github.io/lenia.html) is a family of continuous cellular automata created by Bert Chan, generalizing Conway's Game of Life. Where Life uses binary cells, an 8-cell neighbourhood and discrete generations, Lenia makes everything continuous:
+
+- each cell holds a real value between 0 and 1;
+- the neighbourhood is a smooth ring-shaped kernel of radius R;
+- time advances in small steps dt.
+
+Each step convolves the field with the kernel, then feeds the result through a bell-shaped growth function (centre μ, width σ):
+
+    A ← clip(A + dt · G(K ∗ A), 0, 1)
+
+With the right parameters, stable self-organizing patterns emerge: "creatures" that glide, rotate, pulse or replicate, and look strikingly like microorganisms.
+
+## Features
+
+- The whole field runs on the GPU, in float textures updated with a ping-pong step.
+- One-channel creatures: Orbium, Circium, Hydrogeminium natans and more.
+- Multi-channel rules, where up to three channels (R, G, B) interact through several kernels:
+  - three-channel Aquarium creatures (replicator, swarm);
+  - two-channel solitons, decoded from Bert Chan's published dataset.
+- Live controls (Tweakpane): μ, σ, dt, kernel radius, resolution, speed, pause/play, reset to empty or random cells.
 
 ## Run
 
