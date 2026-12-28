@@ -19,12 +19,7 @@ import {
 	REINTEGRATION_RADIUS,
 	STAMP_FRAG,
 } from "./flowGlsl"
-import {
-	createRng,
-	type FlowWorld,
-	MAX_FLOW_KERNELS,
-	packFlowKernels,
-} from "./genome"
+import { type FlowWorld, MAX_FLOW_KERNELS, packFlowKernels } from "./genome"
 import { seedWorld } from "./seed"
 import type { Simulation, Stir } from "./simulation"
 
@@ -186,10 +181,8 @@ export class FlowSimulation implements Simulation {
 		this.world = world
 	}
 
-	/** Scatter fresh matter, drawn from the world's seed. */
-	seed(): void {
-		const world = this.requireWorld()
-		const rng = createRng(world.seed ^ 0x9e3779b9)
+	/** Scatter fresh matter, drawn from `rng` (the world's seed). */
+	seed(rng: () => number): void {
 		this.requireField().upload(seedWorld(this.width, this.height, rng))
 	}
 

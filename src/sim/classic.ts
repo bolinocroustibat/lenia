@@ -122,21 +122,13 @@ export class ClassicSimulation implements Simulation {
 	}
 
 	/**
-	 * A blank field with one copy of the creature, placed and turned at
-	 * random. One only: when two of these collide, they flood the field.
+	 * A blank field with one copy of the creature, placed and turned by
+	 * `rng`. One only: when two of these collide, they flood the field.
 	 */
-	seed(): void {
+	seed(rng: () => number): void {
 		const creature = this.requireCreature()
 		const field = new Float32Array(fieldLength(this.width, this.height))
-		stamp(
-			field,
-			this.width,
-			this.height,
-			creature.cells,
-			CHANNEL,
-			Math.random() * this.width,
-			Math.random() * this.height,
-		)
+		stamp(field, this.width, this.height, creature.cells, CHANNEL, rng)
 		this.requireField().upload(field)
 		let mass = 0
 		for (let index = CHANNEL; index < field.length; index += 4) {
@@ -255,7 +247,7 @@ export class ClassicSimulation implements Simulation {
 }
 
 /**
- * Write one copy of a pattern centered on (centerX, centerY), in one of the eight
+ * Write one copy of a pattern at a place drawn from `rng`, in one of the eight
  * orientations (quarter turns, mirrored or not). The kernel is round, so
  * every orientation lives the same way.
  */
@@ -265,13 +257,14 @@ function stamp(
 	height: number,
 	cells: readonly string[],
 	channel: number,
-	centerX: number,
-	centerY: number,
+	rng: () => number,
 ): void {
+	const centerX = Math.floor(rng() * width)
+	const centerY = Math.floor(rng() * height)
 	const rows = cells.length
 	const columns = (cells[0]?.length ?? 0) / 2
-	const turns = Math.floor(Math.random() * 4)
-	const mirror = Math.random() < 0.5
+	const turns = Math.floor(rng() * 4)
+	const mirror = rng() < 0.5
 	for (let y = 0; y < rows; y++) {
 		for (let x = 0; x < columns; x++) {
 			const value = patternCell(cells, x, y)
@@ -280,8 +273,8 @@ function stamp(
 			let u = (mirror ? columns - 1 - x : x) - Math.floor(columns / 2)
 			let v = y - Math.floor(rows / 2)
 			for (let turn = 0; turn < turns; turn++) [u, v] = [-v, u]
-			const fieldX = (((Math.floor(centerX) + u) % width) + width) % width
-			const fieldY = (((Math.floor(centerY) + v) % height) + height) % height
+			const fieldX = (((centerX + u) % width) + width) % width
+			const fieldY = (((centerY + v) % height) + height) % height
 			const index = (fieldY * width + fieldX) * 4 + channel
 			field[index] = Math.max(field[index] ?? 0, value)
 		}

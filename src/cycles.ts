@@ -28,7 +28,7 @@ export interface Season {
 /** The loop, in order. Each season holds, then fades into the next. */
 export const SEASONS: readonly Season[] = [
 	{
-		// Awake: the world as its seed made it.
+		// Awake: the world as its rule made it.
 		name: "Éveil",
 		tempo: 1,
 		density: 1,

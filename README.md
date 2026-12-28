@@ -12,7 +12,7 @@ This page runs **Flow Lenia** (Plantec, Chan et al., 2022). Classic Lenia create
 
 ## Experience
 
-- **Worlds**: eleven hand-picked worlds. Ten are Flow Lenia worlds (Plancton, Méduses, Corail, Essaim, Cristaux…), each fully defined by one integer seed. The eleventh, _Nageuse_, runs classic Lenia: a single Hydrogeminium natans from Bert Chan's catalog, swimming alone. When a world appears, its name comes with a short text, in French or English after the browser's language, on what forms and which rule makes it. Names and texts live in `src/worlds.json`. The URL keeps the world (`#monde=corail`, or `#seed=123` for a random one), so it can be shared.
+- **Worlds**: eleven hand-picked worlds. Ten are Flow Lenia worlds (Plankton, Jellyfish, Coral, Swarm, Crystals…), each fully defined by one integer, its rule number. The eleventh, _Swimmer_, runs classic Lenia: a single Hydrogeminium natans from Bert Chan's catalog, swimming alone. When a world appears, its name comes with a short text, in the browser's language (French or English; `&lang=en` in the URL forces one), on what forms and which rule makes it. Names and texts live in `src/worlds.json`. Each world starts from matter scattered by a second number, the seed, drawn at random on each visit. The URL keeps both (`#world=coral&seed=48213`, or `#rule=123&seed=48213` for a random rule), so a world and its start can be shared.
 - **Look**: _Phosphore_, the green glow and afterglow of an old cathode-ray screen. The three kinds of matter are three greens, from deep to almost white.
 - **Seasons**: over about seven minutes, the world goes through four moods in a loop: _Éveil_, _Fièvre_ (fast, spread out, burning), _Reflux_ (slower, matter gathers into tight bodies) and _Veille_ (almost still, dim, long afterglow). The light also breathes slowly. Seasons only move while the world runs.
 - **Touch**: click or tap to sow a blob of matter. Drag to stir; stirring moves matter without adding any.
@@ -23,7 +23,8 @@ This page runs **Flow Lenia** (Plantec, Chan et al., 2022). Classic Lenia create
 | ------- | -------------------------- |
 | `Space` | pause / play               |
 | `N`     | next curated world         |
-| `R`     | a random, never-seen world |
+| `R`     | a random, never-seen rule  |
+| `G`     | same world, new seed       |
 | `H`     | hide the panel             |
 | `S`     | save a PNG                 |
 

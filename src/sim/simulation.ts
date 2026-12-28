@@ -23,8 +23,8 @@ export interface Simulation {
 	readonly linearSampler: WebGLSampler
 	/** Replace the grids. An existing field is stretched into the new size. */
 	resize(width: number, height: number): void
-	/** Fresh matter for the loaded world. */
-	seed(): void
+	/** Fresh matter for the loaded world, drawn from `rng` (the world's seed). */
+	seed(rng: () => number): void
 	/** Add a blob of matter around (x, y), in cells. */
 	sow(x: number, y: number, radius: number, amount: readonly number[]): void
 	step(stir: Stir | undefined): void

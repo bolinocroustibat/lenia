@@ -1,7 +1,8 @@
 /**
- * A Flow Lenia world is fully described by one integer seed.
- * The seed drives a small PRNG that draws every kernel, following the
- * parameter ranges of Plantec et al., "Flow Lenia" (2022).
+ * A Flow Lenia rule is fully described by one integer, its rule number.
+ * The number drives a small PRNG that draws every kernel, following the
+ * parameter ranges of Plantec et al., "Flow Lenia" (2022). The matter a
+ * world starts from comes from another number, its seed (see seed.ts).
  */
 
 /** Field channels (red, green, blue): three kinds of matter. */
@@ -42,7 +43,8 @@ export interface FlowKernel {
 }
 
 export interface FlowWorld {
-	seed: number
+	/** Rule number the kernels were drawn from. */
+	rule: number
 	kernels: readonly FlowKernel[]
 	/** Density above which matter mostly spreads instead of climbing affinity. */
 	theta: number
@@ -60,7 +62,7 @@ export function createRng(seed: number): () => number {
 	}
 }
 
-/** A fresh seed that fits in a URL. */
+/** A fresh rule number or seed that fits in a URL. */
 export function randomSeed(): number {
 	return Math.floor(Math.random() * 1_000_000_000)
 }
@@ -73,8 +75,8 @@ function uniform(rng: () => number, min: number, max: number): number {
  * Three self kernels per channel, then one kernel for each ordered pair of
  * different channels: 9 + 6 = 15 kernels.
  */
-export function generateWorld(seed: number): FlowWorld {
-	const rng = createRng(seed)
+export function generateWorld(rule: number): FlowWorld {
+	const rng = createRng(rule)
 	const links: [number, number][] = []
 	for (let channel = 0; channel < CHANNELS; channel++) {
 		for (let copy = 0; copy < 3; copy++) links.push([channel, channel])
@@ -108,7 +110,7 @@ export function generateWorld(seed: number): FlowWorld {
 	// shader can loop over a tight footprint per layer. Order does not change
 	// the rule: affinity is a sum.
 	kernels.sort((a, b) => b.radius - a.radius)
-	return { seed, kernels, theta: 1 }
+	return { rule, kernels, theta: 1 }
 }
 
 /** Cells from the center to the last nonzero weight. */

@@ -10,18 +10,25 @@ import { Renderer } from "./render/display"
 import { type Ambiance, ambianceUniforms, PHOSPHORE } from "./render/palettes"
 import { ClassicSimulation } from "./sim/classic"
 import { FlowSimulation, gridSizeForCanvas } from "./sim/flow"
-import { generateWorld, KERNEL_SCALE, randomSeed } from "./sim/genome"
+import {
+	createRng,
+	generateWorld,
+	KERNEL_SCALE,
+	randomSeed,
+} from "./sim/genome"
 import type { Simulation, Stir } from "./sim/simulation"
 import {
+	languageFromHash,
 	localize,
 	pickLanguage,
 	sameWorld,
+	seedFromHash,
 	WORLDS,
 	type World,
 	WorldDeck,
 	worldCode,
 	worldFromHash,
-	worldFromSeed,
+	worldFromRule,
 	worldHash,
 } from "./sim/worlds"
 import { mountControls } from "./ui/controls"
@@ -60,7 +67,9 @@ function start(): void {
 		return
 	}
 
-	const language = pickLanguage(navigator.languages)
+	/** A language the URL asks for; it then stays in the URL. */
+	const askedLanguage = languageFromHash(window.location.hash)
+	const language = askedLanguage ?? pickLanguage(navigator.languages)
 	document.documentElement.lang = language
 	const params = createArtParams()
 	const flow = new FlowSimulation(gl)
@@ -74,8 +83,12 @@ function start(): void {
 	const pointer = new PointerInput(canvas)
 	const overlay = new Overlay()
 	let world: World | undefined
+	/** Seed of the matter the world started from. */
+	let seed = 0
 	let pendingWorld: World | undefined =
 		worldFromHash(window.location.hash) ?? deck.next()
+	/** Seed for the next load; a fresh one is drawn when unset. */
+	let pendingSeed = seedFromHash(window.location.hash)
 	let sown = 0
 	let stepCredit = 0
 	let budget = 1
@@ -93,25 +106,36 @@ function start(): void {
 		},
 	})
 
-	function loadWorld(next: World): void {
+	/** Load a world: its rule, then fresh matter from `nextSeed`. */
+	function loadWorld(next: World, nextSeed: number): void {
 		world = next
 		if (next.rule.engine === "flow") {
-			flow.setWorld(generateWorld(next.rule.seed))
+			flow.setWorld(generateWorld(next.rule.rule))
 			sim = flow
 		} else {
 			classic.setCreature(next.rule.creature)
 			sim = classic
 		}
 		syncSizes()
-		sim.seed()
+		sowSeed(nextSeed)
 		renderer.clearTrails()
 		stepCredit = 0
-		history.replaceState(null, "", worldHash(next))
 		overlay.showTitle(
 			localize(next.name, language),
-			worldCode(next),
+			worldCode(next, language),
 			localize(next.text, language),
 		)
+	}
+
+	/** Fresh matter from `nextSeed`, kept in the URL so this start can be shared. */
+	function sowSeed(nextSeed: number): void {
+		seed = nextSeed
+		sim.seed(createRng(seed))
+		if (!world) return
+		// Only a language the URL asked for stays in it: a shared link should
+		// not force the sharer's browser language on whoever opens it.
+		const lang = askedLanguage ? `&lang=${askedLanguage}` : ""
+		history.replaceState(null, "", `${worldHash(world, seed)}${lang}`)
 	}
 
 	function syncSizes(): boolean {
@@ -146,8 +170,9 @@ function start(): void {
 		lastTime = now
 		if (!syncSizes()) return
 		if (pendingWorld) {
-			loadWorld(pendingWorld)
+			loadWorld(pendingWorld, pendingSeed ?? randomSeed())
 			pendingWorld = undefined
+			pendingSeed = undefined
 		}
 
 		// Seasons: they move only while the world lives.
@@ -199,7 +224,7 @@ function start(): void {
 			healthClock += elapsed
 			if (healthClock > HEALTH_CHECK_S) {
 				healthClock = 0
-				if (sim.needsReseed?.()) sim.seed()
+				if (sim.needsReseed?.()) sowSeed(randomSeed())
 			}
 		}
 
@@ -220,7 +245,7 @@ function start(): void {
 				if (!blob) return
 				const link = document.createElement("a")
 				link.href = URL.createObjectURL(blob)
-				link.download = `lenia-${world?.id ?? "monde"}.png`
+				link.download = `lenia-${world?.id ?? "world"}.png`
 				link.click()
 				URL.revokeObjectURL(link.href)
 			})
@@ -237,13 +262,22 @@ function start(): void {
 		} else if (key === "n") {
 			pendingWorld = deck.next()
 		} else if (key === "r") {
-			pendingWorld = worldFromSeed(randomSeed())
+			pendingWorld = worldFromRule(randomSeed())
+		} else if (key === "g") {
+			// Same world, other starting matter.
+			if (world) pendingWorld = world
 		} else if (key === "h") {
 			overlay.toggleHidden()
 		} else if (key === "s") {
 			screenshotRequested = true
 		} else if (key === "l") {
-			if (world) console.info(localize(world.name, language), worldCode(world))
+			if (world) {
+				console.info(
+					localize(world.name, language),
+					worldCode(world, language),
+					`seed ${seed}`,
+				)
+			}
 		} else if (key === "m") {
 			console.info("mass", sim.mass())
 		} else {
@@ -253,21 +287,26 @@ function start(): void {
 	}
 	window.addEventListener("keydown", onKey)
 
-	// A pasted link to another world, in an open tab.
+	// A pasted link to another world or another start, in an open tab.
 	function onHash(): void {
 		const next = worldFromHash(window.location.hash)
-		if (next && !(world && sameWorld(next, world))) pendingWorld = next
+		const nextSeed = seedFromHash(window.location.hash)
+		if (!next) return
+		if (world && sameWorld(next, world) && nextSeed === seed) return
+		pendingWorld = next
+		pendingSeed = nextSeed
 	}
 	window.addEventListener("hashchange", onHash)
 
 	if (import.meta.env.DEV) {
 		Object.assign(window, {
 			lenia: {
-				load: (next: number | string) => {
+				load: (next: number | string, nextSeed?: number) => {
 					pendingWorld =
 						typeof next === "number"
-							? worldFromSeed(next)
+							? worldFromRule(next)
 							: WORLDS.find((entry) => entry.id === next)
+					pendingSeed = nextSeed
 				},
 				steps: (count: number) => {
 					for (let i = 0; i < count; i++) sim.step(undefined)

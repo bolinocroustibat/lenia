@@ -1,5 +1,12 @@
 {
-	"languages": ["fr", "en"],
+	"languages": [
+		"fr",
+		"en"
+	],
+	"ruleLabel": {
+		"fr": "règle",
+		"en": "rule"
+	},
 	"unknown": {
 		"name": {
 			"fr": "Monde inconnu",
@@ -12,9 +19,9 @@
 	},
 	"worlds": [
 		{
-			"id": "plancton",
+			"id": "plankton",
 			"engine": "flow",
-			"seed": 1,
+			"rule": 1,
 			"name": {
 				"fr": "Plancton",
 				"en": "Plankton"
@@ -25,9 +32,9 @@
 			}
 		},
 		{
-			"id": "meduses",
+			"id": "jellyfish",
 			"engine": "flow",
-			"seed": 2,
+			"rule": 2,
 			"name": {
 				"fr": "Méduses",
 				"en": "Jellyfish"
@@ -38,9 +45,9 @@
 			}
 		},
 		{
-			"id": "mitose",
+			"id": "mitosis",
 			"engine": "flow",
-			"seed": 8,
+			"rule": 8,
 			"name": {
 				"fr": "Mitose",
 				"en": "Mitosis"
@@ -51,9 +58,9 @@
 			}
 		},
 		{
-			"id": "algues",
+			"id": "seaweed",
 			"engine": "flow",
-			"seed": 10,
+			"rule": 10,
 			"name": {
 				"fr": "Algues",
 				"en": "Seaweed"
@@ -64,9 +71,9 @@
 			}
 		},
 		{
-			"id": "corail",
+			"id": "coral",
 			"engine": "flow",
-			"seed": 16,
+			"rule": 16,
 			"name": {
 				"fr": "Corail",
 				"en": "Coral"
@@ -77,9 +84,9 @@
 			}
 		},
 		{
-			"id": "essaim",
+			"id": "swarm",
 			"engine": "flow",
-			"seed": 19,
+			"rule": 19,
 			"name": {
 				"fr": "Essaim",
 				"en": "Swarm"
@@ -90,9 +97,9 @@
 			}
 		},
 		{
-			"id": "amibes",
+			"id": "amoebas",
 			"engine": "flow",
-			"seed": 22,
+			"rule": 22,
 			"name": {
 				"fr": "Amibes",
 				"en": "Amoebas"
@@ -103,9 +110,9 @@
 			}
 		},
 		{
-			"id": "chenilles",
+			"id": "caterpillars",
 			"engine": "flow",
-			"seed": 33,
+			"rule": 33,
 			"name": {
 				"fr": "Chenilles",
 				"en": "Caterpillars"
@@ -116,9 +123,9 @@
 			}
 		},
 		{
-			"id": "cristaux",
+			"id": "crystals",
 			"engine": "flow",
-			"seed": 35,
+			"rule": 35,
 			"name": {
 				"fr": "Cristaux",
 				"en": "Crystals"
@@ -131,7 +138,7 @@
 		{
 			"id": "constellations",
 			"engine": "flow",
-			"seed": 40,
+			"rule": 40,
 			"name": {
 				"fr": "Constellations",
 				"en": "Constellations"
@@ -142,7 +149,7 @@
 			}
 		},
 		{
-			"id": "nageuse",
+			"id": "swimmer",
 			"engine": "classic",
 			"creature": "hydrogeminium",
 			"name": {

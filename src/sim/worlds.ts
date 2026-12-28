@@ -8,7 +8,8 @@ export type Localized = Readonly<Record<string, string>>
 interface WorldEntry {
 	id: string
 	engine: string
-	seed?: number
+	/** Flow rule number. */
+	rule?: number
 	creature?: string
 	name: Localized
 	text: Localized
@@ -18,6 +19,8 @@ interface WorldData {
 	/** Language codes; the first is the fallback. */
 	languages: string[]
 	unknown: { name: Localized; text: Localized }
+	/** Word shown before a Flow rule number. */
+	ruleLabel: Localized
 	worlds: WorldEntry[]
 }
 
@@ -26,7 +29,21 @@ const DATA = data as WorldData
 /** Languages the world names and texts are written in. */
 export const LANGUAGES: readonly string[] = DATA.languages
 
-/** The first of the visitor's languages we have, else the fallback. */
+/**
+ * One parameter of a URL hash such as `#world=coral&seed=12`. Keys are
+ * English whatever the language shown, so a link works for everyone.
+ */
+function hashParam(hash: string, key: string): string | undefined {
+	return new URLSearchParams(hash.replace(/^#/, "")).get(key) ?? undefined
+}
+
+/** The language a URL hash asks for (`lang=en`), if we have it. */
+export function languageFromHash(hash: string): string | undefined {
+	const asked = hashParam(hash, "lang")?.toLowerCase()
+	return asked && LANGUAGES.includes(asked) ? asked : undefined
+}
+
+/** The first of the browser's languages we have, else the first language. */
 export function pickLanguage(preferred: readonly string[]): string {
 	for (const tag of preferred) {
 		const base = tag.toLowerCase().split("-")[0] ?? ""
@@ -45,9 +62,9 @@ const CREATURES: Record<string, ClassicCreature> = {
 	hydrogeminium: HYDROGEMINIUM,
 }
 
-/** The rule a world runs: a Flow Lenia seed, or a classic Lenia creature. */
+/** The rule a world runs: a Flow Lenia rule number, or a classic Lenia creature. */
 export type WorldRule =
-	| { engine: "flow"; seed: number }
+	| { engine: "flow"; rule: number }
 	| { engine: "classic"; creature: ClassicCreature }
 
 /** A world as the visitor meets it. */
@@ -61,14 +78,14 @@ export interface World {
 }
 
 /**
- * The curated worlds, from src/worlds.json. Flow seeds were picked from a
- * survey of seeds 1 to 40: each stays in motion after 4000 steps, and
+ * The curated worlds, from src/worlds.json. Flow rules were picked from a
+ * survey of rules 1 to 40: each stays in motion after 4000 steps, and
  * together they cover distinct looks.
  */
 export const WORLDS: readonly World[] = DATA.worlds.map((entry): World => {
 	const { id, name, text } = entry
-	if (entry.engine === "flow" && typeof entry.seed === "number") {
-		return { id, name, text, rule: { engine: "flow", seed: entry.seed } }
+	if (entry.engine === "flow" && typeof entry.rule === "number") {
+		return { id, name, text, rule: { engine: "flow", rule: entry.rule } }
 	}
 	const creature =
 		entry.engine === "classic" && typeof entry.creature === "string"
@@ -78,45 +95,59 @@ export const WORLDS: readonly World[] = DATA.worlds.map((entry): World => {
 	return { id, name, text, rule: { engine: "classic", creature } }
 })
 
-/** The curated world with this Flow seed, or an unnamed one. */
-export function worldFromSeed(seed: number): World {
+/** The curated world with this Flow rule number, or an unnamed one. */
+export function worldFromRule(rule: number): World {
 	return (
 		WORLDS.find(
-			(world) => world.rule.engine === "flow" && world.rule.seed === seed,
+			(world) => world.rule.engine === "flow" && world.rule.rule === rule,
 		) ?? {
 			...DATA.unknown,
-			rule: { engine: "flow", seed },
+			rule: { engine: "flow", rule },
 		}
 	)
 }
 
-/** Short code shown beside the name: the seed, or the species. */
-export function worldCode(world: World): string {
+/** Short code shown beside the name: the rule number, or the species. */
+export function worldCode(world: World, language: string): string {
 	return world.rule.engine === "flow"
-		? `#${world.rule.seed}`
+		? `${localize(DATA.ruleLabel, language)} ${world.rule.rule}`
 		: world.rule.creature.species
 }
 
-/** URL hash for a world: `monde=<id>` when curated, else `seed=<n>`. */
-export function worldHash(world: World): string {
-	if (world.id) return `#monde=${world.id}`
-	return world.rule.engine === "flow" ? `#seed=${world.rule.seed}` : ""
+/**
+ * URL hash for a world started from `seed`: `world=<id>` when curated, else
+ * `rule=<n>`, then `seed=<n>`.
+ */
+export function worldHash(world: World, seed: number): string {
+	const rule = world.id
+		? `world=${world.id}`
+		: world.rule.engine === "flow"
+			? `rule=${world.rule.rule}`
+			: ""
+	return `#${rule}&seed=${seed}`
 }
 
-/** The world a URL hash names, if any. Old `#seed=` links still work. */
+/** The world a URL hash names (`world=<id>` or `rule=<n>`), if any. */
 export function worldFromHash(hash: string): World | undefined {
-	const named = /monde=([\w-]+)/.exec(hash)?.[1]
+	const named = hashParam(hash, "world")
 	if (named) return WORLDS.find((world) => world.id === named)
-	const seed = /seed=(\d+)/.exec(hash)?.[1]
-	if (!seed) return undefined
-	const value = Number.parseInt(seed, 10)
-	return Number.isFinite(value) ? worldFromSeed(value) : undefined
+	const rule = integer(hashParam(hash, "rule"))
+	return rule === undefined ? undefined : worldFromRule(rule)
+}
+
+/** The seed a URL hash gives for the starting matter (`seed=<n>`), if any. */
+export function seedFromHash(hash: string): number | undefined {
+	return integer(hashParam(hash, "seed"))
+}
+
+function integer(text: string | undefined): number | undefined {
+	return text && /^\d+$/.test(text) ? Number.parseInt(text, 10) : undefined
 }
 
 /** True when both name the same rule. */
 export function sameWorld(a: World, b: World): boolean {
 	if (a.rule.engine === "flow" && b.rule.engine === "flow") {
-		return a.rule.seed === b.rule.seed
+		return a.rule.rule === b.rule.rule
 	}
 	return (
 		a.rule.engine === "classic" &&
@@ -145,6 +176,6 @@ export class WorldDeck {
 		}
 		const index = this.order.shift() ?? 0
 		this.last = index
-		return WORLDS[index] ?? worldFromSeed(1)
+		return WORLDS[index] ?? worldFromRule(1)
 	}
 }

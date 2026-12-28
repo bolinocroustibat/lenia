@@ -58,7 +58,8 @@ conserved. Both engines implement `Simulation`
 when a world loads, and the renderer never knows which one runs.
 - Only one copy of Hydrogeminium natans is sown: two copies that collide flood
   the whole field within ~1500 steps. Alone it ran 30 000 steps at constant mass.
-- `needsReseed` (checked every 5 s) sows again after a flood or an extinction.
+- `needsReseed` (checked every 5 s) sows again, with a fresh seed, after a
+  flood or an extinction.
 - `densityScale` (the seasons' `density`) has no effect on classic worlds.
 - A drag drags matter along (advection pass); a tap sows noise, which dies out.
 
@@ -66,17 +67,27 @@ when a world loads, and the renderer never knows which one runs.
 
 - The curated list, with names and texts in every language, is data:
   [src/worlds.json](src/worlds.json) (`languages`: the first is the fallback).
-  Each entry points to its rule: a Flow `seed`, or a classic `creature` id
-  registered in `CREATURES` ([src/sim/worlds.ts](src/sim/worlds.ts)). The page
-  picks the visitor's browser language. A text says what forms and which rule
-  makes it: rewrite it if a world's rule changes.
-- The URL keeps `#monde=<id>` for curated worlds, `#seed=<n>` for random ones
-  (old `#seed=` links still find their curated world).
-- A Flow world is one integer seed. `generateWorld` ([src/sim/genome.ts](src/sim/genome.ts))
-  draws 15 kernels with a mulberry32 PRNG, in the parameter ranges of the
-  Flow Lenia paper. Changing the draw order or the ranges changes every seed,
-  and the curated list would then need a new survey.
-- Initial matter: [src/sim/seed.ts](src/sim/seed.ts), seeded from the world seed.
+  Each entry points to its rule: a Flow `rule` number, or a classic `creature`
+  id registered in `CREATURES` ([src/sim/worlds.ts](src/sim/worlds.ts)). Texts
+  follow the browser's language (French when we lack it); `lang=en` in the
+  URL hash forces one, and only then is it kept in the URL. A text says what
+  forms and which rule makes it: rewrite it if a world's rule changes.
+- Two numbers make a world: the **rule** (what the matter does) and the
+  **seed** (the matter it starts from). A Flow rule is one integer:
+  `generateWorld` ([src/sim/genome.ts](src/sim/genome.ts)) draws 15 kernels
+  from it with a mulberry32 PRNG, in the parameter ranges of the Flow Lenia
+  paper. Changing the draw order or the ranges changes every rule, and the
+  curated list would then need a new survey.
+- The seed only places the initial matter (`Simulation.seed(rng)`;
+  [src/sim/seed.ts](src/sim/seed.ts) for Flow, the creature's place and
+  facing for classic). It is drawn at random on each load unless the URL gives
+  one. The same seed gives the same start, not the same history: frame
+  timing, the visitor and GPU rounding make runs drift apart.
+- The URL: `#world=<id>` (curated) or `#rule=<n>` (random rule), then
+  `&seed=<n>`, then `&lang=<code>` if the URL asked for one. Keys are English
+  whatever the language shown, and so are world ids (the English name).
+- Curated rules were surveyed with one start each; with seeds 11, 22 and 33
+  every curated world still moved after 4000 steps, a few of them slowly.
 
 ## Rendering
 
@@ -101,7 +112,7 @@ status line, or delete the file, when one gets built.
 
 ## Dev hooks
 
-In dev only, `window.lenia` exposes `load(seed | id)` (a seed or a curated
-world id), `steps(n)`, `mass()`, `preview(look)` (show another `Ambiance`, for
+In dev only, `window.lenia` exposes `load(rule | id, seed?)` (a rule
+number or a curated world id, and an optional seed), `steps(n)`, `mass()`, `preview(look)` (show another `Ambiance`, for
 tuning), `season(i)` (jump to a season), `cycle`, `params` and `sim` (the
 active engine), for scripted surveys of worlds.
