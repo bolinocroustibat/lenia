@@ -72,6 +72,11 @@ steps per frame (time only, no change to the physics). `density` multiplies the
 world's `theta` through `FlowSimulation.densityScale`. Keep `density` near 1:
 the curated worlds were surveyed at `theta = 1`.
 
+## Plans
+
+Ideas for later, not started, are in [docs/plans/](docs/plans/). Update their
+status line, or delete the file, when one gets built.
+
 ## Dev hooks
 
 In dev only, `window.lenia` exposes `load(seed)`, `steps(n)`, `mass()`,
