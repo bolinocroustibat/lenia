@@ -208,11 +208,7 @@ void main() {
 }
 `
 
-// Final image: scene + glow, soft shoulder, vignette, sRGB, grain, dithering.
-// Dithering quantizes each sRGB channel to a few levels, against a threshold
-// pattern fixed on the screen. Every pattern is a threshold map in [0, 1):
-// floor(x * (levels - 1) + threshold) keeps the mean of x, so the pattern
-// alone carries the in-between tones.
+// Final image: scene + glow, soft shoulder, vignette, sRGB, grain.
 export const COMPOSITE_FRAG = `#version 300 es
 precision highp float;
 uniform sampler2D u_scene;
@@ -222,41 +218,9 @@ uniform float u_vignette;
 uniform float u_grain;
 uniform float u_time;
 uniform float u_aspect;
-uniform float u_dither;
-uniform float u_ditherLevels;
-// Pattern pixel (or halftone cell) size in device pixels.
-uniform float u_ditherScale;
-// 0: bayer, 1: noise, 2: halftone.
-uniform int u_ditherMode;
 in vec2 v_uv;
 out vec4 out_color;
 ${HASH}
-float bayer2(vec2 a) {
-	a = floor(a);
-	return fract(dot(a, vec2(0.5, a.y * 0.75)));
-}
-float bayer4(vec2 a) {
-	return bayer2(0.5 * a) * 0.25 + bayer2(a);
-}
-float bayer8(vec2 a) {
-	return bayer4(0.5 * a) * 0.25 + bayer2(a);
-}
-float threshold(vec2 pixel) {
-	if (u_ditherMode == 2) {
-		// Halftone: dots grow from the cell centers. Area grows as the square of
-		// the radius, so the threshold follows the area, not the distance.
-		vec2 p = mat2(0.7071, -0.7071, 0.7071, 0.7071) * pixel / u_ditherScale;
-		vec2 f = fract(p) - 0.5;
-		float area = 3.1416 * dot(f, f);
-		return clamp(1.0 - area, 0.0, 0.999);
-	}
-	vec2 cell = floor(pixel / u_ditherScale);
-	if (u_ditherMode == 1) {
-		return fract(52.9829189 * fract(dot(cell, vec2(0.06711056, 0.00583715))));
-	}
-	// Wrap first: bayer2 squares y, and float precision fails on large coordinates.
-	return bayer8(mod(cell, 8.0));
-}
 vec3 shoulder(vec3 x) {
 	vec3 over = max(x - 0.75, 0.0);
 	return min(x, 0.75) + 0.25 * (1.0 - exp(-over / 0.25));
@@ -275,11 +239,6 @@ void main() {
 	vec3 srgb = toSrgb(color);
 	float grain = hash12(gl_FragCoord.xy + fract(u_time * 7.13) * 512.0) - 0.5;
 	srgb += grain * u_grain;
-	if (u_dither > 0.001) {
-		float steps = max(u_ditherLevels - 1.0, 1.0);
-		vec3 dithered = floor(clamp(srgb, 0.0, 1.0) * steps + threshold(gl_FragCoord.xy)) / steps;
-		srgb = mix(srgb, dithered, u_dither);
-	}
 	out_color = vec4(srgb, 1.0);
 }
 `

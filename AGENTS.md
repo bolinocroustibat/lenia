@@ -63,13 +63,6 @@ with cells × kernel radius², so `TARGET_CELLS` ([src/main.ts](src/main.ts)) an
 linear; the composite converts back. The `ink` value mixes the additive light
 mode (0) with the subtractive ink mode (1).
 
-Dithering is the last step of `COMPOSITE_FRAG`, after the grain (which then
-helps it). Every `DitherMode` is a threshold map in [0, 1), and
-`floor(x * (levels - 1) + threshold) / (levels - 1)` keeps the mean tone.
-`ditherScale` is in CSS pixels, so `display.ts` converts it with the canvas
-pixel ratio. The Bayer pattern wraps its cell modulo 8 before `bayer2`, which
-squares y: without that, float precision breaks the pattern past ~1000 px.
-
 ## Seasons
 
 [src/cycles.ts](src/cycles.ts): a loop of four seasons (hold 70 s, fade 30 s)

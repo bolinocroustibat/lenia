@@ -1,18 +1,4 @@
 /**
- * The threshold pattern of the dithering.
- * - bayer: an ordered 8 × 8 grid, crisp and regular, very "computer".
- * - noise: interleaved gradient noise, irregular, close to blue noise.
- * - halftone: round dots on a grid at 45°, like a printed halftone.
- */
-export type DitherMode = "bayer" | "noise" | "halftone"
-
-export const DITHER_MODES: readonly DitherMode[] = [
-	"bayer",
-	"noise",
-	"halftone",
-]
-
-/**
  * An ambiance is a full look: background, the color of each kind of matter,
  * and how light, glow and trails behave. Colors are written in sRGB hex and
  * blended in linear light.
@@ -44,13 +30,6 @@ export interface Ambiance {
 	vignette: number
 	/** Paper fibers in the background. */
 	paper: number
-	/** Share of the dithered image in the final one (0 = smooth, 1 = fully dithered). */
-	dither: number
-	/** Levels per color channel after dithering (2 = 1 bit). */
-	ditherLevels: number
-	/** Size of a pattern pixel, or of a halftone cell, in CSS pixels. */
-	ditherScale: number
-	ditherMode: DitherMode
 }
 
 /** The look: the green glow and afterglow of an old cathode-ray screen. */
@@ -71,10 +50,6 @@ export const PHOSPHORE: Ambiance = {
 	grain: 0.04,
 	vignette: 0.7,
 	paper: 0,
-	dither: 1,
-	ditherLevels: 4,
-	ditherScale: 2,
-	ditherMode: "bayer",
 }
 
 /** Every number an ambiance hands the shaders, colors in linear light. */
@@ -94,11 +69,6 @@ export interface AmbianceUniforms {
 	grain: number
 	vignette: number
 	paper: number
-	dither: number
-	ditherLevels: number
-	ditherScale: number
-	/** Index into DITHER_MODES. */
-	ditherMode: number
 }
 
 export function ambianceUniforms(ambiance: Ambiance): AmbianceUniforms {
@@ -118,10 +88,6 @@ export function ambianceUniforms(ambiance: Ambiance): AmbianceUniforms {
 		grain: ambiance.grain,
 		vignette: ambiance.vignette,
 		paper: ambiance.paper,
-		dither: ambiance.dither,
-		ditherLevels: ambiance.ditherLevels,
-		ditherScale: ambiance.ditherScale,
-		ditherMode: Math.max(0, DITHER_MODES.indexOf(ambiance.ditherMode)),
 	}
 }
 

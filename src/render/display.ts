@@ -118,16 +118,6 @@ export class Renderer {
 		gl.uniform1f(uniform(gl, program, "u_grain"), look.grain)
 		gl.uniform1f(uniform(gl, program, "u_time"), time)
 		gl.uniform1f(uniform(gl, program, "u_aspect"), this.width / this.height)
-		// Device pixels per CSS pixel, so the pattern keeps its size on any screen.
-		const canvas = gl.canvas as HTMLCanvasElement
-		const pixelRatio = this.width / Math.max(1, canvas.clientWidth)
-		gl.uniform1f(uniform(gl, program, "u_dither"), look.dither)
-		gl.uniform1f(uniform(gl, program, "u_ditherLevels"), look.ditherLevels)
-		gl.uniform1f(
-			uniform(gl, program, "u_ditherScale"),
-			Math.max(1, look.ditherScale * pixelRatio),
-		)
-		gl.uniform1i(uniform(gl, program, "u_ditherMode"), look.ditherMode)
 		this.quad.draw(program)
 	}
 
