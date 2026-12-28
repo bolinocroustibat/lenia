@@ -6,5 +6,5 @@ export interface ArtParams {
 }
 
 export function createArtParams(): ArtParams {
-	return { speed: 1.5, paused: false }
+	return { speed: 2.5, paused: false }
 }
