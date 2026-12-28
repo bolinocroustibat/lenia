@@ -1,4 +1,3 @@
-import { PHOSPHORE } from "../render/palettes"
 import { kernelRadius, kernelWeights } from "../sim/classicCreatures"
 import { generateWorld } from "../sim/genome"
 import type { World } from "../sim/worlds"
@@ -81,7 +80,8 @@ function classicSheet(world: World): Sheet {
 function channelCell(channel: number): HTMLSpanElement {
 	const span = document.createElement("span")
 	span.className = "rule-channel"
-	span.style.setProperty("--channel", PHOSPHORE.colors[channel] ?? "#fff")
+	// The palette's color for this matter, set on <body> by main.ts.
+	span.style.color = `var(--channel-${channel})`
 	span.textContent = CHANNEL_NAMES[channel] ?? String(channel)
 	return span
 }

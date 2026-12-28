@@ -4,9 +4,11 @@ export interface ArtParams {
 	speed: number
 	/** Cells the field aims for; bigger screens get bigger cells, so the composition holds. */
 	cells: number
+	/** Name of the palette (render/palettes.ts). */
+	palette: string
 	paused: boolean
 }
 
 export function createArtParams(): ArtParams {
-	return { speed: 2.5, cells: 120_000, paused: false }
+	return { speed: 2.5, cells: 120_000, palette: "Lagune", paused: false }
 }

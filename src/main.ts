@@ -11,7 +11,8 @@ import {
 	type Ambiance,
 	type AmbianceUniforms,
 	ambianceUniforms,
-	PHOSPHORE,
+	LAGUNE,
+	PALETTES,
 } from "./render/palettes"
 import { ClassicSimulation } from "./sim/classic"
 import { FlowSimulation, gridSizeForCanvas } from "./sim/flow"
@@ -82,7 +83,9 @@ function start(): void {
 	/** The engine of the loaded world. */
 	let sim: Simulation = flow
 	const renderer = new Renderer(gl)
-	let look = ambianceUniforms(PHOSPHORE)
+	let look = ambianceUniforms(LAGUNE)
+	/** Name of the palette `look` was built from. */
+	let palette = ""
 	const cycle = new Cycle()
 	const deck = new WorldDeck()
 	const pointer = new PointerInput(canvas)
@@ -157,6 +160,18 @@ function start(): void {
 		)
 	}
 
+	/** Switch palette; on paper, the page's own text turns dark. */
+	function usePalette(name: string): void {
+		const ambiance =
+			PALETTES.find((candidate) => candidate.name === name) ?? LAGUNE
+		palette = name
+		look = ambianceUniforms(ambiance)
+		document.body.classList.toggle("paper", ambiance.ink > 0.5)
+		ambiance.colors.forEach((color, channel) => {
+			document.body.style.setProperty(`--channel-${channel}`, color)
+		})
+	}
+
 	/** The look, with the loaded creature's exposure. */
 	function worldLook(shaped: AmbianceUniforms): AmbianceUniforms {
 		if (world?.rule.engine !== "classic") return shaped
@@ -209,6 +224,7 @@ function start(): void {
 	}
 
 	function frame(now: number): void {
+		if (params.palette !== palette) usePalette(params.palette)
 		const elapsed = Math.min(0.1, (now - lastTime) / 1000)
 		lastTime = now
 		if (!syncSizes()) return

@@ -116,7 +116,7 @@ hand: rewrite them if a shader's formula changes.
 ## Rendering
 
 [src/render/](src/render/): `display.ts` (scene + composite), `bloom.ts`,
-`palettes.ts` (the one ambiance, `PHOSPHORE`), and `renderGlsl.ts`. Colors are sRGB hex in the palette, converted to
+`palettes.ts` (`PALETTES`, offered in the panel: Lagune, the default, Phosphore and Aurore glow; Prusse and Riso are ink on paper, and turn the page's text dark through `body.paper`), and `renderGlsl.ts`. Colors are sRGB hex in the palette, converted to
 linear; the composite converts back. The `ink` value mixes the additive light
 mode (0) with the subtractive ink mode (1).
 

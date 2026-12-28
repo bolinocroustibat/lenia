@@ -52,6 +52,66 @@ export const PHOSPHORE: Ambiance = {
 	paper: 0,
 }
 
+/** Aurora: violet, sea green and pink glowing in a violet night. */
+export const AURORE: Ambiance = {
+	...PHOSPHORE,
+	name: "Aurore",
+	background: "#03020c",
+	colors: ["#7b2cff", "#1ff2a6", "#ff5fb0"],
+	core: 0.3,
+}
+
+/** A lagoon: gold, coral and cream glowing over deep teal water. */
+export const LAGUNE: Ambiance = {
+	...PHOSPHORE,
+	name: "Lagune",
+	background: "#0f4652",
+	colors: ["#ffb703", "#ff5d73", "#fbf3dc"],
+	exposure: 1.1,
+	core: 0.3,
+	bloom: 0.5,
+	grain: 0.05,
+	vignette: 0.5,
+}
+
+/** Settings shared by the palettes where matter is ink on paper. */
+const INK: Omit<Ambiance, "name" | "background" | "colors"> = {
+	...PHOSPHORE,
+	ink: 1,
+	core: 0,
+	bloom: 0,
+	trail: 0.5,
+	relief: 0.25,
+	grain: 0.05,
+	vignette: 0.35,
+	paper: 0.6,
+}
+
+/** Prussian blue, ochre and black ink on cream paper. */
+export const PRUSSE: Ambiance = {
+	...INK,
+	name: "Prusse",
+	background: "#f0eadb",
+	colors: ["#1d4e7a", "#c98a2b", "#1a1a1a"],
+}
+
+/** Risograph: blue, fluorescent pink and yellow on off-white paper. */
+export const RISO: Ambiance = {
+	...INK,
+	name: "Riso",
+	background: "#f5f1e8",
+	colors: ["#0078bf", "#ff48b0", "#ffd400"],
+}
+
+/** The palettes offered in the panel, the default first. */
+export const PALETTES: readonly Ambiance[] = [
+	LAGUNE,
+	PHOSPHORE,
+	AURORE,
+	PRUSSE,
+	RISO,
+]
+
 /** Every number an ambiance hands the shaders, colors in linear light. */
 export interface AmbianceUniforms {
 	background: [number, number, number]

@@ -175,10 +175,6 @@ body.ui-hidden .art-pane {
 	text-align: left;
 }
 
-.rule-channel {
-	color: var(--channel);
-}
-
 .rule-close {
 	position: absolute;
 	top: 0.4rem;
@@ -193,4 +189,22 @@ body.ui-hidden .art-pane {
 
 .rule-close:hover {
 	opacity: 1;
+}
+
+/* On paper palettes, dark text with a pale halo, and a paper-colored sheet. */
+body.paper .world-title {
+	color: rgba(20, 18, 14, 0.88);
+	text-shadow:
+		0 0 3px rgba(250, 246, 236, 0.95),
+		0 0 12px rgba(250, 246, 236, 0.8);
+}
+
+body.paper .rule-sheet {
+	background: rgba(250, 246, 236, 0.92);
+	border-color: rgba(40, 30, 20, 0.2);
+	color: rgba(20, 18, 14, 0.88);
+}
+
+body.paper .rule-sheet th {
+	border-bottom-color: rgba(40, 30, 20, 0.2);
 }

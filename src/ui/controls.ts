@@ -1,5 +1,6 @@
 import { type ListBladeApi, Pane } from "tweakpane"
 import type { ArtParams } from "../params"
+import { PALETTES } from "../render/palettes"
 
 export interface ArtControls {
 	/** Re-read params after a keyboard shortcut changed them. */
@@ -41,6 +42,10 @@ export function mountControls(
 		min: 0.25,
 		max: 4,
 		step: 0.25,
+	})
+	pane.addBinding(params, "palette", {
+		label: "Palette",
+		options: Object.fromEntries(PALETTES.map((p) => [p.name, p.name])),
 	})
 	pane
 		.addBinding(params, "cells", {
