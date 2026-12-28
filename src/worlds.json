@@ -1,8 +1,5 @@
 {
-	"languages": [
-		"fr",
-		"en"
-	],
+	"languages": ["fr", "en"],
 	"ruleLabel": {
 		"fr": "règle",
 		"en": "rule"
@@ -159,6 +156,32 @@
 			"text": {
 				"fr": "Une seule créature, venue du Lenia classique de Bert Chan, qui nage en ondulant. Ici la matière n’est pas conservée : chaque point naît ou meurt selon la densité qu’il sent autour de lui, sur trois anneaux. Un équilibre si fragile qu’une seconde nageuse, en la percutant, ferait déborder le monde.",
 				"en": "A single creature from Bert Chan’s classic Lenia, swimming with a wriggle. Here matter is not conserved: each point is born or dies from the density it senses around it, on three rings. A balance so fragile that a second swimmer, bumping into it, would flood the world."
+			}
+		},
+		{
+			"id": "lanterns",
+			"engine": "classic",
+			"creature": "aquarium-replicator",
+			"name": {
+				"fr": "Lanternes",
+				"en": "Lanterns"
+			},
+			"text": {
+				"fr": "Des anneaux pâles au cœur vert vif, qui dérivent lentement, venus eux aussi de l’« Aquarium » de Bert Chan. Il a nommé cette créature « réplicateur », mais ici elle n’a pas encore été vue se dédoubler : ses quinze noyaux la tiennent en équilibre, et la matière pâle s’y accumule doucement.",
+				"en": "Pale rings with bright green hearts, drifting slowly, also from Bert Chan’s “Aquarium”. He named this creature a “replicator”, but here it has not yet been seen to split: its fifteen kernels hold it in balance, and pale matter slowly gathers in it."
+			}
+		},
+		{
+			"id": "school",
+			"engine": "classic",
+			"creature": "aquarium-swarm",
+			"name": {
+				"fr": "Banc",
+				"en": "School"
+			},
+			"text": {
+				"fr": "Une bande de petites créatures crantées, chacune faite de trois matières qui voyagent ensemble, venue de l’« Aquarium » de Bert Chan. Quinze noyaux règlent comment chaque matière sent les autres et les nourrit ; quand deux individus se percutent, ils se défont souvent, et le banc s’éclaircit peu à peu.",
+				"en": "A school of small notched creatures, each made of three kinds of matter travelling together, from Bert Chan’s “Aquarium”. Fifteen kernels set how each kind senses and feeds the others; when two collide they often come apart, and the school slowly thins out."
 			}
 		}
 	]

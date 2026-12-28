@@ -1,5 +1,10 @@
 import data from "../worlds.json"
-import { type ClassicCreature, HYDROGEMINIUM } from "./classicCreatures"
+import {
+	AQUARIUM_REPLICATOR,
+	AQUARIUM_SWARM,
+	type ClassicCreature,
+	HYDROGEMINIUM,
+} from "./classicCreatures"
 
 /** A text in every language of src/worlds.json, keyed by language code. */
 export type Localized = Readonly<Record<string, string>>
@@ -60,6 +65,8 @@ export function localize(text: Localized, language: string): string {
 /** Classic creatures a world entry may name. */
 const CREATURES: Record<string, ClassicCreature> = {
 	hydrogeminium: HYDROGEMINIUM,
+	"aquarium-replicator": AQUARIUM_REPLICATOR,
+	"aquarium-swarm": AQUARIUM_SWARM,
 }
 
 /** The rule a world runs: a Flow Lenia rule number, or a classic Lenia creature. */

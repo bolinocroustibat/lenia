@@ -7,7 +7,12 @@ import {
 } from "./gl/context"
 import { createArtParams } from "./params"
 import { Renderer } from "./render/display"
-import { type Ambiance, ambianceUniforms, PHOSPHORE } from "./render/palettes"
+import {
+	type Ambiance,
+	type AmbianceUniforms,
+	ambianceUniforms,
+	PHOSPHORE,
+} from "./render/palettes"
 import { ClassicSimulation } from "./sim/classic"
 import { FlowSimulation, gridSizeForCanvas } from "./sim/flow"
 import {
@@ -127,6 +132,15 @@ function start(): void {
 		)
 	}
 
+	/** The look, with the loaded creature's exposure. */
+	function worldLook(shaped: AmbianceUniforms): AmbianceUniforms {
+		if (world?.rule.engine !== "classic") return shaped
+		return {
+			...shaped,
+			exposure: shaped.exposure * world.rule.creature.exposure,
+		}
+	}
+
 	/** Fresh matter from `nextSeed`, kept in the URL so this start can be shared. */
 	function sowSeed(nextSeed: number): void {
 		seed = nextSeed
@@ -142,11 +156,10 @@ function start(): void {
 		resizeCanvasToDisplay(canvas)
 		if (canvas.clientWidth < 1 || canvas.clientHeight < 1) return false
 		renderer.resize(canvas.width, canvas.height)
-		const cellSize = cellSizeFor(
-			canvas.clientWidth,
-			canvas.clientHeight,
-			coarsen,
-		)
+		// A classic creature may ask for bigger cells, to show bigger.
+		const zoom = world?.rule.engine === "classic" ? world.rule.creature.zoom : 1
+		const cellSize =
+			cellSizeFor(canvas.clientWidth, canvas.clientHeight, coarsen) * zoom
 		const grid = gridSizeForCanvas(
 			canvas.clientWidth,
 			canvas.clientHeight,
@@ -235,7 +248,7 @@ function start(): void {
 				width: sim.gridWidth,
 				height: sim.gridHeight,
 			},
-			cycle.shape(look, season),
+			worldLook(cycle.shape(look, season)),
 			now / 1000,
 		)
 

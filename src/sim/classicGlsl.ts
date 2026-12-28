@@ -1,22 +1,30 @@
-// Classic Lenia (Bert Chan): A <- clip(A + dt * G(K * A), 0, 1).
-// One kind of matter, kept in the field channel picked by u_channel (a
-// one-hot mask), so it takes that channel's color on screen.
-// G is the polynomial bell 2 max(0, 1 - (u - mu)^2 / (9 sigma^2))^4 - 1.
-// K is a single R32F kernel of side 2 u_radius + 1. Neighbors wrap through
-// the REPEAT sampler, like the Flow Lenia passes.
+import { MAX_CLASSIC_KERNELS } from "./classicCreatures"
+
+// Classic Lenia (Bert Chan): A_dest <- clip(A_dest + dt * sum_k w_k G_k(K_k * A_source), 0, 1).
+// Each kernel k reads one channel (u_source, a one-hot mask) and adds its
+// growth into one channel (u_dest). Kernels are layers of one R32F
+// TEXTURE_2D_ARRAY of side 2 u_atlasRadius + 1, centered; each loops over
+// its own radius (u_reach). G is the polynomial bell
+// 2 max(0, 1 - (u - mu)^2 / (9 sigma^2))^4 - 1. Neighbors wrap through the
+// REPEAT sampler, like the Flow Lenia passes.
 export const CLASSIC_FRAG = `#version 300 es
 precision highp float;
+precision highp sampler2DArray;
 uniform sampler2D u_state;
-uniform sampler2D u_kernel;
-uniform int u_radius;
-uniform vec3 u_channel;
-uniform float u_mu;
-uniform float u_sigma;
+uniform sampler2DArray u_kernels;
+uniform int u_atlasRadius;
+uniform int u_count;
+uniform int u_reach[${MAX_CLASSIC_KERNELS}];
+uniform vec3 u_source[${MAX_CLASSIC_KERNELS}];
+uniform vec3 u_dest[${MAX_CLASSIC_KERNELS}];
+uniform float u_mu[${MAX_CLASSIC_KERNELS}];
+uniform float u_sigma[${MAX_CLASSIC_KERNELS}];
+uniform float u_weight[${MAX_CLASSIC_KERNELS}];
 uniform float u_dt;
 out vec4 out_color;
 
-float growth(float potential) {
-	float x = (potential - u_mu) / u_sigma;
+float growth(float potential, float mu, float sigma) {
+	float x = (potential - mu) / sigma;
 	float bell = max(0.0, 1.0 - x * x / 9.0);
 	bell *= bell;
 	return bell * bell * 2.0 - 1.0;
@@ -25,18 +33,27 @@ float growth(float potential) {
 void main() {
 	vec2 texel = 1.0 / vec2(textureSize(u_state, 0));
 	vec2 center = gl_FragCoord.xy * texel;
-	float potential = 0.0;
-	for (int dy = -u_radius; dy <= u_radius; dy++) {
-		for (int dx = -u_radius; dx <= u_radius; dx++) {
-			float weight = texelFetch(u_kernel, ivec2(dx + u_radius, dy + u_radius), 0).r;
-			if (weight == 0.0) continue;
-			vec3 matter = texture(u_state, center + vec2(dx, dy) * texel).rgb;
-			potential += weight * dot(matter, u_channel);
+	vec3 delta = vec3(0.0);
+	for (int k = 0; k < ${MAX_CLASSIC_KERNELS}; k++) {
+		if (k >= u_count) break;
+		int reach = u_reach[k];
+		float potential = 0.0;
+		for (int dy = -reach; dy <= reach; dy++) {
+			for (int dx = -reach; dx <= reach; dx++) {
+				float weight = texelFetch(
+					u_kernels,
+					ivec3(dx + u_atlasRadius, dy + u_atlasRadius, k),
+					0
+				).r;
+				if (weight == 0.0) continue;
+				vec3 matter = texture(u_state, center + vec2(dx, dy) * texel).rgb;
+				potential += weight * dot(matter, u_source[k]);
+			}
 		}
+		delta += u_dest[k] * u_weight[k] * growth(potential, u_mu[k], u_sigma[k]);
 	}
-	float state = dot(texture(u_state, center).rgb, u_channel);
-	float next = clamp(state + u_dt * growth(potential), 0.0, 1.0);
-	out_color = vec4(u_channel * next, 1.0);
+	vec3 state = texture(u_state, center).rgb;
+	out_color = vec4(clamp(state + u_dt * delta, 0.0, 1.0), 1.0);
 }
 `
 
@@ -59,7 +76,7 @@ void main() {
 }
 `
 
-// Adds a soft, noisy blob of matter to the masked channel, capped at 1.
+// Adds a soft, noisy blob of matter to the channels in u_channel, capped at 1.
 export const CLASSIC_STAMP_FRAG = `#version 300 es
 precision highp float;
 uniform sampler2D u_state;

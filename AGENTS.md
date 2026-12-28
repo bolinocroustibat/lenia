@@ -52,14 +52,23 @@ with cells × kernel radius², so `TARGET_CELLS` ([src/main.ts](src/main.ts)) an
 Code: [src/sim/classic.ts](src/sim/classic.ts), shaders in
 [src/sim/classicGlsl.ts](src/sim/classicGlsl.ts), creatures (rule + exact
 pattern, from Bert Chan) in [src/sim/classicCreatures.ts](src/sim/classicCreatures.ts).
-`A <- clip(A + dt * G(K * A), 0, 1)` on one field channel, so matter is not
-conserved. Both engines implement `Simulation`
+A rule is a list of kernels, each reading one channel and feeding one:
+`A_dest <- clip(A_dest + dt * sum_k w_k G_k(K_k * A_source), 0, 1)`, with
+polynomial rings and growth. Matter is not conserved. Kernel radii are not
+rounded to whole cells, as in Bert Chan's code (main rounded them). Both
+engines implement `Simulation`
 ([src/sim/simulation.ts](src/sim/simulation.ts)); `main.ts` switches engine
 when a world loads, and the renderer never knows which one runs.
+- Each creature sets `copies` (sown apart), `zoom` (bigger cells, so it
+  shows bigger and costs less) and `exposure` (Aquarium matter is dense in all
+  three channels and burns to white at 1).
 - Only one copy of Hydrogeminium natans is sown: two copies that collide flood
   the whole field within ~1500 steps. Alone it ran 30 000 steps at constant mass.
+- Aquarium swarm and replicator (three channels, 15 kernels, from main):
+  several copies never flooded in 16 000 steps. Swarm copies die in
+  collisions until a few are left.
 - `needsReseed` (checked every 5 s) sows again, with a fresh seed, after a
-  flood or an extinction.
+  flood (matter over a quarter of the cells) or an extinction.
 - `densityScale` (the seasons' `density`) has no effect on classic worlds.
 - A drag drags matter along (advection pass); a tap sows noise, which dies out.
 
