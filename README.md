@@ -14,6 +14,7 @@ This page runs **Flow Lenia** (Plantec, Chan et al., 2022). Classic Lenia create
 
 - **Worlds**: ten hand-picked worlds (Plancton, Méduses, Corail, Essaim, Cristaux…). A world is fully defined by one integer seed, kept in the URL (`#seed=16`), so it can be shared.
 - **Look**: _Phosphore_, the green glow and afterglow of an old cathode-ray screen. The three kinds of matter are three greens, from deep to almost white.
+- **Seasons**: over about seven minutes, the world goes through four moods in a loop: _Éveil_, _Fièvre_ (fast, spread out, burning), _Reflux_ (slower, matter gathers into tight bodies) and _Veille_ (almost still, dim, long afterglow). The light also breathes slowly. Seasons only move while the world runs.
 - **Touch**: click or tap to sow a blob of matter. Drag to stir; stirring moves matter without adding any.
 
 ### Keys

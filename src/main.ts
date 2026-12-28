@@ -1,3 +1,4 @@
+import { Cycle } from "./cycles"
 import {
 	initWebGL2,
 	mountCanvas,
@@ -54,6 +55,7 @@ function start(): void {
 	const sim = new FlowSimulation(gl)
 	const renderer = new Renderer(gl)
 	let look = ambianceUniforms(PHOSPHORE)
+	const cycle = new Cycle()
 	const deck = new WorldDeck()
 	const pointer = new PointerInput(canvas)
 	const overlay = new Overlay()
@@ -121,6 +123,11 @@ function start(): void {
 			pendingSeed = undefined
 		}
 
+		// Seasons: they move only while the world lives.
+		if (!params.paused) cycle.advance(elapsed)
+		const season = cycle.value()
+		sim.densityScale = season.density
+
 		// Visitor.
 		const { taps, drag } = pointer.frame()
 		for (const tap of taps) {
@@ -155,7 +162,7 @@ function start(): void {
 			budget = 0.5
 		}
 		if (!params.paused) {
-			stepCredit += params.speed * budget
+			stepCredit += params.speed * season.tempo * budget
 			let steps = 0
 			while (stepCredit >= 1 && steps < 6) {
 				sim.step(stir)
@@ -171,7 +178,7 @@ function start(): void {
 				width: sim.gridWidth,
 				height: sim.gridHeight,
 			},
-			look,
+			cycle.shape(look, season),
 			now / 1000,
 		)
 
@@ -236,6 +243,8 @@ function start(): void {
 				preview: (next: Ambiance) => {
 					look = ambianceUniforms(next)
 				},
+				season: (index: number) => cycle.jump(index),
+				cycle,
 				params,
 			},
 		})

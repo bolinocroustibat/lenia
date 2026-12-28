@@ -70,6 +70,8 @@ interface FlowTargets {
  * reintegration (matter moves, and its total is conserved).
  */
 export class FlowSimulation {
+	/** Multiplies the world's theta (see Season.density). */
+	densityScale = 1
 	private field: PingPong | undefined
 	private affinity: RenderTarget | undefined
 	private flow: FlowTargets | undefined
@@ -260,7 +262,10 @@ export class FlowSimulation {
 		bindTexture(gl, 1, affinity.texture, this.nearest)
 		gl.uniform1i(uniform(gl, program, "u_state"), 0)
 		gl.uniform1i(uniform(gl, program, "u_affinity"), 1)
-		gl.uniform1f(uniform(gl, program, "u_theta"), world.theta)
+		gl.uniform1f(
+			uniform(gl, program, "u_theta"),
+			world.theta * this.densityScale,
+		)
 		gl.uniform1f(uniform(gl, program, "u_dt"), DT)
 		gl.uniform1f(
 			uniform(gl, program, "u_maxStep"),

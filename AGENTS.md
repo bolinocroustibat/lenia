@@ -63,8 +63,18 @@ with cells × kernel radius², so `TARGET_CELLS` ([src/main.ts](src/main.ts)) an
 linear; the composite converts back. The `ink` value mixes the additive light
 mode (0) with the subtractive ink mode (1).
 
+## Seasons
+
+[src/cycles.ts](src/cycles.ts): a loop of four seasons (hold 70 s, fade 30 s)
+plus a slow breath of the exposure. Each season scales the ambiance (exposure,
+trail, bloom, core, vignette) and two simulation levers. `tempo` multiplies
+steps per frame (time only, no change to the physics). `density` multiplies the
+world's `theta` through `FlowSimulation.densityScale`. Keep `density` near 1:
+the curated worlds were surveyed at `theta = 1`.
+
 ## Dev hooks
 
 In dev only, `window.lenia` exposes `load(seed)`, `steps(n)`, `mass()`,
-`preview(look)` (show another `Ambiance`, for tuning), `params` and `sim`,
+`preview(look)` (show another `Ambiance`, for tuning), `season(i)` (jump to a
+season), `cycle`, `params` and `sim`,
 for scripted surveys of seeds.
