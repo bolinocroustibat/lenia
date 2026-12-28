@@ -1,18 +1,32 @@
-import { Pane } from "tweakpane"
+import { type ListBladeApi, Pane } from "tweakpane"
 import type { ArtParams } from "../params"
 
 export interface ArtControls {
 	/** Re-read params after a keyboard shortcut changed them. */
 	refresh: () => void
+	/** Show the loaded world in the selector (no id: a random rule). */
+	showWorld: (id: string | undefined) => void
 	dispose: () => void
 }
 
+/** One curated world in the selector. */
+export interface WorldChoice {
+	id: string
+	name: string
+}
+
+/** The selector's value for a random, never-seen rule. */
+const RANDOM_RULE = ""
+
 export interface ControlActions {
 	onNewWorld: () => void
+	/** A world picked in the selector, by id ("" for a random rule). */
+	onPickWorld: (id: string) => void
 }
 
 export function mountControls(
 	params: ArtParams,
+	worlds: readonly WorldChoice[],
 	actions: ControlActions,
 ): ArtControls {
 	const pane = new Pane({ title: "Lenia", expanded: false })
@@ -24,22 +38,29 @@ export function mountControls(
 		max: 4,
 		step: 0.25,
 	})
-	pane.addButton({ title: "Nouveau monde" }).on("click", actions.onNewWorld)
-	const pause = pane.addButton({ title: pauseTitle(params) })
-	pause.on("click", () => {
-		params.paused = !params.paused
-		pause.title = pauseTitle(params)
+	const picker = pane.addBlade({
+		view: "list",
+		label: "Monde",
+		options: [
+			...worlds.map((world) => ({ text: world.name, value: world.id })),
+			{ text: "Règle au hasard", value: RANDOM_RULE },
+		],
+		value: worlds[0]?.id ?? RANDOM_RULE,
+	}) as ListBladeApi<string>
+	// Set when the selector follows a world loaded elsewhere (N, the URL…).
+	let following = false
+	picker.on("change", (event) => {
+		if (!following) actions.onPickWorld(event.value)
 	})
+	pane.addButton({ title: "Nouveau monde" }).on("click", actions.onNewWorld)
 
 	return {
-		refresh: () => {
-			pane.refresh()
-			pause.title = pauseTitle(params)
+		refresh: () => pane.refresh(),
+		showWorld: (id) => {
+			following = true
+			picker.value = id ?? RANDOM_RULE
+			following = false
 		},
 		dispose: () => pane.dispose(),
 	}
-}
-
-function pauseTitle(params: ArtParams): string {
-	return params.paused ? "Lecture" : "Pause"
 }

@@ -5,7 +5,7 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 ## What this is
 
 An art piece: a standalone TypeScript / WebGL2 **Flow Lenia** world that runs
-by itself, with a minimal UI (speed, new world, pause). One curated world runs
+by itself, with a minimal UI (speed, a world selector, new world; Space pauses). One curated world runs
 **classic Lenia** instead. The field lives in RGBA32F textures: RGB = three
 kinds of matter. It advances with a ping-pong step.
 

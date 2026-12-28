@@ -105,11 +105,22 @@ function start(): void {
 	let screenshotRequested = false
 	let healthClock = 0
 
-	const controls = mountControls(params, {
-		onNewWorld: () => {
-			pendingWorld = deck.next()
+	const controls = mountControls(
+		params,
+		WORLDS.map((entry) => ({
+			id: entry.id ?? "",
+			name: localize(entry.name, language),
+		})),
+		{
+			onNewWorld: () => {
+				pendingWorld = deck.next()
+			},
+			onPickWorld: (id) => {
+				pendingWorld =
+					WORLDS.find((entry) => entry.id === id) ?? worldFromRule(randomSeed())
+			},
 		},
-	})
+	)
 
 	/** Load a world: its rule, then fresh matter from `nextSeed`. */
 	function loadWorld(next: World, nextSeed: number): void {
@@ -126,6 +137,7 @@ function start(): void {
 		renderer.clearTrails()
 		stepCredit = 0
 		showWorldTitle(next)
+		controls.showWorld(next.id)
 	}
 
 	/** The world's name and text, fading out once read. */
