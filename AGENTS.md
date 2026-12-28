@@ -79,8 +79,12 @@ when a world loads, and the renderer never knows which one runs.
   Each entry points to its rule: a Flow `rule` number, or a classic `creature`
   id registered in `CREATURES` ([src/sim/worlds.ts](src/sim/worlds.ts)). Texts
   follow the browser's language (French when we lack it); `lang=en` in the
-  URL hash forces one, and only then is it kept in the URL. A text says what
-  forms and which rule makes it: rewrite it if a world's rule changes.
+  URL hash forces one, and only then is it kept in the URL. A text has three
+  lines, shown as paragraphs: what the model does (the same words for every
+  world of that model; the model's name is in the label beside the world's
+  name, not in the text), this world's rule in plain words, then
+  "À observer :" / "Watch for:". It stays on screen long enough to be read
+  (`I` shows it again). Rewrite it if a world's rule changes.
 - Two numbers make a world: the **rule** (what the matter does) and the
   **seed** (the matter it starts from). A Flow rule is one integer:
   `generateWorld` ([src/sim/genome.ts](src/sim/genome.ts)) draws 15 kernels

@@ -24,6 +24,8 @@ interface WorldData {
 	/** Language codes; the first is the fallback. */
 	languages: string[]
 	unknown: { name: Localized; text: Localized }
+	/** Name of each model, shown in the label beside the world's name. */
+	modelLabel: { flow: Localized; classic: Localized }
 	/** Word shown before a Flow rule number. */
 	ruleLabel: Localized
 	worlds: WorldEntry[]
@@ -114,11 +116,17 @@ export function worldFromRule(rule: number): World {
 	)
 }
 
-/** Short code shown beside the name: the rule number, or the species. */
+/**
+ * Label shown beside the name: the model, then the rule number or the
+ * species (« Flow Lenia · règle 16 »).
+ */
 export function worldCode(world: World, language: string): string {
-	return world.rule.engine === "flow"
-		? `${localize(DATA.ruleLabel, language)} ${world.rule.rule}`
-		: world.rule.creature.species
+	const model = localize(DATA.modelLabel[world.rule.engine], language)
+	const rule =
+		world.rule.engine === "flow"
+			? `${localize(DATA.ruleLabel, language)} ${world.rule.rule}`
+			: world.rule.creature.species
+	return `${model} · ${rule}`
 }
 
 /**

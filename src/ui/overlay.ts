@@ -1,7 +1,9 @@
 /** Hide the cursor and the panel after this long without the mouse moving. */
 const IDLE_MS = 3000
-/** How long the world's name and text stay before fading. */
-const TITLE_MS = 14000
+/** The name and text stay this long, plus the time to read the text… */
+const TITLE_MS = 5000
+/** …at about 17 characters a second (a slow, unhurried reading). */
+const MS_PER_CHARACTER = 60
 
 /**
  * The quiet layer over the canvas: the world's name and its short text, which
@@ -35,15 +37,23 @@ export class Overlay {
 		tag.className = "world-seed"
 		tag.textContent = code
 		heading.append(label, tag)
-		const body = document.createElement("p")
+		// One paragraph per line of the text: the model, the rule, what to watch.
+		const body = document.createElement("div")
 		body.className = "world-text"
-		body.textContent = text
+		for (const line of text.split("\n")) {
+			const paragraph = document.createElement("p")
+			paragraph.textContent = line
+			body.append(paragraph)
+		}
 		this.title.append(heading, body)
 		this.title.classList.add("visible")
 		window.clearTimeout(this.titleTimer)
-		this.titleTimer = window.setTimeout(() => {
-			this.title.classList.remove("visible")
-		}, TITLE_MS)
+		this.titleTimer = window.setTimeout(
+			() => {
+				this.title.classList.remove("visible")
+			},
+			TITLE_MS + text.length * MS_PER_CHARACTER,
+		)
 	}
 
 	/** H: keep the panel hidden even when the mouse moves. */

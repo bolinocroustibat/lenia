@@ -125,10 +125,15 @@ function start(): void {
 		sowSeed(nextSeed)
 		renderer.clearTrails()
 		stepCredit = 0
+		showWorldTitle(next)
+	}
+
+	/** The world's name and text, fading out once read. */
+	function showWorldTitle(shown: World): void {
 		overlay.showTitle(
-			localize(next.name, language),
-			worldCode(next, language),
-			localize(next.text, language),
+			localize(shown.name, language),
+			worldCode(shown, language),
+			localize(shown.text, language),
 		)
 	}
 
@@ -279,6 +284,8 @@ function start(): void {
 		} else if (key === "g") {
 			// Same world, other starting matter.
 			if (world) pendingWorld = world
+		} else if (key === "i") {
+			if (world) showWorldTitle(world)
 		} else if (key === "h") {
 			overlay.toggleHidden()
 		} else if (key === "s") {
