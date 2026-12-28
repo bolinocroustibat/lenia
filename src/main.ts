@@ -7,7 +7,12 @@ import {
 } from "./gl/context"
 import { createArtParams } from "./params"
 import { Renderer } from "./render/display"
-import { type Ambiance, ambianceUniforms, PHOSPHORE } from "./render/palettes"
+import {
+	type Ambiance,
+	type AmbianceUniforms,
+	ambianceUniforms,
+	PHOSPHORE,
+} from "./render/palettes"
 import { FlowSimulation, gridSizeForCanvas, type Stir } from "./sim/flow"
 import { generateWorld, KERNEL_SCALE, randomSeed } from "./sim/genome"
 import { WorldDeck, worldName } from "./sim/worlds"
@@ -178,7 +183,7 @@ function start(): void {
 				width: sim.gridWidth,
 				height: sim.gridHeight,
 			},
-			cycle.shape(look, season),
+			withDither(cycle.shape(look, season), params.dither),
 			now / 1000,
 		)
 
@@ -208,6 +213,8 @@ function start(): void {
 			pendingSeed = randomSeed()
 		} else if (key === "h") {
 			overlay.toggleHidden()
+		} else if (key === "d") {
+			params.dither = !params.dither
 		} else if (key === "s") {
 			screenshotRequested = true
 		} else if (key === "l") {
@@ -271,3 +278,8 @@ function start(): void {
 }
 
 start()
+
+/** The look with its dithering turned off when the visitor asked so. */
+function withDither(look: AmbianceUniforms, on: boolean): AmbianceUniforms {
+	return on ? look : { ...look, dither: 0 }
+}

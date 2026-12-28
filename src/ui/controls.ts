@@ -24,6 +24,7 @@ export function mountControls(
 		max: 4,
 		step: 0.25,
 	})
+	pane.addBinding(params, "dither", { label: "Trame" })
 	pane.addButton({ title: "Nouveau monde" }).on("click", actions.onNewWorld)
 	const pause = pane.addButton({ title: pauseTitle(params) })
 	pause.on("click", () => {

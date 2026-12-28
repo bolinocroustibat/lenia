@@ -10,7 +10,7 @@ and the costs and risks. None of them is started.
 | [Color by speed](speed-coloring.md) | still matter smolders, moving matter lights up | low to medium |
 | [Afterglow per channel](channel-afterglow.md) | each kind of matter fades at its own rate, comet tails | low |
 | [Isolines](isolines.md) | contour lines on the density, topographic or engraved | low |
-| [Dithering and halftone](dithering.md) | 1-bit monitor, risograph or newspaper texture | low |
 
-Done so far on this track: the single _Phosphore_ ambiance, and the seasons
-([src/cycles.ts](../../src/cycles.ts)).
+Done so far on this track: the single _Phosphore_ ambiance, the seasons
+([src/cycles.ts](../../src/cycles.ts)), and dithering (`COMPOSITE_FRAG` in
+[src/render/renderGlsl.ts](../../src/render/renderGlsl.ts)).

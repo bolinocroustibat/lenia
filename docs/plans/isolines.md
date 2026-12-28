@@ -48,7 +48,7 @@ can become a pure line drawing.
 - The trail blend will smear moving lines. That may look good (ghost
   lines), or need contours drawn after the trail blend, which means splitting
   the scene shader output.
-- Thin lines and the grain or dither may fight: test with the dither plan.
+- Thin lines and the grain or dithering may fight: test with dithering on and off (`D`).
 
 ## How to test
 
