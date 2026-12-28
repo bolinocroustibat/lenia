@@ -108,3 +108,89 @@ body.ui-hidden .art-pane {
 .world-text:empty {
 	display: none;
 }
+
+/* The rule's equations and parameters, opened from the panel or with P. */
+.rule-sheet {
+	position: fixed;
+	top: 1rem;
+	left: 1rem;
+	max-width: calc(100vw - 2rem);
+	max-height: calc(100vh - 2rem);
+	overflow: auto;
+	padding: 0.9rem 1.1rem 1rem;
+	background: rgba(1, 8, 4, 0.86);
+	border: 1px solid rgba(120, 255, 150, 0.18);
+	border-radius: 6px;
+	color: rgba(226, 255, 226, 0.88);
+	font:
+		12px / 1.5 ui-monospace,
+		"SF Mono",
+		Menlo,
+		monospace;
+	z-index: 2;
+}
+
+.rule-sheet[hidden] {
+	display: none;
+}
+
+.rule-sheet h2 {
+	margin: 0 2rem 0.5rem 0;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.rule-equations p,
+.rule-globals {
+	margin: 0;
+}
+
+.rule-globals {
+	margin: 0.5rem 0 0.6rem;
+	opacity: 0.75;
+}
+
+.rule-sheet table {
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.rule-sheet th,
+.rule-sheet td {
+	padding: 1px 0.7rem 1px 0;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.rule-sheet th {
+	font-weight: 400;
+	opacity: 0.55;
+	border-bottom: 1px solid rgba(120, 255, 150, 0.18);
+}
+
+.rule-sheet th:nth-child(2),
+.rule-sheet td:nth-child(2),
+.rule-sheet th:last-child,
+.rule-sheet td:last-child {
+	text-align: left;
+}
+
+.rule-channel {
+	color: var(--channel);
+}
+
+.rule-close {
+	position: absolute;
+	top: 0.4rem;
+	right: 0.6rem;
+	background: none;
+	border: none;
+	color: inherit;
+	font-size: 18px;
+	cursor: pointer;
+	opacity: 0.6;
+}
+
+.rule-close:hover {
+	opacity: 1;
+}

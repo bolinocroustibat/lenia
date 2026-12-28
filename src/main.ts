@@ -39,6 +39,7 @@ import {
 import { mountControls } from "./ui/controls"
 import { Overlay } from "./ui/overlay"
 import { PointerInput } from "./ui/pointer"
+import { RuleSheet } from "./ui/ruleSheet"
 
 /** Cells the field aims for; bigger screens get bigger cells, so the composition holds. */
 const TARGET_CELLS = 70_000
@@ -87,6 +88,7 @@ function start(): void {
 	const deck = new WorldDeck()
 	const pointer = new PointerInput(canvas)
 	const overlay = new Overlay()
+	const ruleSheet = new RuleSheet()
 	let world: World | undefined
 	/** Seed of the matter the world started from. */
 	let seed = 0
@@ -115,6 +117,7 @@ function start(): void {
 			onNewWorld: () => {
 				pendingWorld = deck.next()
 			},
+			onToggleRule: () => ruleSheet.toggle(),
 			onPickWorld: (id) => {
 				pendingWorld =
 					WORLDS.find((entry) => entry.id === id) ?? worldFromRule(randomSeed())
@@ -138,6 +141,7 @@ function start(): void {
 		stepCredit = 0
 		showWorldTitle(next)
 		controls.showWorld(next.id)
+		ruleSheet.setWorld(next)
 	}
 
 	/** The world's name and text, fading out once read. */
@@ -298,6 +302,8 @@ function start(): void {
 			if (world) pendingWorld = world
 		} else if (key === "i") {
 			if (world) showWorldTitle(world)
+		} else if (key === "p") {
+			ruleSheet.toggle()
 		} else if (key === "h") {
 			overlay.toggleHidden()
 		} else if (key === "s") {
@@ -371,6 +377,7 @@ function start(): void {
 			controls.dispose()
 			pointer.dispose()
 			overlay.dispose()
+			ruleSheet.dispose()
 			flow.dispose()
 			classic.dispose()
 			renderer.dispose()

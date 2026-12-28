@@ -20,6 +20,8 @@ const RANDOM_RULE = ""
 
 export interface ControlActions {
 	onNewWorld: () => void
+	/** Open or close the sheet of the rule's parameters. */
+	onToggleRule: () => void
 	/** A world picked in the selector, by id ("" for a random rule). */
 	onPickWorld: (id: string) => void
 }
@@ -53,6 +55,9 @@ export function mountControls(
 		if (!following) actions.onPickWorld(event.value)
 	})
 	pane.addButton({ title: "Nouveau monde" }).on("click", actions.onNewWorld)
+	pane
+		.addButton({ title: "Paramètres de la règle" })
+		.on("click", actions.onToggleRule)
 
 	return {
 		refresh: () => pane.refresh(),

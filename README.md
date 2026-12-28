@@ -19,15 +19,16 @@ This page runs **Flow Lenia** (Plantec, Chan et al., 2022). Classic Lenia create
 
 ### Keys
 
-| Key     | Action                        |
-| ------- | ----------------------------- |
-| `Space` | pause / play                  |
-| `N`     | next world                    |
-| `R`     | a random, never-seen rule     |
-| `G`     | same world, new seed          |
-| `I`     | show the world's text again   |
-| `H`     | hide the panel                |
-| `S`     | save a PNG                    |
+| Key     | Action                            |
+| ------- | --------------------------------- |
+| `Space` | pause / play                      |
+| `N`     | next world                        |
+| `R`     | a random, never-seen rule         |
+| `G`     | same world, new seed              |
+| `I`     | show the world's text again       |
+| `P`     | the rule's equations and numbers  |
+| `H`     | hide the panel                    |
+| `S`     | save a PNG                        |
 
 The panel and the cursor fade out after three seconds without mouse movement.
 

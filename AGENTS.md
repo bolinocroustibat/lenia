@@ -5,7 +5,7 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 ## What this is
 
 An art piece: a standalone TypeScript / WebGL2 **Flow Lenia** world that runs
-by itself, with a minimal UI (speed, a world selector, new world; Space pauses). One curated world runs
+by itself, with a minimal UI (speed, a world selector, new world, the rule's numbers; Space pauses). One curated world runs
 **classic Lenia** instead. The field lives in RGBA32F textures: RGB = three
 kinds of matter. It advances with a ping-pong step.
 
@@ -104,6 +104,12 @@ when a world loads, and the renderer never knows which one runs.
   the first world of a visit.
 - Curated rules were surveyed with one start each; with seeds 11, 22 and 33
   every curated world still moved after 4000 steps, a few of them slowly.
+
+## Rule sheet
+
+[src/ui/ruleSheet.ts](src/ui/ruleSheet.ts) (button in the panel, or `P`) shows the
+loaded rule's equations and one row per kernel. Its equations are written by
+hand: rewrite them if a shader's formula changes.
 
 ## Rendering
 
