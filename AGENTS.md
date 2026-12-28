@@ -5,7 +5,7 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 ## What this is
 
 An art piece: a standalone TypeScript / WebGL2 **Flow Lenia** world that runs
-by itself, with a minimal UI (speed, a world selector, new world, the rule's numbers; Space pauses). One curated world runs
+by itself, with a minimal UI (speed, definition, a world selector, new world, the rule's numbers; Space pauses). One curated world runs
 **classic Lenia** instead. The field lives in RGBA32F textures: RGB = three
 kinds of matter. It advances with a ping-pong step.
 
@@ -43,7 +43,9 @@ One step = three passes:
 
 Perf notes: neighbors wrap through the REPEAT sampler (`texture()`), not integer
 `%`. Per-tap integer modulo made the affinity pass ~3× slower. Cost scales
-with cells × kernel radius², so `TARGET_CELLS` ([src/main.ts](src/main.ts)) and
+with cells × kernel radius², so the definition (`ArtParams.cells`, [src/params.ts](src/params.ts):
+70 000, 120 000 or 170 000 cells, chosen in the panel; changing it reloads the
+world from the same seed) and
 `KERNEL_SCALE` ([src/sim/genome.ts](src/sim/genome.ts)) are the main levers.
 `main.ts` lowers steps per frame, then coarsens cells, when frames run long.
 

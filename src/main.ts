@@ -41,8 +41,6 @@ import { Overlay } from "./ui/overlay"
 import { PointerInput } from "./ui/pointer"
 import { RuleSheet } from "./ui/ruleSheet"
 
-/** Cells the field aims for; bigger screens get bigger cells, so the composition holds. */
-const TARGET_CELLS = 70_000
 /** A drag moves matter by this share of the pointer's own motion. */
 const STIR_GAIN = 0.35
 
@@ -55,9 +53,10 @@ const MAX_COARSEN = 2
 function cellSizeFor(
 	cssWidth: number,
 	cssHeight: number,
+	cells: number,
 	coarsen: number,
 ): number {
-	const size = Math.sqrt((cssWidth * cssHeight) / TARGET_CELLS)
+	const size = Math.sqrt((cssWidth * cssHeight) / cells)
 	return Math.min(8, Math.max(3, size)) * coarsen
 }
 
@@ -118,6 +117,11 @@ function start(): void {
 				pendingWorld = deck.next()
 			},
 			onToggleRule: () => ruleSheet.toggle(),
+			// The same world from the same seed: stretched matter would not hold.
+			onDefinition: () => {
+				pendingWorld = world
+				pendingSeed = seed
+			},
 			onPickWorld: (id) => {
 				pendingWorld =
 					WORLDS.find((entry) => entry.id === id) ?? worldFromRule(randomSeed())
@@ -180,7 +184,12 @@ function start(): void {
 		// A classic creature may ask for bigger cells, to show bigger.
 		const zoom = world?.rule.engine === "classic" ? world.rule.creature.zoom : 1
 		const cellSize =
-			cellSizeFor(canvas.clientWidth, canvas.clientHeight, coarsen) * zoom
+			cellSizeFor(
+				canvas.clientWidth,
+				canvas.clientHeight,
+				params.cells,
+				coarsen,
+			) * zoom
 		const grid = gridSizeForCanvas(
 			canvas.clientWidth,
 			canvas.clientHeight,

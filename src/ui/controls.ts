@@ -22,6 +22,8 @@ export interface ControlActions {
 	onNewWorld: () => void
 	/** Open or close the sheet of the rule's parameters. */
 	onToggleRule: () => void
+	/** The grid's definition changed. */
+	onDefinition: () => void
 	/** A world picked in the selector, by id ("" for a random rule). */
 	onPickWorld: (id: string) => void
 }
@@ -40,6 +42,12 @@ export function mountControls(
 		max: 4,
 		step: 0.25,
 	})
+	pane
+		.addBinding(params, "cells", {
+			label: "Définition",
+			options: { Basse: 70_000, Moyenne: 120_000, Haute: 170_000 },
+		})
+		.on("change", actions.onDefinition)
 	const picker = pane.addBlade({
 		view: "list",
 		label: "Monde",
