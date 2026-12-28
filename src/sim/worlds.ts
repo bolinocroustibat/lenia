@@ -5,6 +5,10 @@ import {
 	type ClassicCreature,
 	HYDROGEMINIUM,
 } from "./classicCreatures"
+import { randomSeed } from "./genome"
+
+/** The deck's card for a random, never-seen rule. */
+const RANDOM = -1
 
 /** A text in every language of src/worlds.json, keyed by language code. */
 export type Localized = Readonly<Record<string, string>>
@@ -171,26 +175,35 @@ export function sameWorld(a: World, b: World): boolean {
 	)
 }
 
-/** Endless shuffled walk through the curated worlds, never repeating back to back. */
+/**
+ * Endless shuffled walk through the curated worlds, never repeating back to
+ * back. Each round also holds one never-seen rule, drawn at random, though
+ * never as the very first world of a visit.
+ */
 export class WorldDeck {
 	private order: number[] = []
-	private last = -1
+	private last = -2
+	private dealt = 0
 
 	next(): World {
 		if (this.order.length === 0) {
-			this.order = WORLDS.map((_, index) => index)
+			// RANDOM stands for the random rule; the others index WORLDS.
+			this.order = [...WORLDS.map((_, index) => index), RANDOM]
 			for (let i = this.order.length - 1; i > 0; i--) {
 				const j = Math.floor(Math.random() * (i + 1))
 				const swap = this.order[i] ?? 0
 				this.order[i] = this.order[j] ?? 0
 				this.order[j] = swap
 			}
-			if (this.order.length > 1 && this.order[0] === this.last) {
+			const first = this.order[0]
+			if (first === this.last || (this.dealt === 0 && first === RANDOM)) {
 				this.order.push(this.order.shift() ?? 0)
 			}
 		}
 		const index = this.order.shift() ?? 0
 		this.last = index
+		this.dealt++
+		if (index === RANDOM) return worldFromRule(randomSeed())
 		return WORLDS[index] ?? worldFromRule(1)
 	}
 }

@@ -99,6 +99,9 @@ when a world loads, and the renderer never knows which one runs.
 - The URL: `#world=<id>` (curated) or `#rule=<n>` (random rule), then
   `&seed=<n>`, then `&lang=<code>` if the URL asked for one. Keys are English
   whatever the language shown, and so are world ids (the English name).
+- `WorldDeck` ([src/sim/worlds.ts](src/sim/worlds.ts)) deals the worlds (`N`, the
+  button) in shuffled rounds: the curated worlds plus one random rule, never
+  the first world of a visit.
 - Curated rules were surveyed with one start each; with seeds 11, 22 and 33
   every curated world still moved after 4000 steps, a few of them slowly.
 
