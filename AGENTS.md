@@ -5,9 +5,9 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 ## What this is
 
 An art piece: a standalone TypeScript / WebGL2 **Flow Lenia** world that runs
-by itself, with a minimal UI (speed, new world, pause). The
-field lives in RGBA32F textures: RGB = three kinds of matter. It advances with
-a ping-pong step.
+by itself, with a minimal UI (speed, new world, pause). One curated world runs
+**classic Lenia** instead. The field lives in RGBA32F textures: RGB = three
+kinds of matter. It advances with a ping-pong step.
 
 ## Tooling
 
@@ -47,13 +47,35 @@ with cells × kernel radius², so `TARGET_CELLS` ([src/main.ts](src/main.ts)) an
 `KERNEL_SCALE` ([src/sim/genome.ts](src/sim/genome.ts)) are the main levers.
 `main.ts` lowers steps per frame, then coarsens cells, when frames run long.
 
+## Classic Lenia
+
+Code: [src/sim/classic.ts](src/sim/classic.ts), shaders in
+[src/sim/classicGlsl.ts](src/sim/classicGlsl.ts), creatures (rule + exact
+pattern, from Bert Chan) in [src/sim/classicCreatures.ts](src/sim/classicCreatures.ts).
+`A <- clip(A + dt * G(K * A), 0, 1)` on one field channel, so matter is not
+conserved. Both engines implement `Simulation`
+([src/sim/simulation.ts](src/sim/simulation.ts)); `main.ts` switches engine
+when a world loads, and the renderer never knows which one runs.
+- Only one copy of Hydrogeminium natans is sown: two copies that collide flood
+  the whole field within ~1500 steps. Alone it ran 30 000 steps at constant mass.
+- `needsReseed` (checked every 5 s) sows again after a flood or an extinction.
+- `densityScale` (the seasons' `density`) has no effect on classic worlds.
+- A drag drags matter along (advection pass); a tap sows noise, which dies out.
+
 ## Worlds
 
-- A world is one integer seed. `generateWorld` ([src/sim/genome.ts](src/sim/genome.ts))
+- The curated list, with names and texts in every language, is data:
+  [src/worlds.json](src/worlds.json) (`languages`: the first is the fallback).
+  Each entry points to its rule: a Flow `seed`, or a classic `creature` id
+  registered in `CREATURES` ([src/sim/worlds.ts](src/sim/worlds.ts)). The page
+  picks the visitor's browser language. A text says what forms and which rule
+  makes it: rewrite it if a world's rule changes.
+- The URL keeps `#monde=<id>` for curated worlds, `#seed=<n>` for random ones
+  (old `#seed=` links still find their curated world).
+- A Flow world is one integer seed. `generateWorld` ([src/sim/genome.ts](src/sim/genome.ts))
   draws 15 kernels with a mulberry32 PRNG, in the parameter ranges of the
   Flow Lenia paper. Changing the draw order or the ranges changes every seed,
   and the curated list would then need a new survey.
-- Curated seeds and their names: [src/sim/worlds.ts](src/sim/worlds.ts).
 - Initial matter: [src/sim/seed.ts](src/sim/seed.ts), seeded from the world seed.
 
 ## Rendering
@@ -79,7 +101,7 @@ status line, or delete the file, when one gets built.
 
 ## Dev hooks
 
-In dev only, `window.lenia` exposes `load(seed)`, `steps(n)`, `mass()`,
-`preview(look)` (show another `Ambiance`, for tuning), `season(i)` (jump to a
-season), `cycle`, `params` and `sim`,
-for scripted surveys of seeds.
+In dev only, `window.lenia` exposes `load(seed | id)` (a seed or a curated
+world id), `steps(n)`, `mass()`, `preview(look)` (show another `Ambiance`, for
+tuning), `season(i)` (jump to a season), `cycle`, `params` and `sim` (the
+active engine), for scripted surveys of worlds.

@@ -26,6 +26,7 @@ import {
 	packFlowKernels,
 } from "./genome"
 import { seedWorld } from "./seed"
+import type { Simulation, Stir } from "./simulation"
 
 /** Flow Lenia time step. */
 const DT = 0.2
@@ -50,15 +51,6 @@ export function gridSizeForCanvas(
 	}
 }
 
-/** A stir from the pointer, in cells and cells per step. */
-export interface Stir {
-	x: number
-	y: number
-	vx: number
-	vy: number
-	radius: number
-}
-
 interface FlowTargets {
 	textures: [WebGLTexture, WebGLTexture]
 	framebuffer: WebGLFramebuffer
@@ -69,7 +61,7 @@ interface FlowTargets {
  * affinity (convolutions + growth), flow (Sobel gradients), then
  * reintegration (matter moves, and its total is conserved).
  */
-export class FlowSimulation {
+export class FlowSimulation implements Simulation {
 	/** Multiplies the world's theta (see Season.density). */
 	densityScale = 1
 	private field: PingPong | undefined

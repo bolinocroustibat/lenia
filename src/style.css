@@ -52,11 +52,12 @@ body.ui-hidden .art-pane {
 	position: fixed;
 	left: 2rem;
 	bottom: 1.6rem;
-	display: flex;
-	align-items: baseline;
-	gap: 0.8rem;
-	color: rgba(255, 255, 255, 0.82);
-	mix-blend-mode: difference;
+	max-width: min(34rem, calc(100vw - 4rem));
+	color: rgba(236, 255, 236, 0.86);
+	/* A dark halo keeps the text legible over bright matter. */
+	text-shadow:
+		0 0 3px rgba(0, 0, 0, 0.9),
+		0 0 12px rgba(0, 0, 0, 0.7);
 	font-family:
 		"Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 	letter-spacing: 0.08em;
@@ -83,4 +84,23 @@ body.ui-hidden .art-pane {
 	font-size: 0.8rem;
 	opacity: 0.55;
 	font-variant-numeric: tabular-nums;
+}
+
+.world-heading {
+	display: flex;
+	align-items: baseline;
+	gap: 0.8rem;
+}
+
+.world-text {
+	margin: 0.5rem 0 0;
+	font-size: 1rem;
+	line-height: 1.45;
+	letter-spacing: 0.02em;
+	opacity: 0.78;
+	text-wrap: pretty;
+}
+
+.world-text:empty {
+	display: none;
 }

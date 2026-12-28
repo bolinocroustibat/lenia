@@ -1,0 +1,158 @@
+{
+	"languages": ["fr", "en"],
+	"unknown": {
+		"name": {
+			"fr": "Monde inconnu",
+			"en": "Unknown world"
+		},
+		"text": {
+			"fr": "Un monde tiré au hasard, que personne n’a encore regardé. Ses règles viennent toutes de ce seul nombre : il peut grouiller de vie, ou rester figé.",
+			"en": "A world drawn at random, that no one has watched yet. All its rules come from this one number: it may teem with life, or stay still."
+		}
+	},
+	"worlds": [
+		{
+			"id": "plancton",
+			"engine": "flow",
+			"seed": 1,
+			"name": {
+				"fr": "Plancton",
+				"en": "Plankton"
+			},
+			"text": {
+				"fr": "Une goutte d’eau au microscope : cellules cerclées d’anneaux, sphères piquetées de points, têtards qui s’étirent. Le vert pâle sert de point d’attache, les deux autres matières sont attirées par lui ; le vert vif, très exigeant sur sa densité, trace des contours nets.",
+				"en": "A drop of water under a microscope: ringed cells, dotted spheres, tadpoles stretching out. Pale green is the anchor that both other kinds of matter are drawn to; bright green, very strict about its density, draws sharp outlines."
+			}
+		},
+		{
+			"id": "meduses",
+			"engine": "flow",
+			"seed": 2,
+			"name": {
+				"fr": "Méduses",
+				"en": "Jellyfish"
+			},
+			"text": {
+				"fr": "Des corps translucides aux contours concentriques, qui ondulent et se replient sur eux-mêmes comme des ombrelles. Le vert sombre perçoit loin et ne tolère qu’une densité très précise ; le vif le poursuit, et le pâle et le sombre s’attirent l’un l’autre, d’où ces enveloppes en couches.",
+				"en": "Translucent bodies with concentric outlines, rippling and folding over like umbrellas. Dark green senses far and accepts only a very precise density; bright green chases it, and pale and dark attract each other, which layers these envelopes."
+			}
+		},
+		{
+			"id": "mitose",
+			"engine": "flow",
+			"seed": 8,
+			"name": {
+				"fr": "Mitose",
+				"en": "Mitosis"
+			},
+			"text": {
+				"fr": "De grosses cellules remplies de noyaux, qui bourgeonnent puis se séparent en deux. Le vert vif, la matière la plus attachée à elle-même, suit la moindre trace des deux autres : il forme les corps, et les autres s’y logent comme des noyaux.",
+				"en": "Large cells full of nuclei, budding and then splitting in two. Bright green, the matter most attached to itself, follows the faintest trace of the other two: it makes the bodies, and the others settle inside like nuclei."
+			}
+		},
+		{
+			"id": "algues",
+			"engine": "flow",
+			"seed": 10,
+			"name": {
+				"fr": "Algues",
+				"en": "Seaweed"
+			},
+			"text": {
+				"fr": "Des filaments qui s’allongent et se tordent comme des algues dans le courant, entre quelques corps ronds et pleins. Le vert vif est attiré par la moindre trace de vert sombre et s’étire le long de lui, tandis que le pâle se tasse en masses compactes.",
+				"en": "Filaments that lengthen and twist like seaweed in a current, among a few round, solid bodies. Bright green is drawn to the faintest trace of dark green and stretches along it, while pale green packs into compact masses."
+			}
+		},
+		{
+			"id": "corail",
+			"engine": "flow",
+			"seed": 16,
+			"name": {
+				"fr": "Corail",
+				"en": "Coral"
+			},
+			"text": {
+				"fr": "Des massifs blancs grumeleux, comme des coraux ou des cervelles, qui s’égrènent en perles, et des anneaux verts qui dérivent entre eux. Ici les trois matières sont fortement liées les unes aux autres ; le pâle, très exigeant, se plisse en textures serrées.",
+				"en": "Lumpy white masses, like coral or brains, that crumble into beads, with green rings drifting between them. Here all three kinds of matter are tightly bound to one another; pale green, very strict, folds into dense textures."
+			}
+		},
+		{
+			"id": "essaim",
+			"engine": "flow",
+			"seed": 19,
+			"name": {
+				"fr": "Essaim",
+				"en": "Swarm"
+			},
+			"text": {
+				"fr": "Des nuées de petits points vert sombre, réguliers comme un banc de poissons, que traversent des corps plus denses. Le vert sombre voit très court et préfère être presque seul : chaque grain garde ses distances avec ses voisins, et l’ensemble forme un essaim.",
+				"en": "Clouds of small dark green dots, as even as a school of fish, crossed by denser bodies. Dark green sees only close by and prefers to be almost alone: each grain keeps its distance from its neighbors, and together they make a swarm."
+			}
+		},
+		{
+			"id": "amibes",
+			"engine": "flow",
+			"seed": 22,
+			"name": {
+				"fr": "Amibes",
+				"en": "Amoebas"
+			},
+			"text": {
+				"fr": "Des masses molles sans forme fixe, piquetées de grains, qui rampent lentement et englobent ce qu’elles touchent. Le vert sombre a peu de cohésion propre : il se laisse porter par le vif, d’où ces corps mous qui changent sans cesse de forme.",
+				"en": "Soft masses with no fixed shape, speckled with grains, that creep slowly and engulf what they touch. Dark green has little cohesion of its own: it lets bright green carry it, hence these soft bodies that keep changing shape."
+			}
+		},
+		{
+			"id": "chenilles",
+			"engine": "flow",
+			"seed": 33,
+			"name": {
+				"fr": "Chenilles",
+				"en": "Caterpillars"
+			},
+			"text": {
+				"fr": "Des anneaux crénelés comme des engrenages, qui s’allongent parfois en longs corps segmentés et rampent. Les matières s’influencent peu ; le vert pâle, qui domine, s’organise seul en bordures dentelées, et le vif s’accroche à lui.",
+				"en": "Notched rings like gears, which sometimes stretch into long segmented bodies and crawl. The kinds of matter barely affect each other; pale green, the strongest, arranges itself into toothed edges, and bright green clings to it."
+			}
+		},
+		{
+			"id": "cristaux",
+			"engine": "flow",
+			"seed": 35,
+			"name": {
+				"fr": "Cristaux",
+				"en": "Crystals"
+			},
+			"text": {
+				"fr": "Des losanges et des octogones remplis d’un réseau régulier de points, qui grandissent lentement comme des cristaux. Le vert vif, très attaché à lui-même mais avide d’espace, se range en grains également espacés : un réseau cristallin.",
+				"en": "Diamonds and octagons filled with a regular lattice of dots, growing slowly like crystals. Bright green, strongly attached to itself yet wanting room, lines up in evenly spaced grains: a crystal lattice."
+			}
+		},
+		{
+			"id": "constellations",
+			"engine": "flow",
+			"seed": 40,
+			"name": {
+				"fr": "Constellations",
+				"en": "Constellations"
+			},
+			"text": {
+				"fr": "Des cercles de points isolés, comme des étoiles, autour de corps pâles et de comètes à tête brillante. Le vert sombre, peu cohésif, se disperse en grains qui gardent leurs distances, et le vif colle à la moindre trace de pâle, d’où ces têtes lumineuses.",
+				"en": "Circles of lone dots, like stars, around pale bodies and bright-headed comets. Dark green, loosely held together, scatters into grains that keep their distance, and bright green sticks to the faintest trace of pale, hence the glowing heads."
+			}
+		},
+		{
+			"id": "nageuse",
+			"engine": "classic",
+			"creature": "hydrogeminium",
+			"name": {
+				"fr": "Nageuse",
+				"en": "Swimmer"
+			},
+			"text": {
+				"fr": "Une seule créature, venue du Lenia classique de Bert Chan, qui nage en ondulant. Ici la matière n’est pas conservée : chaque point naît ou meurt selon la densité qu’il sent autour de lui, sur trois anneaux. Un équilibre si fragile qu’une seconde nageuse, en la percutant, ferait déborder le monde.",
+				"en": "A single creature from Bert Chan’s classic Lenia, swimming with a wriggle. Here matter is not conserved: each point is born or dies from the density it senses around it, on three rings. A balance so fragile that a second swimmer, bumping into it, would flood the world."
+			}
+		}
+	]
+}

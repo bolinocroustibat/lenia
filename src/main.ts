@@ -8,9 +8,22 @@ import {
 import { createArtParams } from "./params"
 import { Renderer } from "./render/display"
 import { type Ambiance, ambianceUniforms, PHOSPHORE } from "./render/palettes"
-import { FlowSimulation, gridSizeForCanvas, type Stir } from "./sim/flow"
+import { ClassicSimulation } from "./sim/classic"
+import { FlowSimulation, gridSizeForCanvas } from "./sim/flow"
 import { generateWorld, KERNEL_SCALE, randomSeed } from "./sim/genome"
-import { WorldDeck, worldName } from "./sim/worlds"
+import type { Simulation, Stir } from "./sim/simulation"
+import {
+	localize,
+	pickLanguage,
+	sameWorld,
+	WORLDS,
+	type World,
+	WorldDeck,
+	worldCode,
+	worldFromHash,
+	worldFromSeed,
+	worldHash,
+} from "./sim/worlds"
 import { mountControls } from "./ui/controls"
 import { Overlay } from "./ui/overlay"
 import { PointerInput } from "./ui/pointer"
@@ -19,6 +32,9 @@ import { PointerInput } from "./ui/pointer"
 const TARGET_CELLS = 70_000
 /** A drag moves matter by this share of the pointer's own motion. */
 const STIR_GAIN = 0.35
+
+/** Seconds between checks that a world whose matter is not conserved still lives. */
+const HEALTH_CHECK_S = 5
 
 /** Largest factor by which a slow GPU may coarsen the cells. */
 const MAX_COARSEN = 2
@@ -30,13 +46,6 @@ function cellSizeFor(
 ): number {
 	const size = Math.sqrt((cssWidth * cssHeight) / TARGET_CELLS)
 	return Math.min(8, Math.max(3, size)) * coarsen
-}
-
-function seedFromHash(): number | undefined {
-	const match = /seed=(\d+)/.exec(window.location.hash)
-	if (!match?.[1]) return undefined
-	const seed = Number.parseInt(match[1], 10)
-	return Number.isFinite(seed) ? seed : undefined
 }
 
 function start(): void {
@@ -51,16 +60,22 @@ function start(): void {
 		return
 	}
 
+	const language = pickLanguage(navigator.languages)
+	document.documentElement.lang = language
 	const params = createArtParams()
-	const sim = new FlowSimulation(gl)
+	const flow = new FlowSimulation(gl)
+	const classic = new ClassicSimulation(gl)
+	/** The engine of the loaded world. */
+	let sim: Simulation = flow
 	const renderer = new Renderer(gl)
 	let look = ambianceUniforms(PHOSPHORE)
 	const cycle = new Cycle()
 	const deck = new WorldDeck()
 	const pointer = new PointerInput(canvas)
 	const overlay = new Overlay()
-	let seed = 0
-	let pendingSeed: number | undefined = seedFromHash() ?? deck.next().seed
+	let world: World | undefined
+	let pendingWorld: World | undefined =
+		worldFromHash(window.location.hash) ?? deck.next()
 	let sown = 0
 	let stepCredit = 0
 	let budget = 1
@@ -70,21 +85,33 @@ function start(): void {
 	let slowSeconds = 0
 	let lastTime = performance.now()
 	let screenshotRequested = false
+	let healthClock = 0
 
 	const controls = mountControls(params, {
 		onNewWorld: () => {
-			pendingSeed = deck.next().seed
+			pendingWorld = deck.next()
 		},
 	})
 
-	function loadWorld(next: number): void {
-		seed = next
-		sim.setWorld(generateWorld(seed))
+	function loadWorld(next: World): void {
+		world = next
+		if (next.rule.engine === "flow") {
+			flow.setWorld(generateWorld(next.rule.seed))
+			sim = flow
+		} else {
+			classic.setCreature(next.rule.creature)
+			sim = classic
+		}
+		syncSizes()
 		sim.seed()
 		renderer.clearTrails()
 		stepCredit = 0
-		history.replaceState(null, "", `#seed=${seed}`)
-		overlay.showTitle(worldName(seed), seed)
+		history.replaceState(null, "", worldHash(next))
+		overlay.showTitle(
+			localize(next.name, language),
+			worldCode(next),
+			localize(next.text, language),
+		)
 	}
 
 	function syncSizes(): boolean {
@@ -118,9 +145,9 @@ function start(): void {
 		const elapsed = Math.min(0.1, (now - lastTime) / 1000)
 		lastTime = now
 		if (!syncSizes()) return
-		if (pendingSeed !== undefined) {
-			loadWorld(pendingSeed)
-			pendingSeed = undefined
+		if (pendingWorld) {
+			loadWorld(pendingWorld)
+			pendingWorld = undefined
 		}
 
 		// Seasons: they move only while the world lives.
@@ -169,6 +196,11 @@ function start(): void {
 				stepCredit -= 1
 				steps++
 			}
+			healthClock += elapsed
+			if (healthClock > HEALTH_CHECK_S) {
+				healthClock = 0
+				if (sim.needsReseed?.()) sim.seed()
+			}
 		}
 
 		renderer.render(
@@ -188,7 +220,7 @@ function start(): void {
 				if (!blob) return
 				const link = document.createElement("a")
 				link.href = URL.createObjectURL(blob)
-				link.download = `lenia-${seed}.png`
+				link.download = `lenia-${world?.id ?? "monde"}.png`
 				link.click()
 				URL.revokeObjectURL(link.href)
 			})
@@ -203,15 +235,15 @@ function start(): void {
 			params.paused = !params.paused
 			event.preventDefault()
 		} else if (key === "n") {
-			pendingSeed = deck.next().seed
+			pendingWorld = deck.next()
 		} else if (key === "r") {
-			pendingSeed = randomSeed()
+			pendingWorld = worldFromSeed(randomSeed())
 		} else if (key === "h") {
 			overlay.toggleHidden()
 		} else if (key === "s") {
 			screenshotRequested = true
 		} else if (key === "l") {
-			console.info(`seed ${seed}`)
+			if (world) console.info(localize(world.name, language), worldCode(world))
 		} else if (key === "m") {
 			console.info("mass", sim.mass())
 		} else {
@@ -221,25 +253,30 @@ function start(): void {
 	}
 	window.addEventListener("keydown", onKey)
 
-	// A pasted link with another seed, in an open tab.
+	// A pasted link to another world, in an open tab.
 	function onHash(): void {
-		const next = seedFromHash()
-		if (next !== undefined && next !== seed) pendingSeed = next
+		const next = worldFromHash(window.location.hash)
+		if (next && !(world && sameWorld(next, world))) pendingWorld = next
 	}
 	window.addEventListener("hashchange", onHash)
 
 	if (import.meta.env.DEV) {
 		Object.assign(window, {
 			lenia: {
-				load: (next: number) => {
-					pendingSeed = next
+				load: (next: number | string) => {
+					pendingWorld =
+						typeof next === "number"
+							? worldFromSeed(next)
+							: WORLDS.find((entry) => entry.id === next)
 				},
 				steps: (count: number) => {
 					for (let i = 0; i < count; i++) sim.step(undefined)
 					gl.finish()
 				},
 				mass: () => sim.mass(),
-				sim,
+				get sim() {
+					return sim
+				},
 				preview: (next: Ambiance) => {
 					look = ambianceUniforms(next)
 				},
@@ -263,7 +300,8 @@ function start(): void {
 			controls.dispose()
 			pointer.dispose()
 			overlay.dispose()
-			sim.dispose()
+			flow.dispose()
+			classic.dispose()
 			renderer.dispose()
 			canvas.remove()
 		})

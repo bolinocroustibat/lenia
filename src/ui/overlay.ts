@@ -1,11 +1,11 @@
 /** Hide the cursor and the panel after this long without the mouse moving. */
 const IDLE_MS = 3000
-/** How long the world's name stays before fading. */
-const TITLE_MS = 5000
+/** How long the world's name and text stay before fading. */
+const TITLE_MS = 14000
 
 /**
- * The quiet layer over the canvas: the world's name, which fades out, and
- * the idle state that hides the panel and cursor.
+ * The quiet layer over the canvas: the world's name and its short text, which
+ * fade out, and the idle state that hides the panel and cursor.
  */
 export class Overlay {
 	private readonly title: HTMLDivElement
@@ -24,15 +24,21 @@ export class Overlay {
 		this.wake()
 	}
 
-	showTitle(name: string, seed: number): void {
+	showTitle(name: string, code: string, text: string): void {
 		this.title.innerHTML = ""
+		const heading = document.createElement("div")
+		heading.className = "world-heading"
 		const label = document.createElement("span")
 		label.className = "world-name"
 		label.textContent = name
-		const code = document.createElement("span")
-		code.className = "world-seed"
-		code.textContent = `#${seed}`
-		this.title.append(label, code)
+		const tag = document.createElement("span")
+		tag.className = "world-seed"
+		tag.textContent = code
+		heading.append(label, tag)
+		const body = document.createElement("p")
+		body.className = "world-text"
+		body.textContent = text
+		this.title.append(heading, body)
 		this.title.classList.add("visible")
 		window.clearTimeout(this.titleTimer)
 		this.titleTimer = window.setTimeout(() => {
