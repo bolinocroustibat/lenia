@@ -13,12 +13,7 @@ This page runs **Flow Lenia** (Plantec, Chan et al., 2022). Classic Lenia create
 ## Experience
 
 - **Worlds**: ten hand-picked worlds (Plancton, Méduses, Corail, Essaim, Cristaux…). A world is fully defined by one integer seed, kept in the URL (`#seed=16`), so it can be shared.
-- **Ambiances**: four looks. Each one is a background, a color for each of the three kinds of matter, and its own light, glow and trails.
-  - _Abysses_: bioluminescence on ink-blue black.
-  - _Encre_: indigo, sepia and vermilion inks on paper, mixing like pigments.
-  - _Nacre_: iridescent relief, like an electron micrograph.
-  - _Braise_: embers.
-  - _Dérive_: drift slowly from one ambiance to the next.
+- **Look**: _Phosphore_, the green glow and afterglow of an old cathode-ray screen. The three kinds of matter are three greens, from deep to almost white.
 - **Touch**: click or tap to sow a blob of matter. Drag to stir; stirring moves matter without adding any.
 
 ### Keys
@@ -28,7 +23,6 @@ This page runs **Flow Lenia** (Plantec, Chan et al., 2022). Classic Lenia create
 | `Space` | pause / play               |
 | `N`     | next curated world         |
 | `R`     | a random, never-seen world |
-| `1`–`4` | ambiance                   |
 | `H`     | hide the panel             |
 | `S`     | save a PNG                 |
 
@@ -52,6 +46,6 @@ Each simulation step runs three GPU passes over a three-channel float field:
 
 Rendering turns the field into an image in four steps:
 1. A smooth B-spline sampling of the field.
-2. Per-ambiance coloring: additive light or subtractive ink.
+2. Coloring: additive light (the renderer also has a subtractive ink mode).
 3. Relief from the density gradient, iridescence, and trails.
 4. Bloom, vignette and grain.

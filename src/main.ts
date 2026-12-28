@@ -6,7 +6,7 @@ import {
 } from "./gl/context"
 import { createArtParams } from "./params"
 import { Renderer } from "./render/display"
-import { AMBIANCES, type Ambiance, AmbianceDirector } from "./render/palettes"
+import { type Ambiance, ambianceUniforms, PHOSPHORE } from "./render/palettes"
 import { FlowSimulation, gridSizeForCanvas, type Stir } from "./sim/flow"
 import { generateWorld, KERNEL_SCALE, randomSeed } from "./sim/genome"
 import { WorldDeck, worldName } from "./sim/worlds"
@@ -53,7 +53,7 @@ function start(): void {
 	const params = createArtParams()
 	const sim = new FlowSimulation(gl)
 	const renderer = new Renderer(gl)
-	const director = new AmbianceDirector(params.ambiance)
+	let look = ambianceUniforms(PHOSPHORE)
 	const deck = new WorldDeck()
 	const pointer = new PointerInput(canvas)
 	const overlay = new Overlay()
@@ -69,13 +69,7 @@ function start(): void {
 	let lastTime = performance.now()
 	let screenshotRequested = false
 
-	const selectAmbiance = (index: number) => {
-		params.ambiance = index
-		director.select(index)
-	}
-
 	const controls = mountControls(params, {
-		onAmbiance: (index) => director.select(index),
 		onNewWorld: () => {
 			pendingSeed = deck.next().seed
 		},
@@ -125,12 +119,6 @@ function start(): void {
 		if (pendingSeed !== undefined) {
 			loadWorld(pendingSeed)
 			pendingSeed = undefined
-		}
-
-		// Ambiance.
-		if (director.update(elapsed, params.drift)) {
-			params.ambiance = director.current
-			controls.refresh()
 		}
 
 		// Visitor.
@@ -183,7 +171,7 @@ function start(): void {
 				width: sim.gridWidth,
 				height: sim.gridHeight,
 			},
-			director.value(),
+			look,
 			now / 1000,
 		)
 
@@ -220,9 +208,7 @@ function start(): void {
 		} else if (key === "m") {
 			console.info("mass", sim.mass())
 		} else {
-			const index = Number.parseInt(key, 10) - 1
-			if (index >= 0 && index < AMBIANCES.length) selectAmbiance(index)
-			else return
+			return
 		}
 		controls.refresh()
 	}
@@ -247,8 +233,9 @@ function start(): void {
 				},
 				mass: () => sim.mass(),
 				sim,
-				ambiance: (index: number) => selectAmbiance(index),
-				preview: (look: Ambiance) => director.preview(look),
+				preview: (next: Ambiance) => {
+					look = ambianceUniforms(next)
+				},
 				params,
 			},
 		})

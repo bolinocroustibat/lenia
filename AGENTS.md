@@ -5,7 +5,7 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 ## What this is
 
 An art piece: a standalone TypeScript / WebGL2 **Flow Lenia** world that runs
-by itself, with a minimal UI (ambiance, drift, speed, new world, pause). The
+by itself, with a minimal UI (speed, new world, pause). The
 field lives in RGBA32F textures: RGB = three kinds of matter. It advances with
 a ping-pong step.
 
@@ -59,12 +59,12 @@ with cells × kernel radius², so `TARGET_CELLS` ([src/main.ts](src/main.ts)) an
 ## Rendering
 
 [src/render/](src/render/): `display.ts` (scene + composite), `bloom.ts`,
-`palettes.ts` (the four ambiances and the `AmbianceDirector` that crossfades and
-drifts), and `renderGlsl.ts`. Colors are sRGB hex in the palette, converted to
+`palettes.ts` (the one ambiance, `PHOSPHORE`), and `renderGlsl.ts`. Colors are sRGB hex in the palette, converted to
 linear; the composite converts back. The `ink` value mixes the additive light
 mode (0) with the subtractive ink mode (1).
 
 ## Dev hooks
 
 In dev only, `window.lenia` exposes `load(seed)`, `steps(n)`, `mass()`,
-`ambiance(i)`, `params` and `sim`, for scripted surveys of seeds.
+`preview(look)` (show another `Ambiance`, for tuning), `params` and `sim`,
+for scripted surveys of seeds.

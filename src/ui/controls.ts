@@ -1,6 +1,5 @@
 import { Pane } from "tweakpane"
 import type { ArtParams } from "../params"
-import { AMBIANCES } from "../render/palettes"
 
 export interface ArtControls {
 	/** Re-read params after a keyboard shortcut changed them. */
@@ -9,7 +8,6 @@ export interface ArtControls {
 }
 
 export interface ControlActions {
-	onAmbiance: (index: number) => void
 	onNewWorld: () => void
 }
 
@@ -20,13 +18,6 @@ export function mountControls(
 	const pane = new Pane({ title: "Lenia", expanded: false })
 	pane.element.classList.add("art-pane")
 
-	const options = Object.fromEntries(
-		AMBIANCES.map((ambiance, index) => [ambiance.name, index]),
-	)
-	pane
-		.addBinding(params, "ambiance", { label: "Ambiance", options })
-		.on("change", (event: { value: number }) => actions.onAmbiance(event.value))
-	pane.addBinding(params, "drift", { label: "Dérive" })
 	pane.addBinding(params, "speed", {
 		label: "Vitesse",
 		min: 0.25,
