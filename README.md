@@ -1,29 +1,38 @@
 # Lenia
 
-A GPU Lenia simulation in the browser, written in TypeScript and WebGL2.
+A living painting in the browser: an endless Flow Lenia world, rendered on the GPU with WebGL2.
+
+Open the page and it is already alive. Dozens of creatures form, glide, collide, merge and divide, and the world never dies out or floods the screen. Click to sow life, drag to stir the water.
 
 ## What is Lenia?
 
-[Lenia](https://chakazul.github.io/lenia.html) is a family of continuous cellular automata created by Bert Chan, generalizing Conway's Game of Life. Where Life uses binary cells, an 8-cell neighbourhood and discrete generations, Lenia makes everything continuous:
+[Lenia](https://chakazul.github.io/lenia.html) is a family of continuous cellular automata created by Bert Chan, generalizing Conway's Game of Life. Each cell holds a real value, the neighbourhood is a smooth ring-shaped kernel, and time advances in small steps. With the right parameters, self-organizing "creatures" emerge that look strikingly like microorganisms.
 
-- each cell holds a real value between 0 and 1;
-- the neighbourhood is a smooth ring-shaped kernel of radius R;
-- time advances in small steps dt.
+This page runs **Flow Lenia** (Plantec, Chan et al., 2022). Classic Lenia creates and destroys matter, so creatures die or explode unless the parameters are tuned just right. In Flow Lenia, matter only **moves**: it flows up a gradient of "affinity" computed by the kernels, and its total is conserved exactly. Almost any parameter set then produces lifelike forms, and a world can run forever.
 
-Each step convolves the field with the kernel, then feeds the result through a bell-shaped growth function (centre μ, width σ):
+## Experience
 
-    A ← clip(A + dt · G(K ∗ A), 0, 1)
+- **Worlds**: ten hand-picked worlds (Plancton, Méduses, Corail, Essaim, Cristaux…). A world is fully defined by one integer seed, kept in the URL (`#seed=16`), so it can be shared.
+- **Ambiances**: four looks. Each one is a background, a color for each of the three kinds of matter, and its own light, glow and trails.
+  - _Abysses_: bioluminescence on ink-blue black.
+  - _Encre_: indigo, sepia and vermilion inks on paper, mixing like pigments.
+  - _Nacre_: iridescent relief, like an electron micrograph.
+  - _Braise_: embers.
+  - _Dérive_: drift slowly from one ambiance to the next.
+- **Touch**: click or tap to sow a blob of matter. Drag to stir; stirring moves matter without adding any.
 
-With the right parameters, stable self-organizing patterns emerge: "creatures" that glide, rotate, pulse or replicate, and look strikingly like microorganisms.
+### Keys
 
-## Features
+| Key     | Action                     |
+| ------- | -------------------------- |
+| `Space` | pause / play               |
+| `N`     | next curated world         |
+| `R`     | a random, never-seen world |
+| `1`–`4` | ambiance                   |
+| `H`     | hide the panel             |
+| `S`     | save a PNG                 |
 
-- The whole field runs on the GPU, in float textures updated with a ping-pong step.
-- One-channel creatures: Orbium, Circium, Hydrogeminium natans and more.
-- Multi-channel rules, where up to three channels (R, G, B) interact through several kernels:
-  - three-channel Aquarium creatures (replicator, swarm);
-  - two-channel solitons, decoded from Bert Chan's published dataset.
-- Live controls (Tweakpane): μ, σ, dt, kernel radius, resolution, speed, pause/play, reset to empty or random cells.
+The panel and the cursor fade out after three seconds without mouse movement.
 
 ## Run
 
@@ -32,16 +41,17 @@ bun install
 bun run dev
 ```
 
-## What is ready
+`bun run build` makes the production bundle; `bun run check` formats and lints with Biome.
 
-The page creates a canvas, opens a WebGL2 context, and resizes the drawing buffer with the window. The simulation grid follows that window: one cell covers `resolution` CSS pixels (4 by default) and the field is stretched to fill the canvas. State stays in 32-bit float textures.
+## How it works
 
-Shaders are compiled with `compileShader` and linked into programs. Each step reads one float texture and writes the other, then swaps them. That ping-pong is the same pattern used for Life on the GPU.
+Each simulation step runs three GPU passes over a three-channel float field:
+1. **Affinity**: 15 kernels (3 per channel, plus one per pair of channels) convolve the matter, and a Gaussian growth function turns the result into an affinity map per channel.
+2. **Flow**: Sobel gradients. Matter climbs its affinity gradient, but where it gets dense it spreads down its own density gradient instead.
+3. **Reintegration tracking**: each cell sends its matter, as a small square, to where the flow points. Every cell gathers what lands on it. The overlaps of one square sum to 1, so the total of each channel is conserved.
 
-Tweakpane exposes μ, σ, dt, the kernel radius R, resolution, simulation speed, pause/play, and a reseed.
-
-## What is left
-
-The ring kernel is in place and the field starts as one Orbium creature. It keeps its published size, and Randomize moves that copy.
-
-Kernels larger than the fragment-loop cap of 16 are later work. The review is in [PLAN.md](PLAN.md).
+Rendering turns the field into an image in four steps:
+1. A smooth B-spline sampling of the field.
+2. Per-ambiance coloring: additive light or subtractive ink.
+3. Relief from the density gradient, iridescence, and trails.
+4. Bloom, vignette and grain.

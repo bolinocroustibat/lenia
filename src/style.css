@@ -22,3 +22,65 @@ canvas {
 	font-family: system-ui, sans-serif;
 	text-align: center;
 }
+
+canvas {
+	touch-action: none;
+	cursor: crosshair;
+}
+
+body.idle canvas {
+	cursor: none;
+}
+
+/* The panel: folded, translucent, gone when the visitor is still. */
+.art-pane {
+	opacity: 0.72;
+	transition: opacity 0.8s ease;
+}
+
+.art-pane:hover {
+	opacity: 1;
+}
+
+body.idle .art-pane,
+body.ui-hidden .art-pane {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.world-title {
+	position: fixed;
+	left: 2rem;
+	bottom: 1.6rem;
+	display: flex;
+	align-items: baseline;
+	gap: 0.8rem;
+	color: rgba(255, 255, 255, 0.82);
+	mix-blend-mode: difference;
+	font-family:
+		"Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+	letter-spacing: 0.08em;
+	opacity: 0;
+	transform: translateY(6px);
+	transition:
+		opacity 2.4s ease,
+		transform 2.4s ease;
+	pointer-events: none;
+	user-select: none;
+}
+
+.world-title.visible {
+	opacity: 1;
+	transform: none;
+}
+
+.world-name {
+	font-size: 1.6rem;
+	font-style: italic;
+}
+
+.world-seed {
+	font-size: 0.8rem;
+	opacity: 0.55;
+	font-variant-numeric: tabular-nums;
+}

@@ -128,46 +128,6 @@ export class PingPong {
 	}
 }
 
-export interface FieldSamplers {
-	nearest: WebGLSampler
-	linear: WebGLSampler
-}
-
-/** Nearest keeps simulation cells exact. Linear is only for stretching the field on screen. */
-export function createFieldSamplers(gl: WebGL2RenderingContext): FieldSamplers {
-	const linear = gl.getExtension("OES_texture_float_linear")
-		? gl.LINEAR
-		: gl.NEAREST
-	return {
-		nearest: createSampler(gl, gl.NEAREST),
-		linear: createSampler(gl, linear),
-	}
-}
-
-export function bindField(
-	gl: WebGL2RenderingContext,
-	unit: number,
-	texture: WebGLTexture,
-	sampler: WebGLSampler,
-): void {
-	gl.activeTexture(gl.TEXTURE0 + unit)
-	gl.bindTexture(gl.TEXTURE_2D, texture)
-	gl.bindSampler(unit, sampler)
-}
-
-function createSampler(
-	gl: WebGL2RenderingContext,
-	filter: number,
-): WebGLSampler {
-	const sampler = gl.createSampler()
-	if (!sampler) throw new Error("Could not create sampler")
-	gl.samplerParameteri(sampler, gl.TEXTURE_MIN_FILTER, filter)
-	gl.samplerParameteri(sampler, gl.TEXTURE_MAG_FILTER, filter)
-	gl.samplerParameteri(sampler, gl.TEXTURE_WRAP_S, gl.REPEAT)
-	gl.samplerParameteri(sampler, gl.TEXTURE_WRAP_T, gl.REPEAT)
-	return sampler
-}
-
 function framebufferStatus(gl: WebGL2RenderingContext, status: number): string {
 	switch (status) {
 		case gl.FRAMEBUFFER_INCOMPLETE_ATTACHMENT:

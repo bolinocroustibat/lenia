@@ -4,10 +4,10 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 
 ## What this is
 
-A standalone TypeScript / WebGL2 Lenia simulation. The field lives in RGBA32F
-textures and advances with a ping-pong step (read one texture, write the other,
-swap). The red channel can run a one-channel creature, or all three channels can
-run a multi-channel rule.
+An art piece: a standalone TypeScript / WebGL2 **Flow Lenia** world that runs
+by itself, with a minimal UI (ambiance, drift, speed, new world, pause). The
+field lives in RGBA32F textures: RGB = three kinds of matter. It advances with
+a ping-pong step.
 
 ## Tooling
 
@@ -21,47 +21,50 @@ Do not use `uv` or `python` here.
 
 ## Known noise
 
-`tsc --noEmit` reports errors like `addFolder` / `addBinding` / `addButton` /
-`refresh` "does not exist on type 'Pane'". This is a `typescript@7.0.2`
-(native-port preview) type-resolution issue with tweakpane, not a real bug.
+`tsc --noEmit` reports errors like `addBinding` / `addButton` / `refresh`
+"does not exist on type 'Pane'". This is a `typescript@7.0.2` (native-port
+preview) type-resolution issue with tweakpane, not a real bug.
 Trust `bun run build`, which passes.
 
-## The simulation rule
+## The simulation (Flow Lenia)
 
-One-channel step (`SIM_FRAG` in [src/sim/glsl.ts](src/sim/glsl.ts)):
+Code: [src/sim/flow.ts](src/sim/flow.ts), shaders in [src/sim/flowGlsl.ts](src/sim/flowGlsl.ts).
+One step = three passes:
+1. `AFFINITY_FRAG`: `U[dest] = sum_k h_k * G_k(K_k * A[source])`, with Gaussian
+   growth `2 exp(-((u - mu)/sigma)^2 / 2) - 1`. Kernels are packed 4 per RGBA
+   layer of a `TEXTURE_2D_ARRAY` (always `MAX_FLOW_KERNELS / 4` layers), sorted by
+   size, and each layer loops over its own footprint (`u_reach`).
+2. `FLOW_FRAG`: unnormalized Sobel. `F_c = (1 - a_c) grad U_c - a_c grad A_sum`,
+   `a_c = clip((A_c / theta)^2, 0, 1)`. Writes the displacement `dt * F` (clipped to
+   `REINTEGRATION_RADIUS - SPREAD`) to two RGBA32F targets with MRT. The pointer
+   stir is added here.
+3. `REINTEGRATE_FRAG`: reintegration tracking. Total matter per channel is
+   conserved exactly; do not add clipping.
 
-`A <- clip(A + dt * G(K * A), 0, 1)`
+Perf notes: neighbors wrap through the REPEAT sampler (`texture()`), not integer
+`%`. Per-tap integer modulo made the affinity pass ~3× slower. Cost scales
+with cells × kernel radius², so `TARGET_CELLS` ([src/main.ts](src/main.ts)) and
+`KERNEL_SCALE` ([src/sim/genome.ts](src/sim/genome.ts)) are the main levers.
+`main.ts` lowers steps per frame, then coarsens cells, when frames run long.
 
-Multi-channel step (`CHANNEL_FRAG`), used when `params.channels` is set:
+## Worlds
 
-`A_dest <- clip(A_dest + dt * sum_sensors (h / H_dest) * G(K * A_source), 0, 1)`
-- `prepareChannelRule` in [src/sim/channels.ts](src/sim/channels.ts) sets each
-  sensor's `weight = strength / H_dest`, where `H_dest` is the sum of strengths
-  writing into that destination channel.
-- Polynomial growth: `2 * max(0, 1 - x^2 / 9)^4 - 1`, with `x = (potential - mu) / sigma`.
-- Polynomial ring kernel core: `(4 f (1 - f))^4` per ring (`buildRingShell`).
-- Each sensor kernel is normalized to sum 1 on its own, then weighted by `h / H_dest`.
+- A world is one integer seed. `generateWorld` ([src/sim/genome.ts](src/sim/genome.ts))
+  draws 15 kernels with a mulberry32 PRNG, in the parameter ranges of the
+  Flow Lenia paper. Changing the draw order or the ranges changes every seed,
+  and the curated list would then need a new survey.
+- Curated seeds and their names: [src/sim/worlds.ts](src/sim/worlds.ts).
+- Initial matter: [src/sim/seed.ts](src/sim/seed.ts), seeded from the world seed.
 
-The channel convolution loops over each sensor's own `radius` (not a fixed cap),
-so cost scales with the actual kernels, not `MAX_KERNEL_RADIUS`.
+## Rendering
 
-## Limits
+[src/render/](src/render/): `display.ts` (scene + composite), `bloom.ts`,
+`palettes.ts` (the four ambiances and the `AmbianceDirector` that crossfades and
+drifts), and `renderGlsl.ts`. Colors are sRGB hex in the palette, converted to
+linear; the composite converts back. The `ink` value mixes the additive light
+mode (0) with the subtractive ink mode (1).
 
-In [src/sim/kernel.ts](src/sim/kernel.ts):
-- `MAX_SENSORS = 15` (uniform array size and shader loop bound).
-- `MAX_KERNEL_RADIUS = 20` (R slider cap and kernel-loop bound for `SIM_FRAG`).
+## Dev hooks
 
-## Rule switching
-
-- `applyCreatureRule` ([src/sim/creature.ts](src/sim/creature.ts)) sets the
-  one-channel params and clears `params.channels` (back to the color ramp).
-- `applyChannelRule` ([src/sim/channels.ts](src/sim/channels.ts)) sets
-  `params.channels` (the rule). Display uses raw RGB when `params.channels` is set.
-
-## Creature data
-
-- Three-channel Aquarium presets: [src/sim/aquarium.ts](src/sim/aquarium.ts).
-- Two-channel solitons: [src/sim/solitons.ts](src/sim/solitons.ts). This file is
-  **generated** by [scripts/decode-222.ts](scripts/decode-222.ts) from Bert Chan's
-  `222.json`; do not hand-edit it. Only the genotypes that survive Play get a
-  button in [src/ui/controls.ts](src/ui/controls.ts).
+In dev only, `window.lenia` exposes `load(seed)`, `steps(n)`, `mass()`,
+`ambiance(i)`, `params` and `sim`, for scripted surveys of seeds.

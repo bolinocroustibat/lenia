@@ -42,14 +42,28 @@ export function createProgram(
 	return program
 }
 
+const uniformCache = new WeakMap<
+	WebGLProgram,
+	Map<string, WebGLUniformLocation>
+>()
+
+/** Uniform location, looked up once per program. Throws if the uniform was optimized away. */
 export function uniform(
 	gl: WebGL2RenderingContext,
 	program: WebGLProgram,
 	name: string,
 ): WebGLUniformLocation {
+	let cache = uniformCache.get(program)
+	if (!cache) {
+		cache = new Map()
+		uniformCache.set(program, cache)
+	}
+	const cached = cache.get(name)
+	if (cached) return cached
 	const location = gl.getUniformLocation(program, name)
 	if (location === null) {
 		throw new Error(`Uniform "${name}" was removed from the linked program`)
 	}
+	cache.set(name, location)
 	return location
 }
