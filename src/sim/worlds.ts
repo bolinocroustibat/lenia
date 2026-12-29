@@ -192,8 +192,14 @@ export function seedFromHash(hash: string): number | undefined {
 	return integer(hashParam(hash, "seed"))
 }
 
+/** Largest rule or seed: the PRNG keeps 32 bits, so a bigger one would be another's. */
+const MAX_NUMBER = 0xffffffff
+
+/** A rule or seed from the URL; ignored when it is not one. */
 function integer(text: string | undefined): number | undefined {
-	return text && /^\d+$/.test(text) ? Number.parseInt(text, 10) : undefined
+	if (!text || !/^\d{1,10}$/.test(text)) return undefined
+	const value = Number.parseInt(text, 10)
+	return value <= MAX_NUMBER ? value : undefined
 }
 
 /** True when both name the same rule. */
