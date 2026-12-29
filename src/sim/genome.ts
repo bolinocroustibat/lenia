@@ -107,9 +107,10 @@ export function generateWorld(rule: number): FlowWorld {
 			dest,
 		}
 	})
-	// Largest first, so each RGBA layer holds kernels of similar size and the
-	// shader can loop over a tight footprint per layer. Order does not change
-	// the rule: affinity is a sum.
+	// Largest first: the direct convolution looped over each layer's largest
+	// footprint. With the FFT the cost no longer depends on it; the order is
+	// kept for the rule sheet's rows. It does not change the rule: affinity
+	// is a sum.
 	kernels.sort((a, b) => b.radius - a.radius)
 	return { rule, kernels, theta: 1 }
 }
@@ -168,7 +169,8 @@ export function flowKernelImages(
 /**
  * Kernels go four to a layer (kernel 4g + i is component i of layer g),
  * always MAX_FLOW_KERNELS / 4 layers: the largest footprint in each, or -1
- * when a layer is empty.
+ * when a layer is empty. The growth pass reads only that -1, which ends its
+ * loop over the layers.
  */
 export function layerReach(kernels: readonly FlowKernel[]): Int32Array {
 	const reach = new Int32Array(MAX_FLOW_KERNELS / 4).fill(-1)

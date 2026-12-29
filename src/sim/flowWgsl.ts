@@ -41,7 +41,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 // world.source[k] and world.dest[k] are one-hot channel masks (the
 // convolution reads its own copy of the sources); padding kernels have
 // h = 0, so their potential, whatever it holds, adds nothing. Kernels are sorted by size and grouped four per
-// layer (reach: the layer's largest footprint, -1 for an empty layer).
+// layer (reach: -1 marks an empty layer, which ends the loop).
 const WORLD = /* wgsl */ `
 struct World {
 	reach: vec4i,
