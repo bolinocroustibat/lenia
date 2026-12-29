@@ -2,7 +2,7 @@
 
 Ideas for making the piece more visually artistic, kept for later. Each file
 says what it is for, what already exists in the code, a design, the new knobs,
-and the costs and risks. None of them is started.
+and the costs and risks. None of them is started. The engine plan is about speed, not looks.
 
 | Plan                                          | In short                                               | Effort        |
 | --------------------------------------------- | ------------------------------------------------------ | ------------- |
@@ -11,6 +11,12 @@ and the costs and risks. None of them is started.
 | [Afterglow per channel](channel-afterglow.md) | each kind of matter fades at its own rate, comet tails | low           |
 | [Isolines](isolines.md)                       | contour lines on the density, topographic or engraved  | low           |
 | [Dithering and halftone](dithering.md)        | 1-bit monitor, risograph or newspaper texture          | low           |
+
+Engine:
+
+| Plan                | In short                                                  | Effort |
+| ------------------- | --------------------------------------------------------- | ------ |
+| [WebGPU](webgpu.md) | port to WebGPU, then tiled convolutions and FFT for speed | large  |
 
 Done so far on this track: the single _Phosphore_ ambiance, and the seasons
 ([src/cycles.ts](../../src/cycles.ts)).
