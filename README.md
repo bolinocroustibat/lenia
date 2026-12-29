@@ -6,9 +6,9 @@ Open the page and it is already alive. Dozens of creatures form, glide, collide,
 
 ## What is Lenia?
 
-[Lenia](https://chakazul.github.io/lenia.html) is a family of continuous cellular automata created by Bert Chan, generalizing Conway's Game of Life. Each cell holds a real value, the neighbourhood is a smooth ring-shaped kernel, and time advances in small steps. With the right parameters, self-organizing "creatures" emerge that look strikingly like microorganisms.
+[Lenia](https://chakazul.github.io/lenia.html) is a family of continuous cellular automata created by Bert Wang-Chak Chan ([@Chakazul](https://github.com/Chakazul)), generalizing Conway's Game of Life. Each cell holds a real value, the neighbourhood is a smooth ring-shaped kernel, and time advances in small steps. With the right parameters, self-organizing "creatures" emerge that look strikingly like microorganisms. To go further: his paper, [Lenia — Biology of Artificial Life](https://arxiv.org/abs/1812.05433) (Complex Systems, 2019), and his code and creature catalogs, [Chakazul/Lenia](https://github.com/Chakazul/Lenia).
 
-This page runs **Flow Lenia** (Plantec, Chan et al., 2022). Classic Lenia creates and destroys matter, so creatures die or explode unless the parameters are tuned just right. In Flow Lenia, matter only **moves**: it flows up a gradient of "affinity" computed by the kernels, and its total is conserved exactly. Almost any parameter set then produces lifelike forms, and a world can run forever.
+This page also runs **Flow Lenia**, by Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer, Clément Moulin-Frier and Bert Wang-Chak Chan ([Flow-Lenia: Towards open-ended evolution in cellular automata through mass conservation and parameter localization](https://arxiv.org/abs/2212.07906), 2022). Classic Lenia creates and destroys matter, so creatures die or explode unless the parameters are tuned just right. In Flow Lenia, matter only **moves**: it flows up a gradient of "affinity" computed by the kernels, and its total is conserved exactly. Almost any parameter set then produces lifelike forms, and a world can run forever. Random rules here are drawn in the paper's parameter ranges, and matter moves by [reintegration tracking](https://michaelmoroz.github.io/Reintegration-Tracking/), a scheme by Mykhailo Moroz.
 
 ## Experience
 
