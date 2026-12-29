@@ -9,8 +9,7 @@ by itself, with a minimal UI (speed, definition, a world selector, new world, th
 **classic Lenia** instead. The field lives in rgba32float textures: RGB = three
 kinds of matter. It advances with a ping-pong step, in compute shaders.
 There is no WebGL2 fallback: browsers without WebGPU get an error message.
-The WebGL2 version ended at the branch `webgl2-baseline`; the move is in
-[docs/plans/webgpu.md](docs/plans/webgpu.md).
+The WebGL2 version ended at the branch `webgl2-baseline`.
 
 ## Tooling
 
@@ -71,8 +70,10 @@ cells, and sides with large prime factors (3, 5) cost more than powers of
 two. A Flow step at 120 000 cells takes about 1.2 ms on an M5 Pro (4.9 ms in
 WebGL2). The definition (`ArtParams.cells`, [src/params.ts](src/params.ts):
 70 000, 120 000 or 170 000 cells, chosen in the panel; changing it reloads the
-world from the same seed) is the main lever. Measures and history:
-[docs/plans/webgpu.md](docs/plans/webgpu.md).
+world from the same seed) is the main lever. Tried and dropped: a tiled
+affinity (the texture cache already did its work; the FFT replaced it
+since), and 16 × 16 workgroups for the per-cell passes (no faster than
+8 × 8; 4 × 4 is twice as slow).
 `main.ts` lowers steps per frame, then coarsens cells, when frames run long.
 
 ## Classic Lenia
