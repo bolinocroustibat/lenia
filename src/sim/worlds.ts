@@ -2,7 +2,9 @@ import data from "../worlds.json"
 import {
 	AQUARIUM_REPLICATOR,
 	AQUARIUM_SWARM,
+	CATENOPTERYX,
 	type ClassicCreature,
+	COLONY,
 	HYDROGEMINIUM,
 } from "./classicCreatures"
 import { randomSeed } from "./genome"
@@ -73,6 +75,8 @@ const CREATURES: Record<string, ClassicCreature> = {
 	hydrogeminium: HYDROGEMINIUM,
 	"aquarium-replicator": AQUARIUM_REPLICATOR,
 	"aquarium-swarm": AQUARIUM_SWARM,
+	colony: COLONY,
+	catenopteryx: CATENOPTERYX,
 }
 
 /** The rule a world runs: a Flow Lenia rule number, or a classic Lenia creature. */

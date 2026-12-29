@@ -193,6 +193,32 @@
 				"fr": "La matière n’est pas conservée : chaque point grandit ou s’efface selon la densité qu’il sent autour de lui, à travers des anneaux de perception.\nTrois matières et quinze anneaux : chaque matière sent les autres et les nourrit, si bien qu’une créature est un petit équilibre à trois.\nÀ observer : les petites créatures crantées qui filent en groupe ; quand deux se percutent, elles se défont souvent, et le banc s’éclaircit peu à peu.",
 				"en": "Matter is not conserved: each point grows or fades depending on the density it senses around it, through rings of perception.\nThree kinds of matter and fifteen rings: each kind senses the others and feeds them, so a creature is a small three-way balance.\nWatch for: the small notched creatures darting in a group; when two collide they often come apart, and the school slowly thins out."
 			}
+		},
+		{
+			"id": "colony",
+			"engine": "classic",
+			"creature": "colony",
+			"name": {
+				"fr": "Colonie",
+				"en": "Colony"
+			},
+			"text": {
+				"fr": "La matière n’est pas conservée : chaque point grandit ou s’efface selon la densité qu’il sent autour de lui, à travers des anneaux de perception.\nUne seule matière et trois anneaux de perception : une cellule au cœur dense, entourée d’une fine membrane de points, qui grandit puis se scinde en deux.\nÀ observer : la cellule s’étire, son cœur se dédouble, puis elle se coupe en deux. La colonie grandit ainsi jusqu’à une dizaine de cellules, qui se bousculent sans se fondre.",
+				"en": "Matter is not conserved: each point grows or fades depending on the density it senses around it, through rings of perception.\nOne kind of matter and three rings of perception: a cell with a dense heart, wrapped in a thin membrane of dots, that grows and then splits in two.\nWatch for: the cell stretches, its heart doubles, then it cuts itself in two. The colony grows this way to about ten cells, which jostle without merging."
+			}
+		},
+		{
+			"id": "chain",
+			"engine": "classic",
+			"creature": "catenopteryx",
+			"name": {
+				"fr": "Chaîne",
+				"en": "Chain"
+			},
+			"text": {
+				"fr": "La matière n’est pas conservée : chaque point grandit ou s’efface selon la densité qu’il sent autour de lui, à travers des anneaux de perception.\nUne seule matière et un seul anneau : une chaîne de maillons qui nage, et dont le bout fait naître sans cesse un nouveau maillon.\nÀ observer : la chaîne s’allonge maillon après maillon, puis se casse en deux chaînes qui repartent chacune. À la longue, elles remplissent le monde d’un labyrinthe d’empreinte digitale, et tout recommence.",
+				"en": "Matter is not conserved: each point grows or fades depending on the density it senses around it, through rings of perception.\nOne kind of matter and a single ring: a swimming chain of links, whose end keeps giving birth to a new link.\nWatch for: the chain grows link after link, then breaks into two chains that each swim off. In the long run they fill the world with a fingerprint maze, and everything starts over."
+			}
 		}
 	]
 }

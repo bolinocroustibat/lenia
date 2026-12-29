@@ -69,6 +69,13 @@ when a world loads, and the renderer never knows which one runs.
 - Aquarium swarm and replicator (three channels, 15 kernels, from main):
   several copies never flooded in 16 000 steps. Swarm copies die in
   collisions until a few are left.
+- Colony ("division well", found #94 in Chan's 213.json) and Chain
+  (Catenopteryx increscens, animals.json) came from a survey of 47 creatures
+  of his catalogs whose kernels and growth match ours. Colony divides into
+  about ten cells, then holds (15 000 steps). Chain grows until it floods the
+  field (~9000 steps at 120 000 cells), then starts over. Two-channel
+  swimmers from 221.json held only at full scale (R = 38), too heavy here;
+  scaled down, or smaller ones, died within 12 000 steps.
 - `needsReseed` (checked every 5 s) sows again, with a fresh seed, after a
   flood (matter over a quarter of the cells) or an extinction.
 - `densityScale` (the seasons' `density`) has no effect on classic worlds.
