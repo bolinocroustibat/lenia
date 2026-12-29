@@ -11,6 +11,7 @@ and the costs and risks. None of them is started.
 | [Afterglow per channel](channel-afterglow.md) | each kind of matter fades at its own rate, comet tails | low           |
 | [Isolines](isolines.md)                       | contour lines on the density, topographic or engraved  | low           |
 | [Dithering and halftone](dithering.md)        | 1-bit monitor, risograph or newspaper texture          | low           |
+| [Finer cells](finer-cells.md)                 | sharper creatures, same picture, at a higher cost      | medium        |
 
 Done so far on this track: the single _Phosphore_ ambiance, and the seasons
 ([src/cycles.ts](../../src/cycles.ts)).
