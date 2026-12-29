@@ -1,6 +1,6 @@
 # Plan: move to WebGPU
 
-Status: idea, not started.
+Status: in progress. Step 0 done.
 
 ## Intent
 
@@ -27,17 +27,33 @@ convolutions (step 3), then convolutions by FFT (step 4).
 - Cost today (`KERNEL_SCALE = 13`, 120 000 cells): the affinity pass reads up
   to 27 × 27 taps per layer, 4 layers, for each cell. That makes a few
   hundred million fetches per step. The reintegration reads 11 × 11 taps.
-  Nobody has measured the time per pass yet.
+  Step 0 below gives the time per pass.
 
 ## Design
 
-### Step 0: measure on WebGL2 (small)
+### Step 0: measure on WebGL2 (done)
 
-Add GPU timers (`EXT_disjoint_timer_query_webgl2`) around each pass, shown
-in dev through `window.lenia`. Get ms per pass for 70k, 120k and 170k cells,
-on two machines (a laptop with an integrated GPU, a desktop). If the
-affinity is not most of the frame, steps 3 and 4 will not pay off as
-much: aim them at whatever pass dominates.
+`window.lenia.timings()` (dev) gives the mean GPU ms per pass since the last
+call; the first call starts timing (`src/gl/timer.ts`). The timer queries of
+`EXT_disjoint_timer_query_webgl2` gave nonsense under ANGLE on Metal (times
+longer than the frames), so the timer reads one pixel of each pass's target
+before and after it, and times the gap. Each number includes about 0.1 to
+0.2 ms of round trip.
+
+Apple M5 Pro, Chrome 161, headless, 1600 × 900 window, seed 11, ms per call:
+
+| World                          | Cells   | Grid      | Affinity | Flow | Reintegrate | Render |
+| ------------------------------ | ------- | --------- | -------- | ---- | ----------- | ------ |
+| coral (Flow)                   | 70 000  | 352 × 198 | 3.14     | 0.24 | 0.91        | 0.89   |
+| coral (Flow)                   | 120 000 | 461 × 259 | 4.19     | 0.24 | 1.18        | 0.89   |
+| coral (Flow)                   | 170 000 | 533 × 300 | 5.34     | 0.25 | 1.42        | 0.87   |
+| swimmer (classic)              | 120 000 | 461 × 259 | 2.10     |      |             | 0.89   |
+| lanterns (classic, 15 kernels) | 120 000 | 230 × 129 | 2.48     |      |             | 0.85   |
+
+At 120 000 cells a Flow step costs about 5.6 ms, three quarters of it in
+the affinity, a fifth in the reintegration. At speed 2.5 that is about
+14 ms of GPU per frame. Steps 3 and 4 aim at the right pass. Still to do: the
+same on a laptop with an integrated GPU.
 
 ### Step 1: the WebGPU layer (medium)
 

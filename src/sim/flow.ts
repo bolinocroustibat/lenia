@@ -10,6 +10,7 @@ import {
 	floatFormat,
 	type RenderTarget,
 } from "../gl/targets"
+import { gpuTimer } from "../gl/timer"
 import {
 	AFFINITY_FRAG,
 	COPY_FRAG,
@@ -219,6 +220,7 @@ export class FlowSimulation implements Simulation {
 		gl.viewport(0, 0, this.width, this.height)
 
 		// 1. Affinity.
+		gpuTimer.begin("affinity")
 		let program = this.affinityProgram
 		gl.bindFramebuffer(gl.FRAMEBUFFER, affinity.framebuffer)
 		gl.useProgram(program)
@@ -238,8 +240,10 @@ export class FlowSimulation implements Simulation {
 		this.quad.draw(program)
 		gl.activeTexture(gl.TEXTURE1)
 		gl.bindTexture(gl.TEXTURE_2D_ARRAY, null)
+		gpuTimer.end()
 
 		// 2. Flow.
+		gpuTimer.begin("flow")
 		program = this.flowProgram
 		gl.bindFramebuffer(gl.FRAMEBUFFER, flow.framebuffer)
 		gl.useProgram(program)
@@ -264,8 +268,10 @@ export class FlowSimulation implements Simulation {
 		)
 		gl.uniform1f(uniform(gl, program, "u_pointerRadius"), stir?.radius ?? 0)
 		this.quad.draw(program)
+		gpuTimer.end()
 
 		// 3. Reintegration.
+		gpuTimer.begin("reintegrate")
 		program = this.reintegrateProgram
 		gl.bindFramebuffer(gl.FRAMEBUFFER, field.writeFramebuffer)
 		gl.useProgram(program)
@@ -277,6 +283,7 @@ export class FlowSimulation implements Simulation {
 		gl.uniform1i(uniform(gl, program, "u_flow1"), 2)
 		gl.uniform1f(uniform(gl, program, "u_spread"), SPREAD)
 		this.quad.draw(program)
+		gpuTimer.end()
 		field.swap()
 		gl.bindFramebuffer(gl.FRAMEBUFFER, null)
 	}

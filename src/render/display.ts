@@ -7,6 +7,7 @@ import {
 	disposeTarget,
 	type RenderTarget,
 } from "../gl/targets"
+import { gpuTimer } from "../gl/timer"
 import { QUAD_VERT } from "../sim/flowGlsl"
 import { Bloom } from "./bloom"
 import type { AmbianceUniforms } from "./palettes"
@@ -68,6 +69,7 @@ export class Renderer {
 		if (!this.scenes) throw new Error("Renderer is not sized")
 		const [previous, next] = this.scenes
 
+		gpuTimer.begin("render")
 		// Scene.
 		let program = this.sceneProgram
 		gl.bindFramebuffer(gl.FRAMEBUFFER, next.framebuffer)
@@ -119,6 +121,7 @@ export class Renderer {
 		gl.uniform1f(uniform(gl, program, "u_time"), time)
 		gl.uniform1f(uniform(gl, program, "u_aspect"), this.width / this.height)
 		this.quad.draw(program)
+		gpuTimer.end()
 	}
 
 	dispose(): void {

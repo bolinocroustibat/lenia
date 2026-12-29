@@ -5,6 +5,7 @@ import {
 	resizeCanvasToDisplay,
 	showError,
 } from "./gl/context"
+import { gpuTimer } from "./gl/timer"
 import { createArtParams } from "./params"
 import { Renderer } from "./render/display"
 import {
@@ -376,6 +377,14 @@ function start(): void {
 					gl.finish()
 				},
 				mass: () => sim.mass(),
+				/** GPU ms per pass since the last call; the first call starts timing. */
+				timings: () => {
+					gpuTimer.start(gl)
+					return gpuTimer.take()
+				},
+				get grid() {
+					return [sim.gridWidth, sim.gridHeight]
+				},
 				get sim() {
 					return sim
 				},

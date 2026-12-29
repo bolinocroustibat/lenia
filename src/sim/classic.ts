@@ -2,6 +2,7 @@ import { fieldLength, PingPong } from "../gl/pingPong"
 import { FullscreenQuad } from "../gl/quad"
 import { createProgram, uniform } from "../gl/shaders"
 import { bindTexture } from "../gl/targets"
+import { gpuTimer } from "../gl/timer"
 import {
 	buildClassicKernel,
 	type ClassicCreature,
@@ -248,6 +249,7 @@ export class ClassicSimulation implements Simulation {
 			field.swap()
 		}
 
+		gpuTimer.begin("classic")
 		const program = this.stepProgram
 		gl.bindFramebuffer(gl.FRAMEBUFFER, field.writeFramebuffer)
 		gl.useProgram(program)
@@ -267,6 +269,7 @@ export class ClassicSimulation implements Simulation {
 		gl.uniform1fv(uniform(gl, program, "u_weight"), this.weight)
 		gl.uniform1f(uniform(gl, program, "u_dt"), rule.dt)
 		this.quad.draw(program)
+		gpuTimer.end()
 		gl.activeTexture(gl.TEXTURE1)
 		gl.bindTexture(gl.TEXTURE_2D_ARRAY, null)
 		field.swap()
