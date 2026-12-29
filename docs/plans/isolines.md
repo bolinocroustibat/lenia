@@ -18,11 +18,13 @@ can become a pure line drawing.
 ## Design
 
 1. Lines on the total height, in `SCENE_FRAG`:
+
    ```glsl
    float level = height * u_contourCount;
    float line = abs(fract(level - 0.5) - 0.5) / fwidth(level);
    float contour = 1.0 - clamp(line - u_contourWidth, 0.0, 1.0);
    ```
+
    `fwidth` keeps lines one pixel wide and antialiased whatever the zoom.
 2. Mask out the lowest level so the empty background stays clean:
    `contour *= smoothstep(0.02, 0.08, height)`.

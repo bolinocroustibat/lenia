@@ -28,7 +28,7 @@ the background.
      how bright still matter stays (around 0.25), or
    - **hue**: `color_c = mix(u_colors[c], u_hot, activity_c)`, with one extra
      "hot" color per ambiance (for Phosphore: almost white mint).
-   Start with brightness, the gentler option.
+     Start with brightness, the gentler option.
 4. Speed is noisy cell to cell: smooth it in time by keeping it in the
    trail buffer, or blur it lightly (a 3 × 3 tap).
 
