@@ -88,7 +88,8 @@ function channelCell(channel: number): HTMLSpanElement {
 
 /**
  * A panel with the loaded rule's equations and parameters, one row per
- * kernel. Opened from the panel or with P; it stays until closed.
+ * kernel. Opened by clicking the model and rule label of the world's title,
+ * or with P; it stays until closed.
  */
 export class RuleSheet {
 	private readonly element: HTMLDivElement

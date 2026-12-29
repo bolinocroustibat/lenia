@@ -96,8 +96,8 @@ async function start(): Promise<void> {
 	const cycle = new Cycle()
 	const deck = new WorldDeck()
 	const pointer = new PointerInput(canvas)
-	const overlay = new Overlay()
 	const ruleSheet = new RuleSheet()
+	const overlay = new Overlay(() => ruleSheet.toggle())
 	let world: World | undefined
 	/** Seed of the matter the world started from. */
 	let seed = 0
@@ -129,7 +129,6 @@ async function start(): Promise<void> {
 			onNewWorld: () => {
 				pendingWorld = deck.next()
 			},
-			onToggleRule: () => ruleSheet.toggle(),
 			// The same world from the same seed: stretched matter would not hold.
 			onDefinition: () => {
 				pendingWorld = world

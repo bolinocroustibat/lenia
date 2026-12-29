@@ -5,7 +5,7 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 ## What this is
 
 An art piece: a standalone TypeScript / WebGPU **Flow Lenia** world that runs
-by itself, with a minimal UI (speed, definition, a world selector, new world, the rule's numbers; Space pauses). One curated world runs
+by itself, with a minimal UI (speed, definition, a world selector, new world; the title's label opens the rule's numbers; Space pauses). One curated world runs
 **classic Lenia** instead. The field lives in rgba32float textures: RGB = three
 kinds of matter. It advances with a ping-pong step, in compute shaders.
 There is no WebGL2 fallback: browsers without WebGPU get an error message.
@@ -146,7 +146,7 @@ when a world loads, and the renderer never knows which one runs.
 
 ## Rule sheet
 
-[src/ui/ruleSheet.ts](src/ui/ruleSheet.ts) (button in the panel, or `P`) shows the
+[src/ui/ruleSheet.ts](src/ui/ruleSheet.ts) (click the model and rule label of the world's title, or `P`) shows the
 loaded rule's equations and one row per kernel. Its equations are written by
 hand: rewrite them if a shader's formula changes.
 

@@ -16,7 +16,8 @@ export class Overlay {
 	private hidden = false
 	private readonly abort = new AbortController()
 
-	constructor() {
+	/** @param onCode Called when the model and rule label is clicked. */
+	constructor(private readonly onCode: () => void) {
 		this.title = document.createElement("div")
 		this.title.className = "world-title"
 		document.body.appendChild(this.title)
@@ -36,6 +37,8 @@ export class Overlay {
 		const tag = document.createElement("span")
 		tag.className = "world-seed"
 		tag.textContent = code
+		tag.title = "Voir la règle (P)"
+		tag.addEventListener("click", () => this.onCode())
 		heading.append(label, tag)
 		// One paragraph per line of the text: the model, the rule, what to watch.
 		const body = document.createElement("div")
