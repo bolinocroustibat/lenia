@@ -74,7 +74,9 @@ world from the same seed) is the main lever. Tried and dropped: a tiled
 affinity (the texture cache already did its work; the FFT replaced it
 since), and 16 × 16 workgroups for the per-cell passes (no faster than
 8 × 8; 4 × 4 is twice as slow).
-`main.ts` lowers steps per frame, then coarsens cells, when frames run long.
+`main.ts` runs `speed` steps per frame at 60 frames a second (so the pace
+does not depend on the screen's rate); it lowers that, then coarsens cells,
+when frames run long.
 
 ## Classic Lenia
 
@@ -166,7 +168,7 @@ mode (0) with the subtractive ink mode (1).
 [src/cycles.ts](src/cycles.ts): a loop of four seasons (hold 70 s, fade 30 s)
 plus a slow breath of the exposure. Each season scales the ambiance (exposure,
 trail, bloom, core, vignette) and two simulation levers. `tempo` multiplies
-steps per frame (time only, no change to the physics). `density` multiplies the
+steps per second (time only, no change to the physics). `density` multiplies the
 world's `theta` through `FlowSimulation.densityScale`. Keep `density` near 1:
 the curated worlds were surveyed at `theta = 1`.
 

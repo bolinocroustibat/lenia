@@ -50,6 +50,25 @@ const STIR_GAIN = 0.35
 /** Seconds between checks that a world whose matter is not conserved still lives. */
 const HEALTH_CHECK_S = 5
 
+/** `speed` counts steps per frame at this many frames a second. */
+const PACE_FPS = 60
+
+/**
+ * Most steps in one frame: the fastest pace (speed 4, tempo 1.35) on a
+ * 30 Hz screen needs 11.
+ */
+const MAX_STEPS = 12
+
+/**
+ * Frame times (ms) that steer the step budget: above SLOW_MS (under 25 frames
+ * a second, too slow on any screen) steps are cut, under FAST_MS they come
+ * back, and above COARSE_MS at the lowest budget the cells grow. A 30 Hz
+ * screen (33 ms) is not slow.
+ */
+const SLOW_MS = 40
+const FAST_MS = 36
+const COARSE_MS = 50
+
 /** Largest factor by which a slow GPU may coarsen the cells. */
 const MAX_COARSEN = 2
 
@@ -278,23 +297,27 @@ async function start(): Promise<void> {
 
 		// Simulation, with fewer steps when frames run long.
 		frameMs += (elapsed * 1000 - frameMs) * 0.05
-		if (frameMs > 26) budget = Math.max(0.2, budget * 0.98)
-		else if (frameMs < 19) budget = Math.min(1, budget + 0.005)
+		if (frameMs > SLOW_MS) budget = Math.max(0.2, budget * 0.98)
+		else if (frameMs < FAST_MS) budget = Math.min(1, budget + 0.005)
 		// Still slow at the floor: coarser cells (each one costs the same).
-		slowSeconds = budget <= 0.2 && frameMs > 34 ? slowSeconds + elapsed : 0
+		slowSeconds =
+			budget <= 0.2 && frameMs > COARSE_MS ? slowSeconds + elapsed : 0
 		if (slowSeconds > 2 && coarsen < MAX_COARSEN) {
 			coarsen = Math.min(MAX_COARSEN, coarsen * 1.25)
 			slowSeconds = 0
 			budget = 0.5
 		}
 		if (!params.paused) {
-			stepCredit += params.speed * season.tempo * budget
+			// Steps per second, so the world lives as fast on any screen.
+			stepCredit += params.speed * season.tempo * budget * PACE_FPS * elapsed
 			let steps = 0
-			while (stepCredit >= 1 && steps < 6) {
+			while (stepCredit >= 1 && steps < MAX_STEPS) {
 				sim.step(stir)
 				stepCredit -= 1
 				steps++
 			}
+			// What a long frame could not run is dropped, not owed to the next.
+			stepCredit = Math.min(stepCredit, 1)
 			healthClock += elapsed
 			if (healthClock > HEALTH_CHECK_S) {
 				healthClock = 0

@@ -1,6 +1,6 @@
 /** What the visitor can change. Everything else belongs to the world or the ambiance. */
 export interface ArtParams {
-	/** Simulation steps per frame (fractional values spread over frames). */
+	/** Simulation steps per frame at 60 frames a second: the pace is the same on any screen. */
 	speed: number
 	/** Cells the field aims for; bigger screens get bigger cells, so the composition holds. */
 	cells: number

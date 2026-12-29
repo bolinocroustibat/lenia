@@ -6,7 +6,7 @@ import type { AmbianceUniforms } from "./render/palettes"
  */
 export interface Season {
 	name: string
-	/** Multiplies simulation steps per frame. Changes time only, not physics. */
+	/** Multiplies the simulation steps per second. Changes time only, not physics. */
 	tempo: number
 	/**
 	 * Multiplies the world's theta, the density where matter starts to push
