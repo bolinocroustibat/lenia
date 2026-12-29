@@ -1,3 +1,4 @@
+import { FFT_GRID_WGSL, POTENTIAL_WGSL } from "../gpu/convolution"
 import { WGSL_FIELD, WORKGROUP } from "../gpu/pipelines"
 import { MAX_FLOW_KERNELS } from "./genome"
 
@@ -37,8 +38,9 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 
 // Affinity: U[dest] = sum_k h_k * G_k(K_k * A[source]).
 // G is the Gaussian bell 2 exp(-((u - mu) / sigma)^2 / 2) - 1.
-// world.source[k] and world.dest[k] are one-hot channel masks; padding
-// kernels have h = 0. Kernels are sorted by size and grouped four per
+// world.source[k] and world.dest[k] are one-hot channel masks (the
+// convolution reads its own copy of the sources); padding kernels have
+// h = 0, so their potential, whatever it holds, adds nothing. Kernels are sorted by size and grouped four per
 // layer (reach: the layer's largest footprint, -1 for an empty layer).
 const WORLD = /* wgsl */ `
 struct World {
@@ -64,131 +66,34 @@ fn growth(potential: vec4f, layer: i32) -> vec4f {
 /** Side of the tiled reintegration's workgroup, in cells. */
 export const REINTEGRATE_TILE = 16
 
-// The affinity by FFT: the potential K * A of every kernel comes from the
-// spectra, so its cost does not depend on the kernels' size (a direct sum
-// over each kernel's footprint was 3 to 4 times slower). Signals are width × height complex numbers, row by row, one
-// after another in a buffer (see src/gpu/fft.ts). Per step: FFT_PACK_WGSL
-// writes R + iG and B as two signals, the FFT turns them into spectra,
-// FFT_MULTIPLY_WGSL multiplies them by the kernels' spectra (two real
-// kernels per complex signal: Ka Sa + i Kb Sb), the inverse FFT gives the
-// potentials (real part: kernel a, imaginary part: kernel b), and
-// FFT_GROWTH_WGSL applies G and sums into the affinity. The kernels' spectra
-// are computed once per world and grid size, by FFT_KERNELS_WGSL, with the
-// 1 / (width × height) of the inverse transform folded in.
-
-/** Bytes of the `Grid` uniform of the FFT passes. */
-export const FFT_GRID_BYTES = 16
-
-/** Complex signals: the matter's spectra, the potentials, the kernels' spectra. */
-export const FFT_SPECTRUM_SIGNALS = 2
-export const FFT_POTENTIAL_SIGNALS = MAX_FLOW_KERNELS / 2
-export const FFT_KERNEL_SIGNALS = MAX_FLOW_KERNELS
-
-const FFT_HEAD = /* wgsl */ `
-struct Grid {
-	width: u32,
-	height: u32,
-}
+// The affinity's growth, from the potentials of FftConvolution
+// (src/gpu/convolution.ts), which convolves by FFT.
+export const GROWTH_WGSL = /* wgsl */ `
+${FFT_GRID_WGSL}
+${WORLD}
 @group(0) @binding(0) var<uniform> grid: Grid;
-
-fn cmul(a: vec2f, b: vec2f) -> vec2f {
-	return vec2f(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x);
-}
-
-// Index of a frequency, and of its mirror -k: the spectrum of a real
-// signal is conjugate-symmetric, which separates two signals packed as one.
-fn cellIndex(k: vec2u) -> u32 {
-	return k.y * grid.width + k.x;
-}
-fn mirrorIndex(k: vec2u) -> u32 {
-	return ((grid.height - k.y) % grid.height) * grid.width + (grid.width - k.x) % grid.width;
-}
-
-@compute @workgroup_size(${WORKGROUP}, ${WORKGROUP})
-fn main(@builtin(global_invocation_id) id: vec3u) {
-	if (id.x >= grid.width || id.y >= grid.height) { return; }
-	run(id.xy, grid.width * grid.height);
-}
-`
-
-export const FFT_PACK_WGSL = /* wgsl */ `
-${FFT_HEAD}
-@group(0) @binding(1) var state: texture_2d<f32>;
-@group(0) @binding(2) var<storage, read_write> spectrum: array<vec2f>;
-fn run(cell: vec2u, n: u32) {
-	let matter = textureLoad(state, cell, 0).rgb;
-	let i = cellIndex(cell);
-	spectrum[i] = matter.rg;
-	spectrum[n + i] = vec2f(matter.b, 0.0);
-}
-`
-
-export const FFT_KERNELS_WGSL = /* wgsl */ `
-${FFT_HEAD}
-@group(0) @binding(1) var<storage, read> packed: array<vec2f>;
-@group(0) @binding(2) var<storage, read_write> kernelSpectra: array<vec2f>;
-fn run(k: vec2u, n: u32) {
-	let i = cellIndex(k);
-	let m = mirrorIndex(k);
-	let scale = 0.5 / f32(n);
-	for (var j = 0u; j < ${MAX_FLOW_KERNELS / 2}u; j++) {
-		let q = packed[j * n + i];
-		let qm = packed[j * n + m];
-		let conjugate = vec2f(qm.x, -qm.y);
-		let d = q - conjugate;
-		kernelSpectra[(2u * j) * n + i] = (q + conjugate) * scale;
-		kernelSpectra[(2u * j + 1u) * n + i] = vec2f(d.y, -d.x) * scale;
-	}
-}
-`
-
-export const FFT_MULTIPLY_WGSL = /* wgsl */ `
-${FFT_HEAD}
-${WORLD}
-@group(0) @binding(1) var<storage, read> spectrum: array<vec2f>;
-@group(0) @binding(2) var<storage, read> kernelSpectra: array<vec2f>;
-@group(0) @binding(3) var<storage, read> world: World;
-@group(0) @binding(4) var<storage, read_write> potentials: array<vec2f>;
-fn channelOf(k: u32) -> u32 {
-	return u32(dot(world.source[k].xyz, vec3f(0.0, 1.0, 2.0)) + 0.5);
-}
-fn run(k: vec2u, n: u32) {
-	let i = cellIndex(k);
-	let z = spectrum[i];
-	let zm = spectrum[mirrorIndex(k)];
-	let conjugate = vec2f(zm.x, -zm.y);
-	let d = z - conjugate;
-	var channels: array<vec2f, 3>;
-	channels[0] = (z + conjugate) * 0.5;
-	channels[1] = vec2f(d.y, -d.x) * 0.5;
-	channels[2] = spectrum[n + i];
-	for (var j = 0u; j < ${MAX_FLOW_KERNELS / 2}u; j++) {
-		let a = 2u * j;
-		let b = a + 1u;
-		let pa = cmul(kernelSpectra[a * n + i], channels[channelOf(a)]);
-		let pb = cmul(kernelSpectra[b * n + i], channels[channelOf(b)]);
-		potentials[j * n + i] = pa + vec2f(-pb.y, pb.x);
-	}
-}
-`
-
-export const FFT_GROWTH_WGSL = /* wgsl */ `
-${FFT_HEAD}
-${WORLD}
 @group(0) @binding(1) var<storage, read> potentials: array<vec2f>;
 @group(0) @binding(2) var<storage, read> world: World;
 @group(0) @binding(3) var affinity: texture_storage_2d<rgba32float, write>;
-fn run(cell: vec2u, n: u32) {
-	let i = cellIndex(cell);
+${POTENTIAL_WGSL}
+@compute @workgroup_size(${WORKGROUP}, ${WORKGROUP})
+fn main(@builtin(global_invocation_id) id: vec3u) {
+	if (id.x >= grid.width || id.y >= grid.height) { return; }
+	let n = grid.width * grid.height;
+	let i = cellIndex(id.xy);
 	var result = vec3f(0.0);
 	for (var layer = 0; layer < ${KERNEL_LAYERS}; layer++) {
 		if (world.reach[layer] < 0) { break; }
-		let first = potentials[u32(2 * layer) * n + i];
-		let second = potentials[u32(2 * layer + 1) * n + i];
-		let potential = vec4f(first.x, first.y, second.x, second.y);
+		let k = u32(layer * 4);
+		let potential = vec4f(
+			potentialOf(k, i, n),
+			potentialOf(k + 1u, i, n),
+			potentialOf(k + 2u, i, n),
+			potentialOf(k + 3u, i, n),
+		);
 		result += spread(growth(potential, layer), layer * 4);
 	}
-	textureStore(affinity, cell, vec4f(result, 1.0));
+	textureStore(affinity, id.xy, vec4f(result, 1.0));
 }
 `
 

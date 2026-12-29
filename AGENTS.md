@@ -34,14 +34,14 @@ Trust `bun run build`, which passes.
 Code: [src/sim/flow.ts](src/sim/flow.ts), WGSL in [src/sim/flowWgsl.ts](src/sim/flowWgsl.ts).
 One step = three stages:
 1. The affinity `U[dest] = sum_k h_k * G_k(K_k * A[source])`, with Gaussian
-   growth `2 exp(-((u - mu)/sigma)^2 / 2) - 1`, computed by FFT
-   ([src/gpu/fft.ts](src/gpu/fft.ts): mixed-radix Stockham, one workgroup per
-   row, then per column). `FFT_PACK_WGSL` writes R + iG and B as two complex
-   signals; after the forward FFT, `FFT_MULTIPLY_WGSL` multiplies them by the
-   kernels' spectra, two real kernels per complex signal; the inverse FFT
-   gives the potentials and `FFT_GROWTH_WGSL` applies G. The kernels' spectra
-   (`FFT_KERNELS_WGSL`, normalization folded in) are computed again whenever
-   the world or the grid size changes. Kernels are sorted by size and grouped
+   growth `2 exp(-((u - mu)/sigma)^2 / 2) - 1`. `FftConvolution`
+   ([src/gpu/convolution.ts](src/gpu/convolution.ts), on the mixed-radix
+   Stockham FFT of [src/gpu/fft.ts](src/gpu/fft.ts): one workgroup per row,
+   then per column) packs R + iG and B as two complex signals, multiplies
+   their spectra by the kernels', two real kernels per complex signal, and
+   the inverse FFT gives every kernel's potential; `GROWTH_WGSL` applies G.
+   The kernels' spectra (normalization folded in) are computed again
+   whenever the kernels or the grid size change. Kernels are sorted by size and grouped
    4 per layer (`MAX_FLOW_KERNELS / 4` layers); weights are f32 (WebGL2 stored
    them in half floats).
 2. `FLOW_WGSL`: unnormalized Sobel. `F_c = (1 - a_c) grad U_c - a_c grad A_sum`,
@@ -81,7 +81,10 @@ Code: [src/sim/classic.ts](src/sim/classic.ts), shaders in
 pattern, from Bert Chan) in [src/sim/classicCreatures.ts](src/sim/classicCreatures.ts).
 A rule is a list of kernels, each reading one channel and feeding one:
 `A_dest <- clip(A_dest + dt * sum_k w_k G_k(K_k * A_source), 0, 1)`, with
-polynomial rings and growth. Matter is not conserved. Kernel radii are not
+polynomial rings and growth. The potentials `K_k * A` come from the same
+`FftConvolution` ([src/gpu/convolution.ts](src/gpu/convolution.ts)) as Flow
+Lenia; `CLASSIC_WGSL` only applies the growth (3.5 to 8 times faster than a
+direct sum over each kernel, the more so for big kernels). Matter is not conserved. Kernel radii are not
 rounded to whole cells, as in Bert Chan's code (main rounded them). Both
 engines implement `Simulation`
 ([src/sim/simulation.ts](src/sim/simulation.ts)); `main.ts` switches engine

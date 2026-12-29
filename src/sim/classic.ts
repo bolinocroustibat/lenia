@@ -1,4 +1,5 @@
 import type { Gpu } from "../gpu/context"
+import { FftConvolution } from "../gpu/convolution"
 import { fieldLength, PingPong } from "../gpu/field"
 import {
 	bindGroup,
@@ -52,7 +53,7 @@ export class ClassicSimulation implements Simulation {
 	private width = 0
 	private height = 0
 	private creature: ClassicCreature | undefined
-	private kernels: GPUBuffer | undefined
+	private readonly convolution: FftConvolution
 	private readonly ruleBuffer: GPUBuffer
 	private readonly stirBuffer: GPUBuffer
 	private readonly stampBuffer: GPUBuffer
@@ -67,6 +68,7 @@ export class ClassicSimulation implements Simulation {
 
 	constructor(private readonly gpu: Gpu) {
 		const device = gpu.device
+		this.convolution = new FftConvolution(device, gpu.timer)
 		this.stepPipeline = computePipeline(device, CLASSIC_WGSL, "classic")
 		this.advectPipeline = computePipeline(device, ADVECT_WGSL, "advect")
 		this.stampPipeline = computePipeline(
@@ -104,11 +106,12 @@ export class ClassicSimulation implements Simulation {
 			this.field.dispose()
 		}
 		this.field = next
+		this.convolution.resize(width, height)
 		this.width = width
 		this.height = height
 	}
 
-	/** Load a creature's rule: its kernels, one centered square after another. */
+	/** Load a creature's rule: its kernels and their parameters. */
 	setCreature(creature: ClassicCreature): void {
 		const device = this.gpu.device
 		const rule = creature.rule
@@ -118,49 +121,34 @@ export class ClassicSimulation implements Simulation {
 				`${creature.species} has ${rule.kernels.length} kernels, limit is ${MAX_CLASSIC_KERNELS}`,
 			)
 		}
-		const radii = rule.kernels.map((kernel) => kernelRadius(rule, kernel))
-		const footprints = radii.map(kernelFootprint)
-		const atlasRadius = Math.max(...footprints)
-		const size = atlasRadius * 2 + 1
-		const data = new Float32Array(size * size * rule.kernels.length)
-		rule.kernels.forEach((kernel, layer) => {
-			const weights = buildClassicKernel(radii[layer] ?? 1, kernel.peaks)
-			const footprint = footprints[layer] ?? 1
-			const side = footprint * 2 + 1
-			const offset = atlasRadius - footprint
-			for (let y = 0; y < side; y++) {
-				for (let x = 0; x < side; x++) {
-					data[layer * size * size + (y + offset) * size + (x + offset)] =
-						weights[y * side + x] ?? 0
+		this.convolution.setKernels(
+			rule.kernels.map((kernel) => {
+				const radius = kernelRadius(rule, kernel)
+				return {
+					footprint: kernelFootprint(radius),
+					weights: buildClassicKernel(radius, kernel.peaks),
+					source: kernel.source,
 				}
-			}
-		})
-		this.kernels?.destroy()
-		this.kernels = storageBuffer(device, data.byteLength, "classic kernels")
-		device.queue.writeBuffer(this.kernels, 0, data)
+			}),
+		)
 
 		// The Rule struct of CLASSIC_WGSL, in 4-byte words.
 		const buffer = new ArrayBuffer(CLASSIC_RULE_BYTES)
-		const ints = new Int32Array(buffer)
+		const words = new Uint32Array(buffer)
 		const floats = new Float32Array(buffer)
-		const reach = 3
-		const mu = reach + MAX_CLASSIC_KERNELS
+		const mu = 2
 		const sigma = mu + MAX_CLASSIC_KERNELS
 		const weight = sigma + MAX_CLASSIC_KERNELS
-		const source = (weight + MAX_CLASSIC_KERNELS + 3) & ~3
-		const dest = source + MAX_CLASSIC_KERNELS * 4
-		ints[0] = rule.kernels.length
-		ints[1] = atlasRadius
-		floats[2] = rule.dt
+		const dest = (weight + MAX_CLASSIC_KERNELS + 3) & ~3
+		words[0] = rule.kernels.length
+		floats[1] = rule.dt
 		floats.fill(1, sigma, sigma + MAX_CLASSIC_KERNELS)
 		const weights = kernelWeights(rule)
 		this.live.fill(0)
 		rule.kernels.forEach((kernel, index) => {
-			ints[reach + index] = footprints[index] ?? 1
 			floats[mu + index] = kernel.mu
 			floats[sigma + index] = Math.max(kernel.sigma, 1e-4)
 			floats[weight + index] = weights[index] ?? 0
-			floats[source + index * 4 + kernel.source] = 1
 			floats[dest + index * 4 + kernel.dest] = 1
 			this.live[kernel.dest] = 1
 		})
@@ -249,13 +237,16 @@ export class ClassicSimulation implements Simulation {
 			field.swap()
 		}
 
+		const state = field.read.createView()
+		this.convolution.run(encoder, state)
 		dispatchCells(
 			encoder,
 			this.stepPipeline,
 			bindGroup(device, this.stepPipeline, [
-				field.read.createView(),
-				{ buffer: this.requireKernels() },
+				{ buffer: this.convolution.uniform },
+				{ buffer: this.convolution.potentials },
 				{ buffer: this.ruleBuffer },
+				state,
 				field.write.createView(),
 			]),
 			this.width,
@@ -285,7 +276,7 @@ export class ClassicSimulation implements Simulation {
 
 	dispose(): void {
 		this.field?.dispose()
-		this.kernels?.destroy()
+		this.convolution.dispose()
 		this.ruleBuffer.destroy()
 		this.stirBuffer.destroy()
 		this.stampBuffer.destroy()
@@ -294,11 +285,6 @@ export class ClassicSimulation implements Simulation {
 	private requireField(): PingPong {
 		if (!this.field) throw new Error("Grid is not allocated")
 		return this.field
-	}
-
-	private requireKernels(): GPUBuffer {
-		if (!this.kernels) throw new Error("No creature is loaded")
-		return this.kernels
 	}
 
 	private requireCreature(): ClassicCreature {

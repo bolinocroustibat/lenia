@@ -1,3 +1,4 @@
+import type { KernelImage } from "../gpu/convolution"
 /**
  * A Flow Lenia rule is fully described by one integer, its rule number.
  * The number drives a small PRNG that draws every kernel, following the
@@ -147,46 +148,33 @@ export function buildFlowKernel(kernel: FlowKernel): Float32Array {
 	return weights
 }
 
-export interface KernelAtlas {
-	/** Half size of every layer, in cells. */
-	radius: number
-	/** Largest footprint in each layer; -1 when the layer is empty. */
-	reach: Int32Array
-	/** RGBA layers, always MAX_FLOW_KERNELS / 4: kernel 4g + i is component i of layer g. */
-	layers: number
-	data: Float32Array
-}
-
-/** Pack every kernel, centered, into RGBA layers of one shared square. */
-export function packFlowKernels(kernels: readonly FlowKernel[]): KernelAtlas {
+/** Each kernel's weights and the channel it reads, for FftConvolution. */
+export function flowKernelImages(
+	kernels: readonly FlowKernel[],
+): KernelImage[] {
 	if (kernels.length === 0) throw new Error("World has no kernel")
 	if (kernels.length > MAX_FLOW_KERNELS) {
 		throw new Error(
 			`World has ${kernels.length} kernels, limit is ${MAX_FLOW_KERNELS}`,
 		)
 	}
-	const radius = kernels.reduce(
-		(max, kernel) => Math.max(max, kernelFootprint(kernel)),
-		1,
-	)
-	const size = radius * 2 + 1
-	const layers = MAX_FLOW_KERNELS / 4
-	const data = new Float32Array(size * size * 4 * layers)
-	const reach = new Int32Array(layers).fill(-1)
+	return kernels.map((kernel) => ({
+		footprint: kernelFootprint(kernel),
+		weights: buildFlowKernel(kernel),
+		source: kernel.source,
+	}))
+}
+
+/**
+ * Kernels go four to a layer (kernel 4g + i is component i of layer g),
+ * always MAX_FLOW_KERNELS / 4 layers: the largest footprint in each, or -1
+ * when a layer is empty.
+ */
+export function layerReach(kernels: readonly FlowKernel[]): Int32Array {
+	const reach = new Int32Array(MAX_FLOW_KERNELS / 4).fill(-1)
 	kernels.forEach((kernel, index) => {
-		const weights = buildFlowKernel(kernel)
-		const footprint = kernelFootprint(kernel)
-		const kernelSize = footprint * 2 + 1
-		const offset = radius - footprint
 		const layer = Math.floor(index / 4)
-		const component = index % 4
-		reach[layer] = Math.max(reach[layer] ?? -1, footprint)
-		for (let y = 0; y < kernelSize; y++) {
-			for (let x = 0; x < kernelSize; x++) {
-				const texel = layer * size * size + (y + offset) * size + (x + offset)
-				data[texel * 4 + component] = weights[y * kernelSize + x] ?? 0
-			}
-		}
+		reach[layer] = Math.max(reach[layer] ?? -1, kernelFootprint(kernel))
 	})
-	return { radius, reach, layers, data }
+	return reach
 }

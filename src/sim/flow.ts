@@ -1,5 +1,6 @@
 import type { Gpu } from "../gpu/context"
-import { Fft2D, fftSize } from "../gpu/fft"
+import { FftConvolution } from "../gpu/convolution"
+import { fftSize } from "../gpu/fft"
 import { createFieldTexture, PingPong } from "../gpu/field"
 import {
 	bindGroup,
@@ -10,17 +11,10 @@ import {
 	WORKGROUP,
 } from "../gpu/pipelines"
 import {
-	FFT_GRID_BYTES,
-	FFT_GROWTH_WGSL,
-	FFT_KERNEL_SIGNALS,
-	FFT_KERNELS_WGSL,
-	FFT_MULTIPLY_WGSL,
-	FFT_PACK_WGSL,
-	FFT_POTENTIAL_SIGNALS,
-	FFT_SPECTRUM_SIGNALS,
 	FLOW_STEP_BYTES,
 	FLOW_WGSL,
 	FLOW_WORLD_BYTES,
+	GROWTH_WGSL,
 	REINTEGRATE_TILE,
 	REINTEGRATE_TILE_BYTES,
 	REINTEGRATE_TILED_WGSL,
@@ -32,9 +26,9 @@ import {
 } from "./flowWgsl"
 import {
 	type FlowWorld,
-	type KernelAtlas,
+	flowKernelImages,
+	layerReach,
 	MAX_FLOW_KERNELS,
-	packFlowKernels,
 } from "./genome"
 import { seedWorld } from "./seed"
 import type { Simulation, Stir } from "./simulation"
@@ -88,35 +82,11 @@ export function stretchField(
 	destination.swap()
 }
 
-/** Everything sized by the grid. */
+/** Textures sized by the grid. */
 interface Grid {
 	field: PingPong
 	affinity: GPUTexture
 	flow: [GPUTexture, GPUTexture]
-	fft: Fft2D
-	/** The `Grid` uniform of the FFT passes. */
-	uniform: GPUBuffer
-	/** The matter's two signals, then their spectra. */
-	spectrum: GPUBuffer
-	/** The kernels packed in pairs (to compute their spectra), then the potentials. */
-	potentials: GPUBuffer
-	kernelSpectra: GPUBuffer
-	/** The kernels' spectra match the loaded world. */
-	ready: boolean
-}
-
-function signalBuffer(
-	device: GPUDevice,
-	width: number,
-	height: number,
-	signals: number,
-	label: string,
-): GPUBuffer {
-	return device.createBuffer({
-		label,
-		size: width * height * signals * 8,
-		usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
-	})
 }
 
 /**
@@ -131,14 +101,10 @@ export class FlowSimulation implements Simulation {
 	private width = 0
 	private height = 0
 	private world: FlowWorld | undefined
-	private atlas: KernelAtlas | undefined
+	private readonly convolution: FftConvolution
 	private readonly worldBuffer: GPUBuffer
 	private readonly stepBuffer: GPUBuffer
 	private readonly stampBuffer: GPUBuffer
-	private readonly fftPipeline: GPUComputePipeline
-	private readonly packPipeline: GPUComputePipeline
-	private readonly kernelSpectraPipeline: GPUComputePipeline
-	private readonly multiplyPipeline: GPUComputePipeline
 	private readonly growthPipeline: GPUComputePipeline
 	private readonly flowPipeline: GPUComputePipeline
 	private readonly reintegratePipeline: GPUComputePipeline
@@ -150,19 +116,8 @@ export class FlowSimulation implements Simulation {
 
 	constructor(private readonly gpu: Gpu) {
 		const device = gpu.device
-		this.fftPipeline = Fft2D.pipeline(device)
-		this.packPipeline = computePipeline(device, FFT_PACK_WGSL, "fft pack")
-		this.kernelSpectraPipeline = computePipeline(
-			device,
-			FFT_KERNELS_WGSL,
-			"fft kernels",
-		)
-		this.multiplyPipeline = computePipeline(
-			device,
-			FFT_MULTIPLY_WGSL,
-			"fft multiply",
-		)
-		this.growthPipeline = computePipeline(device, FFT_GROWTH_WGSL, "fft growth")
+		this.convolution = new FftConvolution(device, gpu.timer)
+		this.growthPipeline = computePipeline(device, GROWTH_WGSL, "growth")
 		this.flowPipeline = computePipeline(device, FLOW_WGSL, "flow")
 		const tiled =
 			device.limits.maxComputeWorkgroupStorageSize >= REINTEGRATE_TILE_BYTES
@@ -203,8 +158,6 @@ export class FlowSimulation implements Simulation {
 			stretchField(this.gpu, this.stretchPipeline, previous.field, field)
 			this.disposeGrid(previous)
 		}
-		const uniform = uniformBuffer(device, FFT_GRID_BYTES, "fft grid")
-		device.queue.writeBuffer(uniform, 0, new Uint32Array([width, height]))
 		this.grid = {
 			field,
 			affinity: createFieldTexture(device, width, height, "affinity"),
@@ -212,40 +165,15 @@ export class FlowSimulation implements Simulation {
 				createFieldTexture(device, width, height, "flow 0"),
 				createFieldTexture(device, width, height, "flow 1"),
 			],
-			fft: new Fft2D(device, this.fftPipeline, width, height),
-			uniform,
-			spectrum: signalBuffer(
-				device,
-				width,
-				height,
-				FFT_SPECTRUM_SIGNALS,
-				"spectrum",
-			),
-			potentials: signalBuffer(
-				device,
-				width,
-				height,
-				FFT_POTENTIAL_SIGNALS,
-				"potentials",
-			),
-			kernelSpectra: signalBuffer(
-				device,
-				width,
-				height,
-				FFT_KERNEL_SIGNALS,
-				"kernel spectra",
-			),
-			ready: false,
 		}
+		this.convolution.resize(width, height)
 		this.width = width
 		this.height = height
 	}
 
 	/** Load a world's kernels. The field is left as it is. */
 	setWorld(world: FlowWorld): void {
-		const atlas = packFlowKernels(world.kernels)
-		this.atlas = atlas
-		if (this.grid) this.grid.ready = false
+		this.convolution.setKernels(flowKernelImages(world.kernels))
 
 		// The World struct of flowWgsl.ts, in 4-byte words: reach, then mu,
 		// sigma, h (a vec4 per layer), source and dest (a vec4 per kernel).
@@ -257,7 +185,7 @@ export class FlowSimulation implements Simulation {
 		const h = sigma + MAX_FLOW_KERNELS
 		const source = h + MAX_FLOW_KERNELS
 		const dest = source + MAX_FLOW_KERNELS * 4
-		ints.set(atlas.reach, 0)
+		ints.set(layerReach(world.kernels), 0)
 		floats.fill(1, sigma, sigma + MAX_FLOW_KERNELS)
 		world.kernels.forEach((kernel, index) => {
 			floats[source + index * 4 + kernel.source] = 1
@@ -314,7 +242,7 @@ export class FlowSimulation implements Simulation {
 		const grid = this.requireGrid()
 		const world = this.requireWorld()
 
-		// The Step struct of FLOW_WGSL and REINTEGRATE_WGSL.
+		// The Step struct of FLOW_WGSL and the reintegration.
 		const step = this.stepData
 		step[0] = world.theta * this.densityScale
 		step[1] = DT
@@ -332,7 +260,24 @@ export class FlowSimulation implements Simulation {
 		const flow0 = grid.flow[0].createView()
 		const flow1 = grid.flow[1].createView()
 		const encoder = device.createCommandEncoder()
-		this.computeAffinity(encoder, grid, state, affinity)
+
+		// 1. Affinity: every kernel's potential by FFT, then the growth.
+		this.convolution.run(encoder, state)
+		dispatchCells(
+			encoder,
+			this.growthPipeline,
+			bindGroup(device, this.growthPipeline, [
+				{ buffer: this.convolution.uniform },
+				{ buffer: this.convolution.potentials },
+				{ buffer: this.worldBuffer },
+				affinity,
+			]),
+			this.width,
+			this.height,
+			{ timer, label: "growth" },
+		)
+
+		// 2. Flow.
 		dispatchCells(
 			encoder,
 			this.flowPipeline,
@@ -347,6 +292,8 @@ export class FlowSimulation implements Simulation {
 			this.height,
 			{ timer, label: "flow" },
 		)
+
+		// 3. Reintegration.
 		dispatchCells(
 			encoder,
 			this.reintegratePipeline,
@@ -374,134 +321,21 @@ export class FlowSimulation implements Simulation {
 	dispose(): void {
 		if (this.grid) this.disposeGrid(this.grid)
 		this.grid = undefined
+		this.convolution.dispose()
 		this.worldBuffer.destroy()
 		this.stepBuffer.destroy()
 		this.stampBuffer.destroy()
-	}
-
-	/** The affinity from the spectra (see the FFT passes in flowWgsl.ts). */
-	private computeAffinity(
-		encoder: GPUCommandEncoder,
-		grid: Grid,
-		state: GPUTextureView,
-		affinity: GPUTextureView,
-	): void {
-		const { device, timer } = this.gpu
-		const uniform = { buffer: grid.uniform }
-		if (!grid.ready) {
-			this.writeKernelPairs(grid)
-			grid.fft.run(encoder, grid.potentials, FFT_POTENTIAL_SIGNALS, false)
-			dispatchCells(
-				encoder,
-				this.kernelSpectraPipeline,
-				bindGroup(device, this.kernelSpectraPipeline, [
-					uniform,
-					{ buffer: grid.potentials },
-					{ buffer: grid.kernelSpectra },
-				]),
-				this.width,
-				this.height,
-			)
-			grid.ready = true
-		}
-		dispatchCells(
-			encoder,
-			this.packPipeline,
-			bindGroup(device, this.packPipeline, [
-				uniform,
-				state,
-				{ buffer: grid.spectrum },
-			]),
-			this.width,
-			this.height,
-			{ timer, label: "fft pack" },
-		)
-		grid.fft.run(encoder, grid.spectrum, FFT_SPECTRUM_SIGNALS, false, {
-			timer,
-			label: "fft forward",
-		})
-		dispatchCells(
-			encoder,
-			this.multiplyPipeline,
-			bindGroup(device, this.multiplyPipeline, [
-				uniform,
-				{ buffer: grid.spectrum },
-				{ buffer: grid.kernelSpectra },
-				{ buffer: this.worldBuffer },
-				{ buffer: grid.potentials },
-			]),
-			this.width,
-			this.height,
-			{ timer, label: "fft multiply" },
-		)
-		grid.fft.run(encoder, grid.potentials, FFT_POTENTIAL_SIGNALS, true, {
-			timer,
-			label: "fft inverse",
-		})
-		dispatchCells(
-			encoder,
-			this.growthPipeline,
-			bindGroup(device, this.growthPipeline, [
-				uniform,
-				{ buffer: grid.potentials },
-				{ buffer: this.worldBuffer },
-				affinity,
-			]),
-			this.width,
-			this.height,
-			{ timer, label: "fft growth" },
-		)
-	}
-
-	/**
-	 * Every kernel as a full-size image, wrapped around cell (0, 0), two per
-	 * complex signal (kernel 2j real, 2j + 1 imaginary), into `potentials`:
-	 * the forward FFT then gives their spectra.
-	 */
-	private writeKernelPairs(grid: Grid): void {
-		const atlas = this.requireAtlas()
-		const { width, height } = this
-		const cells = width * height
-		const data = new Float32Array(cells * FFT_POTENTIAL_SIGNALS * 2)
-		const size = atlas.radius * 2 + 1
-		for (let kernel = 0; kernel < MAX_FLOW_KERNELS; kernel++) {
-			const layer = Math.floor(kernel / 4)
-			const component = kernel % 4
-			const signal = Math.floor(kernel / 2)
-			const part = kernel % 2
-			for (let y = 0; y < size; y++) {
-				const row = (((y - atlas.radius) % height) + height) % height
-				for (let x = 0; x < size; x++) {
-					const weight =
-						atlas.data[((layer * size + y) * size + x) * 4 + component] ?? 0
-					if (weight === 0) continue
-					const column = (((x - atlas.radius) % width) + width) % width
-					data[(signal * cells + row * width + column) * 2 + part] += weight
-				}
-			}
-		}
-		this.gpu.device.queue.writeBuffer(grid.potentials, 0, data)
 	}
 
 	private disposeGrid(grid: Grid): void {
 		grid.field.dispose()
 		grid.affinity.destroy()
 		for (const texture of grid.flow) texture.destroy()
-		grid.fft.dispose()
-		grid.uniform.destroy()
-		grid.spectrum.destroy()
-		grid.potentials.destroy()
-		grid.kernelSpectra.destroy()
 	}
 
 	private requireGrid(): Grid {
 		if (!this.grid) throw new Error("Grid is not allocated")
 		return this.grid
-	}
-
-	private requireAtlas(): KernelAtlas {
-		if (!this.atlas) throw new Error("No world is loaded")
-		return this.atlas
 	}
 
 	private requireWorld(): FlowWorld {
