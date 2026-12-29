@@ -6,9 +6,9 @@ export const REINTEGRATION_RADIUS = 5
 
 const KERNEL_LAYERS = MAX_FLOW_KERNELS / 4
 
-/** Bytes of the `World` struct of AFFINITY_WGSL. */
+/** Bytes of the `World` struct. */
 export const FLOW_WORLD_BYTES =
-	32 + 3 * KERNEL_LAYERS * 16 + 2 * MAX_FLOW_KERNELS * 16
+	16 + 3 * KERNEL_LAYERS * 16 + 2 * MAX_FLOW_KERNELS * 16
 
 /** Bytes of the `Step` uniform of FLOW_WGSL and REINTEGRATE_WGSL. */
 export const FLOW_STEP_BYTES = 48
@@ -37,32 +37,17 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 
 // Affinity: U[dest] = sum_k h_k * G_k(K_k * A[source]).
 // G is the Gaussian bell 2 exp(-((u - mu) / sigma)^2 / 2) - 1.
-// Kernels are packed four per vec4 layer, so one read serves four kernels.
 // world.source[k] and world.dest[k] are one-hot channel masks; padding
-// kernels have h = 0. Kernels are sorted by size, and each layer loops over
-// its own largest footprint (reach; -1 for an empty layer).
-export const AFFINITY_WGSL = /* wgsl */ `
+// kernels have h = 0. Kernels are sorted by size and grouped four per
+// layer (reach: the layer's largest footprint, -1 for an empty layer).
+const WORLD = /* wgsl */ `
 struct World {
-	radius: i32,
 	reach: vec4i,
 	mu: array<vec4f, ${KERNEL_LAYERS}>,
 	sigma: array<vec4f, ${KERNEL_LAYERS}>,
 	h: array<vec4f, ${KERNEL_LAYERS}>,
 	source: array<vec4f, ${MAX_FLOW_KERNELS}>,
 	dest: array<vec4f, ${MAX_FLOW_KERNELS}>,
-}
-@group(0) @binding(0) var state: texture_2d<f32>;
-@group(0) @binding(1) var<storage, read> kernels: array<vec4f>;
-@group(0) @binding(2) var<storage, read> world: World;
-@group(0) @binding(3) var affinity: texture_storage_2d<rgba32float, write>;
-${WGSL_FIELD}
-fn pick(matter: vec3f, k: i32) -> vec4f {
-	return vec4f(
-		dot(matter, world.source[k].xyz),
-		dot(matter, world.source[k + 1].xyz),
-		dot(matter, world.source[k + 2].xyz),
-		dot(matter, world.source[k + 3].xyz),
-	);
 }
 
 fn spread(g: vec4f, k: i32) -> vec3f {
@@ -74,35 +59,137 @@ fn growth(potential: vec4f, layer: i32) -> vec4f {
 	let x = (potential - world.mu[layer]) / world.sigma[layer];
 	return (exp(-0.5 * x * x) * 2.0 - 1.0) * world.h[layer];
 }
+`
 
-fn convolve(cell: vec2i, size: vec2i, layer: i32) -> vec4f {
-	var potential = vec4f(0.0);
-	let reach = world.reach[layer];
-	let reach2 = (reach + 1) * (reach + 1);
-	let k = layer * 4;
-	let radius = world.radius;
-	let side = radius * 2 + 1;
-	let base = layer * side * side + radius * side + radius;
-	for (var dy = -reach; dy <= reach; dy++) {
-		for (var dx = -reach; dx <= reach; dx++) {
-			if (dx * dx + dy * dy > reach2) { continue; }
-			let matter = textureLoad(state, wrapNear(cell + vec2i(dx, dy), size), 0).rgb;
-			let weight = kernels[base + dy * side + dx];
-			potential += weight * pick(matter, k);
-		}
-	}
-	return potential;
+/** Side of the tiled reintegration's workgroup, in cells. */
+export const REINTEGRATE_TILE = 16
+
+// The affinity by FFT: the potential K * A of every kernel comes from the
+// spectra, so its cost does not depend on the kernels' size (a direct sum
+// over each kernel's footprint was 3 to 4 times slower). Signals are width × height complex numbers, row by row, one
+// after another in a buffer (see src/gpu/fft.ts). Per step: FFT_PACK_WGSL
+// writes R + iG and B as two signals, the FFT turns them into spectra,
+// FFT_MULTIPLY_WGSL multiplies them by the kernels' spectra (two real
+// kernels per complex signal: Ka Sa + i Kb Sb), the inverse FFT gives the
+// potentials (real part: kernel a, imaginary part: kernel b), and
+// FFT_GROWTH_WGSL applies G and sums into the affinity. The kernels' spectra
+// are computed once per world and grid size, by FFT_KERNELS_WGSL, with the
+// 1 / (width × height) of the inverse transform folded in.
+
+/** Bytes of the `Grid` uniform of the FFT passes. */
+export const FFT_GRID_BYTES = 16
+
+/** Complex signals: the matter's spectra, the potentials, the kernels' spectra. */
+export const FFT_SPECTRUM_SIGNALS = 2
+export const FFT_POTENTIAL_SIGNALS = MAX_FLOW_KERNELS / 2
+export const FFT_KERNEL_SIGNALS = MAX_FLOW_KERNELS
+
+const FFT_HEAD = /* wgsl */ `
+struct Grid {
+	width: u32,
+	height: u32,
+}
+@group(0) @binding(0) var<uniform> grid: Grid;
+
+fn cmul(a: vec2f, b: vec2f) -> vec2f {
+	return vec2f(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x);
 }
 
-fn run(cell: vec2i, size: vec2i) {
+// Index of a frequency, and of its mirror -k: the spectrum of a real
+// signal is conjugate-symmetric, which separates two signals packed as one.
+fn cellIndex(k: vec2u) -> u32 {
+	return k.y * grid.width + k.x;
+}
+fn mirrorIndex(k: vec2u) -> u32 {
+	return ((grid.height - k.y) % grid.height) * grid.width + (grid.width - k.x) % grid.width;
+}
+
+@compute @workgroup_size(${WORKGROUP}, ${WORKGROUP})
+fn main(@builtin(global_invocation_id) id: vec3u) {
+	if (id.x >= grid.width || id.y >= grid.height) { return; }
+	run(id.xy, grid.width * grid.height);
+}
+`
+
+export const FFT_PACK_WGSL = /* wgsl */ `
+${FFT_HEAD}
+@group(0) @binding(1) var state: texture_2d<f32>;
+@group(0) @binding(2) var<storage, read_write> spectrum: array<vec2f>;
+fn run(cell: vec2u, n: u32) {
+	let matter = textureLoad(state, cell, 0).rgb;
+	let i = cellIndex(cell);
+	spectrum[i] = matter.rg;
+	spectrum[n + i] = vec2f(matter.b, 0.0);
+}
+`
+
+export const FFT_KERNELS_WGSL = /* wgsl */ `
+${FFT_HEAD}
+@group(0) @binding(1) var<storage, read> packed: array<vec2f>;
+@group(0) @binding(2) var<storage, read_write> kernelSpectra: array<vec2f>;
+fn run(k: vec2u, n: u32) {
+	let i = cellIndex(k);
+	let m = mirrorIndex(k);
+	let scale = 0.5 / f32(n);
+	for (var j = 0u; j < ${MAX_FLOW_KERNELS / 2}u; j++) {
+		let q = packed[j * n + i];
+		let qm = packed[j * n + m];
+		let conjugate = vec2f(qm.x, -qm.y);
+		let d = q - conjugate;
+		kernelSpectra[(2u * j) * n + i] = (q + conjugate) * scale;
+		kernelSpectra[(2u * j + 1u) * n + i] = vec2f(d.y, -d.x) * scale;
+	}
+}
+`
+
+export const FFT_MULTIPLY_WGSL = /* wgsl */ `
+${FFT_HEAD}
+${WORLD}
+@group(0) @binding(1) var<storage, read> spectrum: array<vec2f>;
+@group(0) @binding(2) var<storage, read> kernelSpectra: array<vec2f>;
+@group(0) @binding(3) var<storage, read> world: World;
+@group(0) @binding(4) var<storage, read_write> potentials: array<vec2f>;
+fn channelOf(k: u32) -> u32 {
+	return u32(dot(world.source[k].xyz, vec3f(0.0, 1.0, 2.0)) + 0.5);
+}
+fn run(k: vec2u, n: u32) {
+	let i = cellIndex(k);
+	let z = spectrum[i];
+	let zm = spectrum[mirrorIndex(k)];
+	let conjugate = vec2f(zm.x, -zm.y);
+	let d = z - conjugate;
+	var channels: array<vec2f, 3>;
+	channels[0] = (z + conjugate) * 0.5;
+	channels[1] = vec2f(d.y, -d.x) * 0.5;
+	channels[2] = spectrum[n + i];
+	for (var j = 0u; j < ${MAX_FLOW_KERNELS / 2}u; j++) {
+		let a = 2u * j;
+		let b = a + 1u;
+		let pa = cmul(kernelSpectra[a * n + i], channels[channelOf(a)]);
+		let pb = cmul(kernelSpectra[b * n + i], channels[channelOf(b)]);
+		potentials[j * n + i] = pa + vec2f(-pb.y, pb.x);
+	}
+}
+`
+
+export const FFT_GROWTH_WGSL = /* wgsl */ `
+${FFT_HEAD}
+${WORLD}
+@group(0) @binding(1) var<storage, read> potentials: array<vec2f>;
+@group(0) @binding(2) var<storage, read> world: World;
+@group(0) @binding(3) var affinity: texture_storage_2d<rgba32float, write>;
+fn run(cell: vec2u, n: u32) {
+	let i = cellIndex(cell);
 	var result = vec3f(0.0);
 	for (var layer = 0; layer < ${KERNEL_LAYERS}; layer++) {
 		if (world.reach[layer] < 0) { break; }
-		result += spread(growth(convolve(cell, size, layer), layer), layer * 4);
+		let first = potentials[u32(2 * layer) * n + i];
+		let second = potentials[u32(2 * layer + 1) * n + i];
+		let potential = vec4f(first.x, first.y, second.x, second.y);
+		result += spread(growth(potential, layer), layer * 4);
 	}
 	textureStore(affinity, cell, vec4f(result, 1.0));
 }
-${INVOCATION}
 `
 
 // Flow: F_c = (1 - alpha_c) grad U_c - alpha_c grad A_sum,
@@ -179,7 +266,10 @@ ${INVOCATION}
 // half side s centered at its destination. A cell gathers, from every source
 // within the window, the overlap of that square with itself over 4 s^2.
 // The overlaps of one square sum to 1, so total matter is conserved.
-export const REINTEGRATE_WGSL = /* wgsl */ `
+// Two versions: a direct one and a tiled one (the tile and a halo
+// of REINTEGRATION_RADIUS in workgroup memory), which needs more workgroup
+// memory than WebGPU guarantees.
+const REINTEGRATE_HEAD = /* wgsl */ `
 ${STEP}
 @group(0) @binding(0) var state: texture_2d<f32>;
 @group(0) @binding(1) var flow0: texture_2d<f32>;
@@ -191,16 +281,18 @@ fn overlap(offset: vec2f, spread: f32) -> f32 {
 	let side = clamp(0.5 + spread - abs(offset), vec2f(0.0), vec2f(min(1.0, 2.0 * spread)));
 	return side.x * side.y / (4.0 * spread * spread);
 }
-fn run(cell: vec2i, size: vec2i) {
+`
+
+/** The gather, given WGSL that sets matter, f0 and fB for the source at (dx, dy). */
+function gather(load: string): string {
+	return /* wgsl */ `
+fn run(cell: vec2i, size: vec2i, local: vec2i) {
 	var gathered = vec3f(0.0);
 	let s = params.spread;
 	for (var dy = -${REINTEGRATION_RADIUS}; dy <= ${REINTEGRATION_RADIUS}; dy++) {
 		for (var dx = -${REINTEGRATION_RADIUS}; dx <= ${REINTEGRATION_RADIUS}; dx++) {
-			let source = wrapNear(cell + vec2i(dx, dy), size);
-			let matter = textureLoad(state, source, 0).rgb;
+			${load}
 			if (matter.r + matter.g + matter.b <= 0.0) { continue; }
-			let f0 = textureLoad(flow0, source, 0);
-			let fB = textureLoad(flow1, source, 0).xy;
 			let origin = vec2f(f32(dx), f32(dy));
 			gathered += matter * vec3f(
 				overlap(origin + f0.xy, s),
@@ -211,7 +303,61 @@ fn run(cell: vec2i, size: vec2i) {
 	}
 	textureStore(next, cell, vec4f(gathered, 1.0));
 }
-${INVOCATION}
+`
+}
+
+export const REINTEGRATE_WGSL = /* wgsl */ `
+${REINTEGRATE_HEAD}
+${gather(`let source = wrapNear(cell + vec2i(dx, dy), size);
+			let matter = textureLoad(state, source, 0).rgb;
+			let f0 = textureLoad(flow0, source, 0);
+			let fB = textureLoad(flow1, source, 0).xy;`)}
+@compute @workgroup_size(${WORKGROUP}, ${WORKGROUP})
+fn main(@builtin(global_invocation_id) id: vec3u) {
+	let size = vec2i(textureDimensions(state));
+	let cell = vec2i(id.xy);
+	if (cell.x >= size.x || cell.y >= size.y) { return; }
+	run(cell, size, vec2i(0));
+}
+`
+
+/** Side of the tiled reintegration's tile, halo included. */
+const REINTEGRATE_SIDE = REINTEGRATE_TILE + 2 * REINTEGRATION_RADIUS
+
+/** Workgroup memory the tiled reintegration needs: matter, flow0 (vec4 each) and flowB (vec2) per cell. */
+export const REINTEGRATE_TILE_BYTES = REINTEGRATE_SIDE * REINTEGRATE_SIDE * 40
+
+export const REINTEGRATE_TILED_WGSL = /* wgsl */ `
+${REINTEGRATE_HEAD}
+const TILE: i32 = ${REINTEGRATE_TILE};
+const HALO: i32 = ${REINTEGRATION_RADIUS};
+const SIDE: i32 = ${REINTEGRATE_SIDE};
+var<workgroup> tileMatter: array<vec4f, ${REINTEGRATE_SIDE * REINTEGRATE_SIDE}>;
+var<workgroup> tileFlow0: array<vec4f, ${REINTEGRATE_SIDE * REINTEGRATE_SIDE}>;
+var<workgroup> tileFlowB: array<vec2f, ${REINTEGRATE_SIDE * REINTEGRATE_SIDE}>;
+${gather(`let j = (local.y + dy) * SIDE + local.x + dx;
+			let matter = tileMatter[j].rgb;
+			let f0 = tileFlow0[j];
+			let fB = tileFlowB[j];`)}
+@compute @workgroup_size(${REINTEGRATE_TILE}, ${REINTEGRATE_TILE})
+fn main(
+	@builtin(workgroup_id) group: vec3u,
+	@builtin(local_invocation_id) local: vec3u,
+	@builtin(local_invocation_index) index: u32,
+) {
+	let size = vec2i(textureDimensions(state));
+	let corner = vec2i(group.xy) * TILE - HALO;
+	for (var i = i32(index); i < SIDE * SIDE; i += TILE * TILE) {
+		let source = wrapCell(corner + vec2i(i % SIDE, i / SIDE), size);
+		tileMatter[i] = textureLoad(state, source, 0);
+		tileFlow0[i] = textureLoad(flow0, source, 0);
+		tileFlowB[i] = textureLoad(flow1, source, 0).xy;
+	}
+	workgroupBarrier();
+	let cell = vec2i(group.xy) * TILE + vec2i(local.xy);
+	if (cell.x >= size.x || cell.y >= size.y) { return; }
+	run(cell, size, vec2i(local.xy) + HALO);
+}
 `
 
 /** Bytes of the `Stamp` uniform of STAMP_WGSL. */

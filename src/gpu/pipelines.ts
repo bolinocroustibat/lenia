@@ -120,6 +120,7 @@ export function dispatchCells(
 	width: number,
 	height: number,
 	timer?: { timer: GpuTimer; label: string },
+	workgroup = WORKGROUP,
 ): void {
 	const pass = encoder.beginComputePass({
 		label: timer?.label,
@@ -128,8 +129,8 @@ export function dispatchCells(
 	pass.setPipeline(pipeline)
 	pass.setBindGroup(0, group)
 	pass.dispatchWorkgroups(
-		Math.ceil(width / WORKGROUP),
-		Math.ceil(height / WORKGROUP),
+		Math.ceil(width / workgroup),
+		Math.ceil(height / workgroup),
 	)
 	pass.end()
 }

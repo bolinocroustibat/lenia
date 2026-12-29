@@ -26,8 +26,14 @@ export async function initWebGPU(canvas: HTMLCanvasElement): Promise<Gpu> {
 	})
 	if (!adapter) throw new Error("No WebGPU adapter")
 	const timing = import.meta.env.DEV && adapter.features.has("timestamp-query")
+	// As much workgroup memory as the adapter offers (the tiled
+	// reintegration needs about 27 KiB; WebGPU guarantees 16).
 	const device = await adapter.requestDevice({
 		requiredFeatures: timing ? ["timestamp-query"] : [],
+		requiredLimits: {
+			maxComputeWorkgroupStorageSize:
+				adapter.limits.maxComputeWorkgroupStorageSize,
+		},
 	})
 	const context = canvas.getContext("webgpu")
 	if (!context) throw new Error("Could not get a WebGPU canvas context")

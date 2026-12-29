@@ -32,19 +32,31 @@ Trust `bun run build`, which passes.
 ## The simulation (Flow Lenia)
 
 Code: [src/sim/flow.ts](src/sim/flow.ts), WGSL in [src/sim/flowWgsl.ts](src/sim/flowWgsl.ts).
-One step = three compute passes:
-1. `AFFINITY_WGSL`: `U[dest] = sum_k h_k * G_k(K_k * A[source])`, with Gaussian
-   growth `2 exp(-((u - mu)/sigma)^2 / 2) - 1`. Kernels are packed 4 per vec4
-   layer of a storage buffer (always `MAX_FLOW_KERNELS / 4` layers), sorted by
-   size, and each layer loops over its own footprint (`reach`). Kernel weights
-   are f32 (WebGL2 stored them in half floats).
+One step = three stages:
+1. The affinity `U[dest] = sum_k h_k * G_k(K_k * A[source])`, with Gaussian
+   growth `2 exp(-((u - mu)/sigma)^2 / 2) - 1`, computed by FFT
+   ([src/gpu/fft.ts](src/gpu/fft.ts): mixed-radix Stockham, one workgroup per
+   row, then per column). `FFT_PACK_WGSL` writes R + iG and B as two complex
+   signals; after the forward FFT, `FFT_MULTIPLY_WGSL` multiplies them by the
+   kernels' spectra, two real kernels per complex signal; the inverse FFT
+   gives the potentials and `FFT_GROWTH_WGSL` applies G. The kernels' spectra
+   (`FFT_KERNELS_WGSL`, normalization folded in) are computed again whenever
+   the world or the grid size changes. Kernels are sorted by size and grouped
+   4 per layer (`MAX_FLOW_KERNELS / 4` layers); weights are f32 (WebGL2 stored
+   them in half floats).
 2. `FLOW_WGSL`: unnormalized Sobel. `F_c = (1 - a_c) grad U_c - a_c grad A_sum`,
    `a_c = clip((A_c / theta)^2, 0, 1)`. Writes the displacement `dt * F` (clipped to
    `REINTEGRATION_RADIUS - SPREAD`) to two rgba32float storage textures. The
    pointer stir is added here.
-3. `REINTEGRATE_WGSL`: reintegration tracking. Total matter per channel is
+3. `REINTEGRATE_TILED_WGSL`: reintegration tracking, from a 16 × 16 tile and
+   its halo in workgroup memory (about 27 KiB; `REINTEGRATE_WGSL`, direct,
+   when the adapter offers less than that). Total matter per channel is
    conserved (to float32 rounding, about 3e-5 over 500 steps, as in WebGL2);
    do not add clipping.
+
+Grid sides are always lengths the FFT supports: 2^a 3^b 5^c, from 32 to
+1024 (`gridSizeForCanvas` rounds them, so cells are square to a percent or
+two). `Fft2D` throws on any other size.
 
 Struct layouts in the WGSL (`World`, `Step`, `Rule`…) are filled by hand in
 the engines, with their byte sizes exported next to the shaders: change both
@@ -52,11 +64,14 @@ together.
 
 Perf notes: neighbors wrap with `wrapNear` (two selects,
 [src/gpu/pipelines.ts](src/gpu/pipelines.ts)), not integer `%`: in WebGL2,
-per-tap integer modulo made the affinity pass ~3× slower. Cost scales
-with cells × kernel radius², so the definition (`ArtParams.cells`, [src/params.ts](src/params.ts):
+per-tap integer modulo made the affinity pass ~3× slower. With the FFT the
+affinity's cost no longer depends on the kernels' size; it grows with the
+cells, and sides with large prime factors (3, 5) cost more than powers of
+two. A Flow step at 120 000 cells takes about 1.2 ms on an M5 Pro (4.9 ms in
+WebGL2). The definition (`ArtParams.cells`, [src/params.ts](src/params.ts):
 70 000, 120 000 or 170 000 cells, chosen in the panel; changing it reloads the
-world from the same seed) and
-`KERNEL_SCALE` ([src/sim/genome.ts](src/sim/genome.ts)) are the main levers.
+world from the same seed) is the main lever. Measures and history:
+[docs/plans/webgpu.md](docs/plans/webgpu.md).
 `main.ts` lowers steps per frame, then coarsens cells, when frames run long.
 
 ## Classic Lenia
