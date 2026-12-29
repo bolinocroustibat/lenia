@@ -23,7 +23,7 @@ export function fftRadices(n: number): number[] | undefined {
 }
 
 /** Line lengths the transform supports: 2^a 3^b 5^c, from 32 to FFT_MAX. */
-const SIZES = (() => {
+export const FFT_SIZES: readonly number[] = (() => {
 	const sizes: number[] = []
 	for (let n = 32; n <= FFT_MAX; n++) if (fftRadices(n)) sizes.push(n)
 	return sizes
@@ -31,8 +31,8 @@ const SIZES = (() => {
 
 /** The supported line length closest to n. */
 export function fftSize(n: number): number {
-	let best = SIZES[0] ?? 32
-	for (const size of SIZES) {
+	let best = FFT_SIZES[0] ?? 32
+	for (const size of FFT_SIZES) {
 		if (Math.abs(size - n) < Math.abs(best - n)) best = size
 	}
 	return best

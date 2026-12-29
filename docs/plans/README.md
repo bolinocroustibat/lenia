@@ -2,7 +2,7 @@
 
 Ideas for making the piece more visually artistic, kept for later. Each file
 says what it is for, what already exists in the code, a design, the new knobs,
-and the costs and risks. None of them is started. The engine plan is about speed, not looks.
+and the costs and risks. None of the look plans is started. The engine plan, about speed rather than looks, is done; its file keeps the measures.
 
 | Plan                                          | In short                                               | Effort        |
 | --------------------------------------------- | ------------------------------------------------------ | ------------- |
@@ -16,7 +16,7 @@ Engine:
 
 | Plan                | In short                                                  | Effort |
 | ------------------- | --------------------------------------------------------- | ------ |
-| [WebGPU](webgpu.md) | port to WebGPU, then tiled convolutions and FFT for speed | large  |
+| [WebGPU](webgpu.md) | port to WebGPU, then tiled convolutions and FFT for speed | done   |
 
 Done so far on this track: the single _Phosphore_ ambiance, and the seasons
 ([src/cycles.ts](../../src/cycles.ts)).

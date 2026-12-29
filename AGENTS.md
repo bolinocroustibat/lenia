@@ -55,8 +55,9 @@ One step = three stages:
    do not add clipping.
 
 Grid sides are always lengths the FFT supports: 2^a 3^b 5^c, from 32 to
-1024 (`gridSizeForCanvas` rounds them, so cells are square to a percent or
-two). `Fft2D` throws on any other size.
+1024. `gridSizeForCanvas` chooses the pair together: cells stay square to
+3 % on 16:9 or 16:10 screens, and their count may stray up to ~20 % from the
+wanted one. `Fft2D` throws on any other size.
 
 Struct layouts in the WGSL (`World`, `Step`, `Rule`…) are filled by hand in
 the engines, with their byte sizes exported next to the shaders: change both

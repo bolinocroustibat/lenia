@@ -1,6 +1,6 @@
 # Lenia
 
-A living painting in the browser: an endless Flow Lenia world, rendered on the GPU with WebGL2.
+A living painting in the browser: an endless Flow Lenia world, rendered on the GPU with WebGPU (a recent Chrome, Edge, Safari or Firefox).
 
 Open the page and it is already alive. Dozens of creatures form, glide, collide, merge and divide, and the world never dies out or floods the screen. Click to sow life, drag to stir the water.
 
@@ -43,8 +43,8 @@ bun run dev
 
 ## How it works
 
-Each simulation step runs three GPU passes over a three-channel float field:
-1. **Affinity**: 15 kernels (3 per channel, plus one per pair of channels) convolve the matter, and a Gaussian growth function turns the result into an affinity map per channel.
+Each simulation step runs three stages of WebGPU compute shaders over a three-channel float field:
+1. **Affinity**: 15 kernels (3 per channel, plus one per pair of channels) convolve the matter, by FFT, and a Gaussian growth function turns the result into an affinity map per channel.
 2. **Flow**: Sobel gradients. Matter climbs its affinity gradient, but where it gets dense it spreads down its own density gradient instead.
 3. **Reintegration tracking**: each cell sends its matter, as a small square, to where the flow points. Every cell gathers what lands on it. The overlaps of one square sum to 1, so the total of each channel is conserved.
 

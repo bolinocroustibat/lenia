@@ -1,6 +1,6 @@
 import type { Gpu } from "../gpu/context"
 import { FftConvolution } from "../gpu/convolution"
-import { fftSize } from "../gpu/fft"
+import { FFT_SIZES, fftSize } from "../gpu/fft"
 import { createFieldTexture, PingPong } from "../gpu/field"
 import {
 	bindGroup,
@@ -44,9 +44,10 @@ export interface GridSize {
 }
 
 /**
- * One cell covers about `cellSize` CSS pixels on each axis. Sides are
- * rounded to lengths the FFT supports (2^a 3^b 5^c, from 32 to FFT_MAX), so
- * cells are square to a percent or two.
+ * One cell covers about `cellSize` CSS pixels on each axis. Sides must be
+ * lengths the FFT supports (2^a 3^b 5^c, from 32 to FFT_MAX): the pair is
+ * chosen together, so cells stay square (to 2 or 3 percent on usual
+ * screens) while their count stays within about 20 percent of the wanted one.
  */
 export function gridSizeForCanvas(
 	cssWidth: number,
@@ -54,10 +55,27 @@ export function gridSizeForCanvas(
 	cellSize: number,
 ): GridSize {
 	const cell = Math.max(1, cellSize)
-	return {
-		width: fftSize(Math.floor(cssWidth / cell)),
-		height: fftSize(Math.floor(cssHeight / cell)),
+	const wantWidth = Math.max(1, cssWidth / cell)
+	const wantHeight = Math.max(1, cssHeight / cell)
+	let best = { width: fftSize(wantWidth), height: fftSize(wantHeight) }
+	let bestCost = Number.POSITIVE_INFINITY
+	for (const width of FFT_SIZES) {
+		for (const height of FFT_SIZES) {
+			// A stretched cell shows more than a few percent of cells more or less.
+			const stretch = Math.abs(
+				Math.log(width / wantWidth / (height / wantHeight)),
+			)
+			const count = Math.abs(
+				Math.log((width * height) / (wantWidth * wantHeight)),
+			)
+			const cost = stretch + count / 4
+			if (cost < bestCost) {
+				bestCost = cost
+				best = { width, height }
+			}
+		}
 	}
+	return best
 }
 
 /** Copy `source` into `destination`, stretched bilinearly, then swap it. */

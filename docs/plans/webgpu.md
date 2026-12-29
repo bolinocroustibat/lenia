@@ -1,6 +1,6 @@
 # Plan: move to WebGPU
 
-Status: in progress. Steps 0, 1 and 2 done.
+Status: done (steps 0 to 4). The measures below are kept as history.
 
 ## Intent
 
@@ -124,53 +124,67 @@ readback's own time taken off), same M5 Pro:
 As expected, about 1× for Flow (a little slower on big grids), and faster
 for classic Lenia, whose kernels are now read from a buffer.
 
-### Step 3: tiled affinity (medium)
+### Step 3: tiling (done)
 
-A compute shader where one workgroup handles a tile of cells. It first
-loads the tile plus a halo of the kernel radius into `var<workgroup>` (the
-wrap is computed once per load, not per tap), then each thread convolves
-from shared memory.
+Planned: a workgroup loads its tile plus a halo of the kernel radius into
+`var<workgroup>`, then each thread convolves from shared memory.
+- **Affinity: dropped.** A tiled affinity (8 × 8 tile and halo, f32) gave
+  the same field bit for bit, and no measurable gain: the texture cache
+  already absorbed the redundant reads. Step 4 replaced the pass anyway.
+- **Reintegration: kept.** `REINTEGRATE_TILED_WGSL` loads a 16 × 16 tile
+  plus a halo of 5 (26² cells, matter and displacement, 27 040 bytes) and
+  gives the same field bit for bit, about 7 times faster on that pass. It
+  needs more than the 16 KiB WebGPU guarantees: the device asks for the
+  adapter's limit, and falls back to the direct `REINTEGRATE_WGSL` below
+  27 KiB.
+- Workgroups of 16 × 16 for the per-cell passes gave the same times as
+  8 × 8; 4 × 4 was twice as slow. They stay 8 × 8.
 
-The limit is `maxComputeWorkgroupStorageSize`, 16 KiB guaranteed. With a
-radius of 13 and RGB in f32 (12 bytes): an 8 × 8 tile needs
-(8 + 26)² × 12 ≈ 13.9 KiB, which fits. A 16 × 16 tile needs 21 KiB and only
-fits with the `shader-f16` feature (6 bytes per cell) or a larger limit
-requested from the adapter. The kernel atlas is read the same way by every
-thread: a uniform or read-only storage buffer.
+### Step 4: convolution by FFT (done)
 
-Expected gain: 1.5× to 3× on this pass. The GPU texture cache already
-absorbs a good part of the redundant reads, so the real gain must be
-measured, not assumed. The reintegration (11 × 11) can follow the same
-pattern.
+`FftConvolution` ([src/gpu/convolution.ts](../../src/gpu/convolution.ts))
+on `Fft2D` ([src/gpu/fft.ts](../../src/gpu/fft.ts)), shared by both
+engines, which keep only their growth pass.
+- The FFT: mixed-radix Stockham (radices 4, 2, 3, 5), one workgroup of 256
+  threads per line, two 1024-entry complex arrays in workgroup memory
+  (16 KiB). Rows, then columns.
+- **Grid size: mixed radix.** Sides are 2^a 3^b 5^c from 32 to 1024
+  (`FFT_SIZES`). `gridSizeForCanvas` picks the pair that keeps cells square
+  (3 % on 16:9 and 16:10 screens) for a cell count within about 20 % of the
+  wanted one. Powers of two only would have stretched cells by up to 40 %.
+- Per step: one pack pass (R + iG, B), 2 forward FFTs, one product with
+  the kernels' spectra, inverse FFTs of the kernels in use, packed two per
+  complex signal (8 at most), then the growth. The kernels' spectra are
+  computed on the GPU when the kernels or the grid change, with the
+  1 / (W × H) of the inverse transform folded in.
+- Precision: on Coral the field differs from the direct sum by 1.8e-5 (max)
+  after one step, 2.5e-8 on average. Classic creatures: about 1e-6. Mass
+  conservation is untouched (the reintegration still moves the matter).
 
-### Step 4: convolution by FFT (large)
+### Results
 
-The real algorithmic gain. Cost no longer depends on the kernel radius:
-O(N log N) instead of O(N × R²).
-- Per step: forward FFT of the 3 matter channels (packed two real channels
-  per complex FFT: 2 FFTs), a product with the precomputed kernel spectra
-  (16 kernels, computed in `setWorld`), inverse FFTs. The growth G is
-  nonlinear, so we cannot sum in the frequency domain before it: 16 inverse
-  transforms, packed in pairs, so 8 complex FFTs. G and the sum per
-  destination then run in a simple pass.
-- The FFT: Stockham, one workgroup per row then per column, in shared
-  memory. Up to 1024 points per row in one workgroup.
-- **Grid size.** The torus fits the FFT perfectly (the FFT is circular), as
-  long as the sides suit it. Powers of two are simplest. Today the grid
-  follows the canvas (for example 460 × 260). Either choose sides that are
-  products of 2, 3 and 5 near the wanted size, with a mixed-radix FFT (more
-  code), or round to powers of two and let the cells stop being exactly
-  square (simpler; a 512 × 256 grid on a 16:9 screen makes cells 1.1 times
-  wider than they are tall).
-- Precision: f32 FFT, relative error around 1e-6 on the potential. No
-  effect on mass, which only the reintegration moves, and that pass stays
-  exact.
-- Rough count for 131 072 cells (512 × 256): about 10 complex 2D FFTs, so
-  around 100 Mflop. The direct convolution is around 2 Gflop. An FFT is
-  limited by memory more than by flops (about 17 stages), so plan on 3× to
-  8× in practice, more with large kernels.
-- Classic Lenia gains as well (up to 15 kernels, large radii for
-  Hydrogeminium).
+ms per step on an M5 Pro (Chrome 161), 1600 × 900 viewport, WebGL2
+(`webgl2-baseline`) then WebGPU after step 4. Grids differ a little
+between the two (WebGPU sides are FFT sizes).
+
+| World           | 70 000 cells | 120 000 cells | 170 000 cells |
+| --------------- | ------------ | ------------- | ------------- |
+| Coral (Flow)    | 3.53 → 0.93  | 4.89 → 1.16   | 6.09 → 1.98   |
+| Plankton (Flow) | 2.95 → 0.93  | 4.11 → 1.16   | 5.08 → 1.98   |
+
+Classic worlds, direct sum (after step 2) then FFT, on the same grids:
+
+| World    | 384 × 216 or 192 × 108 | 480 × 270 or 240 × 135 | 576 × 324 or 288 × 162 |
+| -------- | ---------------------- | ---------------------- | ---------------------- |
+| Swimmer  | 1.16 → 0.26            | 1.75 → 0.46            | 2.49 → 0.50            |
+| Lanterns | 1.32 → 0.25            | 2.36 → 0.41            | 2.82 → 0.50            |
+| School   | 1.36 → 0.25            | 2.44 → 0.41            | 2.91 → 0.50            |
+| Colony   | 2.49 → 0.30            | 3.58 → 0.50            | 5.47 → 0.65            |
+| Chain    | 0.75 → 0.23            | 0.94 → 0.38            | 1.29 → 0.49            |
+
+(Lanterns and School are zoomed: they use the smaller grids.) Flow is 3 to
+5 times faster than WebGL2, classic 3 to 8 times faster than the direct
+port. Not measured yet: an integrated or older GPU, and other browsers.
 
 ## Browser support
 
@@ -183,10 +197,10 @@ WebGPU get a message (`showError`). During the port, the WebGL2 version on
 same worlds.
 ## New knobs
 
-None for the visitor. Once step 4 is done, the cost no longer limits
-`KERNEL_SCALE` or `cells`. The definitions offered in the panel (70k, 120k,
-170k) can go up, and the curated worlds would need a new survey if
-`KERNEL_SCALE` changes.
+None for the visitor. The cost no longer depends on `KERNEL_SCALE`, and much
+less on `cells`: the definitions offered in the panel (70k, 120k, 170k)
+could go up (the FFT caps each side at 1024). The curated worlds would need
+a new survey if `KERNEL_SCALE` changes.
 
 ## Costs and risks
 
