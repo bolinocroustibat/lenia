@@ -3,6 +3,7 @@ import { FftConvolution } from "../gpu/convolution"
 import { fieldLength, PingPong } from "../gpu/field"
 import {
 	bindGroup,
+	cached,
 	computePipeline,
 	dispatchCells,
 	storageBuffer,
@@ -65,6 +66,9 @@ export class ClassicSimulation implements Simulation {
 	private readonly live = [0, 0, 0]
 	/** Matter right after `seed`: the yardstick for extinctions. */
 	private sownMass = 0
+	/** Bind groups of the step's passes, by the field texture each reads. */
+	private advectGroups = new Map<GPUTexture, GPUBindGroup>()
+	private stepGroups = new Map<GPUTexture, GPUBindGroup>()
 
 	constructor(private readonly gpu: Gpu) {
 		const device = gpu.device
@@ -107,6 +111,8 @@ export class ClassicSimulation implements Simulation {
 		}
 		this.field = next
 		this.convolution.resize(width, height)
+		this.advectGroups = new Map()
+		this.stepGroups = new Map()
 		this.width = width
 		this.height = height
 	}
@@ -226,29 +232,32 @@ export class ClassicSimulation implements Simulation {
 			dispatchCells(
 				encoder,
 				this.advectPipeline,
-				bindGroup(device, this.advectPipeline, [
-					field.read.createView(),
-					{ buffer: this.stirBuffer },
-					field.write.createView(),
-				]),
+				cached(this.advectGroups, field.read, () =>
+					bindGroup(device, this.advectPipeline, [
+						field.read.createView(),
+						{ buffer: this.stirBuffer },
+						field.write.createView(),
+					]),
+				),
 				this.width,
 				this.height,
 			)
 			field.swap()
 		}
 
-		const state = field.read.createView()
-		this.convolution.run(encoder, state)
+		this.convolution.run(encoder, field.read)
 		dispatchCells(
 			encoder,
 			this.stepPipeline,
-			bindGroup(device, this.stepPipeline, [
-				{ buffer: this.convolution.uniform },
-				{ buffer: this.convolution.potentials },
-				{ buffer: this.ruleBuffer },
-				state,
-				field.write.createView(),
-			]),
+			cached(this.stepGroups, field.read, () =>
+				bindGroup(device, this.stepPipeline, [
+					{ buffer: this.convolution.uniform },
+					{ buffer: this.convolution.potentials },
+					{ buffer: this.ruleBuffer },
+					field.read.createView(),
+					field.write.createView(),
+				]),
+			),
 			this.width,
 			this.height,
 			{ timer, label: "classic" },

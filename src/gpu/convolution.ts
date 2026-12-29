@@ -1,6 +1,7 @@
 import { Fft2D } from "./fft"
 import {
 	bindGroup,
+	cached,
 	computePipeline,
 	dispatchCells,
 	storageBuffer,
@@ -153,6 +154,10 @@ export class FftConvolution {
 				spectrum: GPUBuffer
 				potentials: GPUBuffer
 				kernelSpectra: GPUBuffer
+				/** Bind groups of the passes; the pack has one per field texture. */
+				kernelsGroup: GPUBindGroup
+				multiplyGroup: GPUBindGroup
+				packGroups: Map<GPUTexture, GPUBindGroup>
 		  }
 		| undefined
 	private kernels: readonly KernelImage[] = []
@@ -195,14 +200,31 @@ export class FftConvolution {
 				size: width * height * count * 8,
 				usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
 			})
+		const uniform = uniformBuffer(device, GRID_BYTES, "fft grid")
+		const spectrum = signals(2, "spectrum")
+		const potentials = signals(MAX_KERNELS / 2, "potentials")
+		const kernelSpectra = signals(MAX_KERNELS, "kernel spectra")
 		this.sized = {
 			width,
 			height,
 			fft: new Fft2D(device, this.fftPipeline, width, height),
-			uniform: uniformBuffer(device, GRID_BYTES, "fft grid"),
-			spectrum: signals(2, "spectrum"),
-			potentials: signals(MAX_KERNELS / 2, "potentials"),
-			kernelSpectra: signals(MAX_KERNELS, "kernel spectra"),
+			uniform,
+			spectrum,
+			potentials,
+			kernelSpectra,
+			kernelsGroup: bindGroup(device, this.kernelsPipeline, [
+				{ buffer: uniform },
+				{ buffer: potentials },
+				{ buffer: kernelSpectra },
+			]),
+			multiplyGroup: bindGroup(device, this.multiplyPipeline, [
+				{ buffer: uniform },
+				{ buffer: spectrum },
+				{ buffer: kernelSpectra },
+				{ buffer: this.sourcesBuffer },
+				{ buffer: potentials },
+			]),
+			packGroups: new Map(),
 		}
 		this.writeGrid()
 		this.ready = false
@@ -223,23 +245,18 @@ export class FftConvolution {
 	}
 
 	/** Record the passes that fill `potentials` from the matter in `state`. */
-	run(encoder: GPUCommandEncoder, state: GPUTextureView): void {
+	run(encoder: GPUCommandEncoder, state: GPUTexture): void {
 		const sized = this.requireSized()
 		const { device, timer } = this
 		const { width, height } = sized
 		const pairs = Math.ceil(this.kernels.length / 2)
-		const uniform = { buffer: sized.uniform }
 		if (!this.ready) {
 			this.writeKernelPairs()
 			sized.fft.run(encoder, sized.potentials, pairs, false)
 			dispatchCells(
 				encoder,
 				this.kernelsPipeline,
-				bindGroup(device, this.kernelsPipeline, [
-					uniform,
-					{ buffer: sized.potentials },
-					{ buffer: sized.kernelSpectra },
-				]),
+				sized.kernelsGroup,
 				width,
 				height,
 			)
@@ -248,11 +265,13 @@ export class FftConvolution {
 		dispatchCells(
 			encoder,
 			this.packPipeline,
-			bindGroup(device, this.packPipeline, [
-				uniform,
-				state,
-				{ buffer: sized.spectrum },
-			]),
+			cached(sized.packGroups, state, () =>
+				bindGroup(device, this.packPipeline, [
+					{ buffer: sized.uniform },
+					state.createView(),
+					{ buffer: sized.spectrum },
+				]),
+			),
 			width,
 			height,
 			{ timer, label: "fft pack" },
@@ -264,13 +283,7 @@ export class FftConvolution {
 		dispatchCells(
 			encoder,
 			this.multiplyPipeline,
-			bindGroup(device, this.multiplyPipeline, [
-				uniform,
-				{ buffer: sized.spectrum },
-				{ buffer: sized.kernelSpectra },
-				{ buffer: this.sourcesBuffer },
-				{ buffer: sized.potentials },
-			]),
+			sized.multiplyGroup,
 			width,
 			height,
 			{ timer, label: "fft multiply" },

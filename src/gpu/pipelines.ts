@@ -88,6 +88,20 @@ export function bindGroup(
 	})
 }
 
+/**
+ * The value cached under `key`, built on first use. Steps keep their bind
+ * groups this way (one per texture of the ping-pong), so a frame of several
+ * steps creates none.
+ */
+export function cached<K, V>(cache: Map<K, V>, key: K, build: () => V): V {
+	let value = cache.get(key)
+	if (value === undefined) {
+		value = build()
+		cache.set(key, value)
+	}
+	return value
+}
+
 export function uniformBuffer(
 	device: GPUDevice,
 	size: number,

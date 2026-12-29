@@ -1,3 +1,4 @@
+import { cached } from "./pipelines"
 import type { GpuTimer } from "./timer"
 
 /** Longest line a workgroup transforms: both its buffers fit in 16 KiB. */
@@ -157,6 +158,8 @@ export class Fft2D {
 	private readonly pipeline: GPUComputePipeline
 	/** Uniforms: forward rows, forward columns, inverse rows, inverse columns. */
 	private readonly uniforms: GPUBuffer[] = []
+	/** Bind groups of each transformed buffer, one per uniform. */
+	private readonly groups = new Map<GPUBuffer, GPUBindGroup[]>()
 
 	constructor(
 		private readonly device: GPUDevice,
@@ -212,15 +215,8 @@ export class Fft2D {
 	): void {
 		const first = inverse ? 2 : 0
 		const lines = [this.height, this.width]
-		for (const axis of [0, 1]) {
-			const uniform = this.uniforms[first + axis]
-			if (!uniform) continue
-			const pass = encoder.beginComputePass({
-				timestampWrites: timer?.timer.writes(timer.label),
-			})
-			pass.setPipeline(this.pipeline)
-			pass.setBindGroup(
-				0,
+		const groups = cached(this.groups, buffer, () =>
+			this.uniforms.map((uniform) =>
 				this.device.createBindGroup({
 					layout: this.pipeline.getBindGroupLayout(0),
 					entries: [
@@ -228,7 +224,16 @@ export class Fft2D {
 						{ binding: 1, resource: { buffer: uniform } },
 					],
 				}),
-			)
+			),
+		)
+		for (const axis of [0, 1]) {
+			const group = groups[first + axis]
+			if (!group) continue
+			const pass = encoder.beginComputePass({
+				timestampWrites: timer?.timer.writes(timer.label),
+			})
+			pass.setPipeline(this.pipeline)
+			pass.setBindGroup(0, group)
 			pass.dispatchWorkgroups(lines[axis] ?? 1, signals)
 			pass.end()
 		}
@@ -236,5 +241,6 @@ export class Fft2D {
 
 	dispose(): void {
 		for (const buffer of this.uniforms) buffer.destroy()
+		this.groups.clear()
 	}
 }

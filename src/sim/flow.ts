@@ -4,6 +4,7 @@ import { FFT_SIZES, fftSize } from "../gpu/fft"
 import { createFieldTexture, PingPong } from "../gpu/field"
 import {
 	bindGroup,
+	cached,
 	computePipeline,
 	dispatchCells,
 	storageBuffer,
@@ -105,6 +106,15 @@ interface Grid {
 	field: PingPong
 	affinity: GPUTexture
 	flow: [GPUTexture, GPUTexture]
+	/** Bind groups of a step, by the field texture it reads. */
+	passes: Map<GPUTexture, StepGroups>
+}
+
+/** Bind groups of the growth, flow and reintegration passes. */
+interface StepGroups {
+	growth: GPUBindGroup
+	flow: GPUBindGroup
+	reintegrate: GPUBindGroup
 }
 
 /**
@@ -183,6 +193,7 @@ export class FlowSimulation implements Simulation {
 				createFieldTexture(device, width, height, "flow 0"),
 				createFieldTexture(device, width, height, "flow 1"),
 			],
+			passes: new Map(),
 		}
 		this.convolution.resize(width, height)
 		this.width = width
@@ -273,10 +284,8 @@ export class FlowSimulation implements Simulation {
 		step[8] = stir?.radius ?? 0
 		device.queue.writeBuffer(this.stepBuffer, 0, step)
 
-		const state = grid.field.read.createView()
-		const affinity = grid.affinity.createView()
-		const flow0 = grid.flow[0].createView()
-		const flow1 = grid.flow[1].createView()
+		const state = grid.field.read
+		const groups = cached(grid.passes, state, () => this.stepGroups(grid))
 		const encoder = device.createCommandEncoder()
 
 		// 1. Affinity: every kernel's potential by FFT, then the growth.
@@ -284,12 +293,7 @@ export class FlowSimulation implements Simulation {
 		dispatchCells(
 			encoder,
 			this.growthPipeline,
-			bindGroup(device, this.growthPipeline, [
-				{ buffer: this.convolution.uniform },
-				{ buffer: this.convolution.potentials },
-				{ buffer: this.worldBuffer },
-				affinity,
-			]),
+			groups.growth,
 			this.width,
 			this.height,
 			{ timer, label: "growth" },
@@ -299,13 +303,7 @@ export class FlowSimulation implements Simulation {
 		dispatchCells(
 			encoder,
 			this.flowPipeline,
-			bindGroup(device, this.flowPipeline, [
-				state,
-				affinity,
-				{ buffer: this.stepBuffer },
-				flow0,
-				flow1,
-			]),
+			groups.flow,
 			this.width,
 			this.height,
 			{ timer, label: "flow" },
@@ -315,13 +313,7 @@ export class FlowSimulation implements Simulation {
 		dispatchCells(
 			encoder,
 			this.reintegratePipeline,
-			bindGroup(device, this.reintegratePipeline, [
-				state,
-				flow0,
-				flow1,
-				{ buffer: this.stepBuffer },
-				grid.field.write.createView(),
-			]),
+			groups.reintegrate,
 			this.width,
 			this.height,
 			{ timer, label: "reintegrate" },
@@ -343,6 +335,37 @@ export class FlowSimulation implements Simulation {
 		this.worldBuffer.destroy()
 		this.stepBuffer.destroy()
 		this.stampBuffer.destroy()
+	}
+
+	/** A step's bind groups, for the field texture `grid.field.read` holds now. */
+	private stepGroups(grid: Grid): StepGroups {
+		const device = this.gpu.device
+		const state = grid.field.read.createView()
+		const affinity = grid.affinity.createView()
+		const flow0 = grid.flow[0].createView()
+		const flow1 = grid.flow[1].createView()
+		return {
+			growth: bindGroup(device, this.growthPipeline, [
+				{ buffer: this.convolution.uniform },
+				{ buffer: this.convolution.potentials },
+				{ buffer: this.worldBuffer },
+				affinity,
+			]),
+			flow: bindGroup(device, this.flowPipeline, [
+				state,
+				affinity,
+				{ buffer: this.stepBuffer },
+				flow0,
+				flow1,
+			]),
+			reintegrate: bindGroup(device, this.reintegratePipeline, [
+				state,
+				flow0,
+				flow1,
+				{ buffer: this.stepBuffer },
+				grid.field.write.createView(),
+			]),
+		}
 	}
 
 	private disposeGrid(grid: Grid): void {
