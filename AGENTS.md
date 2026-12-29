@@ -75,7 +75,8 @@ affinity (the texture cache already did its work; the FFT replaced it
 since), and 16 × 16 workgroups for the per-cell passes (no faster than
 8 × 8; 4 × 4 is twice as slow).
 `main.ts` runs `speed` steps per frame at 60 frames a second (so the pace
-does not depend on the screen's rate); it lowers that, then coarsens cells,
+does not depend on the screen's rate); it lowers that, then coarsens cells (the world
+then starts over from its seed; cells stay coarse for the rest of the visit),
 when frames run long.
 
 ## Classic Lenia

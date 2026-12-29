@@ -132,7 +132,11 @@ async function start(): Promise<void> {
 	let stepCredit = 0
 	let budget = 1
 	let frameMs = 16
-	/** Grows when frames stay slow even at the lowest step budget. */
+	/**
+	 * Grows when frames stay slow even at the lowest step budget, and never
+	 * shrinks back during the visit: a slow GPU stays slow, and finding room
+	 * for finer cells would mean trying them, then undoing it, again and again.
+	 */
 	let coarsen = 1
 	let slowSeconds = 0
 	let lastTime = performance.now()
@@ -300,12 +304,16 @@ async function start(): Promise<void> {
 		if (frameMs > SLOW_MS) budget = Math.max(0.2, budget * 0.98)
 		else if (frameMs < FAST_MS) budget = Math.min(1, budget + 0.005)
 		// Still slow at the floor: coarser cells (each one costs the same).
+		// The world starts over from its seed, as when the definition changes:
+		// stretched matter would not hold.
 		slowSeconds =
 			budget <= 0.2 && frameMs > COARSE_MS ? slowSeconds + elapsed : 0
 		if (slowSeconds > 2 && coarsen < MAX_COARSEN) {
 			coarsen = Math.min(MAX_COARSEN, coarsen * 1.25)
 			slowSeconds = 0
 			budget = 0.5
+			pendingWorld = world
+			pendingSeed = seed
 		}
 		if (!params.paused) {
 			// Steps per second, so the world lives as fast on any screen.
