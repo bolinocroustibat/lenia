@@ -1,118 +1,168 @@
-import type { FullscreenQuad } from "../gl/quad"
-import { createProgram, uniform } from "../gl/shaders"
+import type { Gpu } from "../gpu/context"
 import {
-	bindTexture,
-	colorFormat,
-	createRenderTarget,
-	disposeTarget,
-	type RenderTarget,
-} from "../gl/targets"
-import { QUAD_VERT } from "../sim/flowGlsl"
-import { DOWN_FRAG, PREFILTER_FRAG, UP_FRAG } from "./renderGlsl"
+	bindGroup,
+	drawFullscreen,
+	renderPipeline,
+	uniformBuffer,
+} from "../gpu/pipelines"
+import { BLOOM_BYTES, DOWN_WGSL, PREFILTER_WGSL, UP_WGSL } from "./renderWgsl"
 
 const LEVELS = 6
 
+/** Format of the scene and of the glow levels. */
+export const COLOR_FORMAT: GPUTextureFormat = "rgba16float"
+
+/** A half-float texture to render into, then read with a filter. */
+export function createColorTexture(
+	device: GPUDevice,
+	width: number,
+	height: number,
+	label: string,
+): GPUTexture {
+	return device.createTexture({
+		label,
+		size: { width, height },
+		format: COLOR_FORMAT,
+		usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING,
+	})
+}
+
 /** Glow: a bright-pass, a chain of half-size blurs, then back up, added together. */
 export class Bloom {
-	private levels: RenderTarget[] = []
-	private readonly prefilter: WebGLProgram
-	private readonly down: WebGLProgram
-	private readonly up: WebGLProgram
+	private levels: GPUTexture[] = []
+	/** One uniform buffer per pass: the prefilter, then each down, then each up. */
+	private buffers: GPUBuffer[] = []
+	private sourceSize: [number, number] = [1, 1]
+	private readonly prefilter: GPURenderPipeline
+	private readonly down: GPURenderPipeline
+	private readonly up: GPURenderPipeline
 
 	constructor(
-		private readonly gl: WebGL2RenderingContext,
-		private readonly quad: FullscreenQuad,
+		private readonly gpu: Gpu,
+		private readonly sampler: GPUSampler,
 	) {
-		this.prefilter = createProgram(gl, QUAD_VERT, PREFILTER_FRAG)
-		this.down = createProgram(gl, QUAD_VERT, DOWN_FRAG)
-		this.up = createProgram(gl, QUAD_VERT, UP_FRAG)
+		const device = gpu.device
+		this.prefilter = renderPipeline(
+			device,
+			PREFILTER_WGSL,
+			"bloom prefilter",
+			COLOR_FORMAT,
+		)
+		this.down = renderPipeline(device, DOWN_WGSL, "bloom down", COLOR_FORMAT)
+		this.up = renderPipeline(device, UP_WGSL, "bloom up", COLOR_FORMAT, {
+			color: { srcFactor: "one", dstFactor: "one", operation: "add" },
+			alpha: { srcFactor: "one", dstFactor: "one", operation: "add" },
+		})
 	}
 
 	/** Result of the last `apply`. */
-	get texture(): WebGLTexture {
+	get texture(): GPUTexture {
 		const first = this.levels[0]
 		if (!first) throw new Error("Bloom is not allocated")
-		return first.texture
+		return first
 	}
 
 	resize(width: number, height: number): void {
 		this.disposeLevels()
+		const device = this.gpu.device
 		let w = Math.max(1, width >> 1)
 		let h = Math.max(1, height >> 1)
 		for (let level = 0; level < LEVELS; level++) {
-			this.levels.push(createRenderTarget(this.gl, w, h, colorFormat(this.gl)))
+			this.levels.push(createColorTexture(device, w, h, `bloom ${level}`))
 			w = Math.max(1, w >> 1)
 			h = Math.max(1, h >> 1)
 		}
+		this.sourceSize = [width, height]
+		// The texel of each pass's source: the scene, then each level.
+		const sources: [number, number][] = [[width, height]]
+		for (let level = 0; level < LEVELS - 1; level++) {
+			const texture = this.levels[level]
+			if (texture) sources.push([texture.width, texture.height])
+		}
+		for (let level = LEVELS - 2; level >= 0; level--) {
+			const texture = this.levels[level + 1]
+			if (texture) sources.push([texture.width, texture.height])
+		}
+		this.buffers = sources.map(([sw, sh], index) => {
+			const buffer = uniformBuffer(device, BLOOM_BYTES, `bloom ${index}`)
+			device.queue.writeBuffer(buffer, 0, new Float32Array([1 / sw, 1 / sh]))
+			return buffer
+		})
 	}
 
 	apply(
-		scene: RenderTarget,
+		encoder: GPUCommandEncoder,
+		scene: GPUTexture,
 		background: readonly number[],
 		threshold: number,
 	): void {
-		const gl = this.gl
+		const device = this.gpu.device
 		const first = this.levels[0]
-		if (!first) throw new Error("Bloom is not allocated")
-
-		this.pass(this.prefilter, scene, first)
-		gl.uniform3f(
-			uniform(gl, this.prefilter, "u_background"),
-			background[0] ?? 0,
-			background[1] ?? 0,
-			background[2] ?? 0,
+		const prefilterBuffer = this.buffers[0]
+		if (!first || !prefilterBuffer) throw new Error("Bloom is not allocated")
+		const [sw, sh] = this.sourceSize
+		device.queue.writeBuffer(
+			prefilterBuffer,
+			0,
+			new Float32Array([
+				1 / sw,
+				1 / sh,
+				threshold,
+				0,
+				background[0] ?? 0,
+				background[1] ?? 0,
+				background[2] ?? 0,
+				0,
+			]),
 		)
-		gl.uniform1f(uniform(gl, this.prefilter, "u_threshold"), threshold)
-		this.quad.draw(this.prefilter)
+		const timer = { timer: this.gpu.timer, label: "bloom" }
+		const pass = (
+			pipeline: GPURenderPipeline,
+			source: GPUTexture,
+			target: GPUTexture,
+			buffer: GPUBuffer | undefined,
+			load = false,
+		) => {
+			if (!buffer) return
+			drawFullscreen(
+				encoder,
+				pipeline,
+				bindGroup(device, pipeline, [
+					source.createView(),
+					this.sampler,
+					{ buffer },
+				]),
+				target.createView(),
+				{ load, timer },
+			)
+		}
 
-		for (let level = 1; level < this.levels.length; level++) {
+		pass(this.prefilter, scene, first, prefilterBuffer)
+		let index = 1
+		for (let level = 1; level < LEVELS; level++) {
 			const source = this.levels[level - 1]
 			const target = this.levels[level]
-			if (!source || !target) continue
-			this.pass(this.down, source, target)
-			this.quad.draw(this.down)
+			if (source && target) pass(this.down, source, target, this.buffers[index])
+			index++
 		}
-
-		gl.enable(gl.BLEND)
-		gl.blendFunc(gl.ONE, gl.ONE)
-		for (let level = this.levels.length - 2; level >= 0; level--) {
+		for (let level = LEVELS - 2; level >= 0; level--) {
 			const source = this.levels[level + 1]
 			const target = this.levels[level]
-			if (!source || !target) continue
-			this.pass(this.up, source, target)
-			this.quad.draw(this.up)
+			if (source && target) {
+				pass(this.up, source, target, this.buffers[index], true)
+			}
+			index++
 		}
-		gl.disable(gl.BLEND)
 	}
 
 	dispose(): void {
 		this.disposeLevels()
-		this.gl.deleteProgram(this.prefilter)
-		this.gl.deleteProgram(this.down)
-		this.gl.deleteProgram(this.up)
-	}
-
-	/** Bind `source` as input and `target` as output; the caller draws. */
-	private pass(
-		program: WebGLProgram,
-		source: RenderTarget,
-		target: RenderTarget,
-	): void {
-		const gl = this.gl
-		gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer)
-		gl.viewport(0, 0, target.width, target.height)
-		gl.useProgram(program)
-		bindTexture(gl, 0, source.texture)
-		gl.uniform1i(uniform(gl, program, "u_source"), 0)
-		gl.uniform2f(
-			uniform(gl, program, "u_texel"),
-			1 / source.width,
-			1 / source.height,
-		)
 	}
 
 	private disposeLevels(): void {
-		for (const level of this.levels) disposeTarget(this.gl, level)
+		for (const level of this.levels) level.destroy()
+		for (const buffer of this.buffers) buffer.destroy()
 		this.levels = []
+		this.buffers = []
 	}
 }

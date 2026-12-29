@@ -1,11 +1,11 @@
 import { Cycle } from "./cycles"
 import {
-	initWebGL2,
+	type Gpu,
+	initWebGPU,
 	mountCanvas,
 	resizeCanvasToDisplay,
 	showError,
-} from "./gl/context"
-import { gpuTimer } from "./gl/timer"
+} from "./gpu/context"
 import { createArtParams } from "./params"
 import { Renderer } from "./render/display"
 import {
@@ -62,28 +62,34 @@ function cellSizeFor(
 	return Math.min(8, Math.max(3, size)) * coarsen
 }
 
-function start(): void {
+async function start(): Promise<void> {
 	const canvas = mountCanvas()
 
-	let gl: WebGL2RenderingContext
+	let gpu: Gpu
 	try {
-		gl = initWebGL2(canvas)
+		gpu = await initWebGPU(canvas)
 	} catch (error) {
 		canvas.remove()
-		showError(error instanceof Error ? error.message : "WebGL2 init failed")
+		showError(error instanceof Error ? error.message : "WebGPU init failed")
 		return
 	}
+	let disposed = false
+	gpu.device.lost.then((info) => {
+		if (disposed) return
+		canvas.remove()
+		showError(`WebGPU device lost: ${info.message}`)
+	})
 
 	/** A language the URL asks for; it then stays in the URL. */
 	const askedLanguage = languageFromHash(window.location.hash)
 	const language = askedLanguage ?? pickLanguage(navigator.languages)
 	document.documentElement.lang = language
 	const params = createArtParams()
-	const flow = new FlowSimulation(gl)
-	const classic = new ClassicSimulation(gl)
+	const flow = new FlowSimulation(gpu)
+	const classic = new ClassicSimulation(gpu)
 	/** The engine of the loaded world. */
 	let sim: Simulation = flow
-	const renderer = new Renderer(gl)
+	const renderer = new Renderer(gpu)
 	let look = ambianceUniforms(LAGUNE)
 	/** Name of the palette `look` was built from. */
 	let palette = ""
@@ -109,6 +115,9 @@ function start(): void {
 	let lastTime = performance.now()
 	let screenshotRequested = false
 	let healthClock = 0
+	/** Counts loads, so a health check that answers late is ignored. */
+	let loads = 0
+	let checking = false
 
 	const controls = mountControls(
 		params,
@@ -136,6 +145,7 @@ function start(): void {
 	/** Load a world: its rule, then fresh matter from `nextSeed`. */
 	function loadWorld(next: World, nextSeed: number): void {
 		world = next
+		loads++
 		if (next.rule.engine === "flow") {
 			flow.setWorld(generateWorld(next.rule.rule))
 			sim = flow
@@ -284,20 +294,20 @@ function start(): void {
 			healthClock += elapsed
 			if (healthClock > HEALTH_CHECK_S) {
 				healthClock = 0
-				if (sim.needsReseed?.()) sowSeed(randomSeed())
+				checkHealth()
 			}
 		}
 
 		renderer.render(
 			{
 				texture: sim.fieldTexture,
-				sampler: sim.linearSampler,
 				width: sim.gridWidth,
 				height: sim.gridHeight,
 			},
 			worldLook(cycle.shape(look, season)),
 			now / 1000,
 		)
+		gpu.timer.flush()
 
 		if (screenshotRequested) {
 			screenshotRequested = false
@@ -310,6 +320,22 @@ function start(): void {
 				URL.revokeObjectURL(link.href)
 			})
 		}
+	}
+
+	/** Sow again when the world flooded or died out; the answer comes a few frames later. */
+	function checkHealth(): void {
+		if (checking || !sim.needsReseed) return
+		checking = true
+		const load = loads
+		sim.needsReseed().then(
+			(reseed) => {
+				checking = false
+				if (reseed && load === loads && !disposed) sowSeed(randomSeed())
+			},
+			() => {
+				checking = false
+			},
+		)
 	}
 
 	function onKey(event: KeyboardEvent): void {
@@ -343,7 +369,7 @@ function start(): void {
 				)
 			}
 		} else if (key === "m") {
-			console.info("mass", sim.mass())
+			sim.mass().then((mass) => console.info("mass", mass))
 		} else {
 			return
 		}
@@ -372,16 +398,17 @@ function start(): void {
 							: WORLDS.find((entry) => entry.id === next)
 					pendingSeed = nextSeed
 				},
-				steps: (count: number) => {
+				steps: async (count: number) => {
 					for (let i = 0; i < count; i++) sim.step(undefined)
-					gl.finish()
+					await gpu.device.queue.onSubmittedWorkDone()
 				},
 				mass: () => sim.mass(),
 				/** GPU ms per pass since the last call; the first call starts timing. */
 				timings: () => {
-					gpuTimer.start(gl)
-					return gpuTimer.take()
+					gpu.timer.start()
+					return gpu.timer.take()
 				},
+				gpu,
 				get grid() {
 					return [sim.gridWidth, sim.gridHeight]
 				},
@@ -415,6 +442,8 @@ function start(): void {
 			flow.dispose()
 			classic.dispose()
 			renderer.dispose()
+			disposed = true
+			gpu.device.destroy()
 			canvas.remove()
 		})
 	}

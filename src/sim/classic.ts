@@ -1,8 +1,12 @@
-import { fieldLength, PingPong } from "../gl/pingPong"
-import { FullscreenQuad } from "../gl/quad"
-import { createProgram, uniform } from "../gl/shaders"
-import { bindTexture } from "../gl/targets"
-import { gpuTimer } from "../gl/timer"
+import type { Gpu } from "../gpu/context"
+import { fieldLength, PingPong } from "../gpu/field"
+import {
+	bindGroup,
+	computePipeline,
+	dispatchCells,
+	storageBuffer,
+	uniformBuffer,
+} from "../gpu/pipelines"
 import {
 	buildClassicKernel,
 	type ClassicCreature,
@@ -13,8 +17,16 @@ import {
 	patternCell,
 	patternSize,
 } from "./classicCreatures"
-import { ADVECT_FRAG, CLASSIC_FRAG, CLASSIC_STAMP_FRAG } from "./classicGlsl"
-import { COPY_FRAG, QUAD_VERT } from "./flowGlsl"
+import {
+	ADVECT_BYTES,
+	ADVECT_WGSL,
+	CLASSIC_RULE_BYTES,
+	CLASSIC_STAMP_BYTES,
+	CLASSIC_STAMP_WGSL,
+	CLASSIC_WGSL,
+} from "./classicWgsl"
+import { stretchField } from "./flow"
+import { STRETCH_WGSL } from "./flowWgsl"
 import type { Simulation, Stir } from "./simulation"
 
 /**
@@ -40,37 +52,36 @@ export class ClassicSimulation implements Simulation {
 	private width = 0
 	private height = 0
 	private creature: ClassicCreature | undefined
-	private kernels: WebGLTexture | undefined
-	private atlasRadius = 1
-	private readonly quad: FullscreenQuad
-	private readonly nearest: WebGLSampler
-	private readonly linear: WebGLSampler
-	private readonly stepProgram: WebGLProgram
-	private readonly advectProgram: WebGLProgram
-	private readonly stampProgram: WebGLProgram
-	private readonly copyProgram: WebGLProgram
+	private kernels: GPUBuffer | undefined
+	private readonly ruleBuffer: GPUBuffer
+	private readonly stirBuffer: GPUBuffer
+	private readonly stampBuffer: GPUBuffer
+	private readonly stepPipeline: GPUComputePipeline
+	private readonly advectPipeline: GPUComputePipeline
+	private readonly stampPipeline: GPUComputePipeline
+	private readonly stretchPipeline: GPUComputePipeline
 	/** Channels the rule writes: where a tap sows. */
-	private readonly live = new Float32Array(3)
-	private readonly reach = new Int32Array(MAX_CLASSIC_KERNELS)
-	private readonly source = new Float32Array(MAX_CLASSIC_KERNELS * 3)
-	private readonly dest = new Float32Array(MAX_CLASSIC_KERNELS * 3)
-	private readonly mu = new Float32Array(MAX_CLASSIC_KERNELS)
-	private readonly sigma = new Float32Array(MAX_CLASSIC_KERNELS)
-	private readonly weight = new Float32Array(MAX_CLASSIC_KERNELS)
+	private readonly live = [0, 0, 0]
 	/** Matter right after `seed`: the yardstick for extinctions. */
 	private sownMass = 0
 
-	constructor(private readonly gl: WebGL2RenderingContext) {
-		this.quad = new FullscreenQuad(gl)
-		this.nearest = createSampler(gl, gl.NEAREST)
-		this.linear = createSampler(
-			gl,
-			gl.getExtension("OES_texture_float_linear") ? gl.LINEAR : gl.NEAREST,
+	constructor(private readonly gpu: Gpu) {
+		const device = gpu.device
+		this.stepPipeline = computePipeline(device, CLASSIC_WGSL, "classic")
+		this.advectPipeline = computePipeline(device, ADVECT_WGSL, "advect")
+		this.stampPipeline = computePipeline(
+			device,
+			CLASSIC_STAMP_WGSL,
+			"classic stamp",
 		)
-		this.stepProgram = createProgram(gl, QUAD_VERT, CLASSIC_FRAG)
-		this.advectProgram = createProgram(gl, QUAD_VERT, ADVECT_FRAG)
-		this.stampProgram = createProgram(gl, QUAD_VERT, CLASSIC_STAMP_FRAG)
-		this.copyProgram = createProgram(gl, QUAD_VERT, COPY_FRAG)
+		this.stretchPipeline = computePipeline(device, STRETCH_WGSL, "stretch")
+		this.ruleBuffer = storageBuffer(device, CLASSIC_RULE_BYTES, "classic rule")
+		this.stirBuffer = uniformBuffer(device, ADVECT_BYTES, "classic stir")
+		this.stampBuffer = uniformBuffer(
+			device,
+			CLASSIC_STAMP_BYTES,
+			"classic stamp",
+		)
 	}
 
 	get gridWidth(): number {
@@ -81,27 +92,15 @@ export class ClassicSimulation implements Simulation {
 		return this.height
 	}
 
-	get fieldTexture(): WebGLTexture {
-		return this.requireField().readTexture
-	}
-
-	get linearSampler(): WebGLSampler {
-		return this.linear
+	get fieldTexture(): GPUTexture {
+		return this.requireField().read
 	}
 
 	resize(width: number, height: number): void {
 		if (this.field && width === this.width && height === this.height) return
-		const gl = this.gl
-		const next = new PingPong(gl, width, height)
+		const next = new PingPong(this.gpu.device, width, height)
 		if (this.field) {
-			gl.bindFramebuffer(gl.FRAMEBUFFER, next.writeFramebuffer)
-			gl.viewport(0, 0, width, height)
-			gl.useProgram(this.copyProgram)
-			bindTexture(gl, 0, this.field.readTexture, this.linear)
-			gl.uniform1i(uniform(gl, this.copyProgram, "u_state"), 0)
-			this.quad.draw(this.copyProgram)
-			next.swap()
-			gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+			stretchField(this.gpu, this.stretchPipeline, this.field, next)
 			this.field.dispose()
 		}
 		this.field = next
@@ -109,9 +108,9 @@ export class ClassicSimulation implements Simulation {
 		this.height = height
 	}
 
-	/** Load a creature's rule: its kernels, packed as layers of one array texture. */
+	/** Load a creature's rule: its kernels, one centered square after another. */
 	setCreature(creature: ClassicCreature): void {
-		const gl = this.gl
+		const device = this.gpu.device
 		const rule = creature.rule
 		if (rule.kernels.length === 0) throw new Error("Rule has no kernel")
 		if (rule.kernels.length > MAX_CLASSIC_KERNELS) {
@@ -136,47 +135,36 @@ export class ClassicSimulation implements Simulation {
 				}
 			}
 		})
-		if (!this.kernels) {
-			const texture = gl.createTexture()
-			if (!texture) throw new Error("Could not create kernel texture")
-			this.kernels = texture
-		}
-		gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.kernels)
-		gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
-		gl.texImage3D(
-			gl.TEXTURE_2D_ARRAY,
-			0,
-			gl.R32F,
-			size,
-			size,
-			rule.kernels.length,
-			0,
-			gl.RED,
-			gl.FLOAT,
-			data,
-		)
-		gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
-		gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
-		gl.bindTexture(gl.TEXTURE_2D_ARRAY, null)
-		this.atlasRadius = atlasRadius
+		this.kernels?.destroy()
+		this.kernels = storageBuffer(device, data.byteLength, "classic kernels")
+		device.queue.writeBuffer(this.kernels, 0, data)
 
+		// The Rule struct of CLASSIC_WGSL, in 4-byte words.
+		const buffer = new ArrayBuffer(CLASSIC_RULE_BYTES)
+		const ints = new Int32Array(buffer)
+		const floats = new Float32Array(buffer)
+		const reach = 3
+		const mu = reach + MAX_CLASSIC_KERNELS
+		const sigma = mu + MAX_CLASSIC_KERNELS
+		const weight = sigma + MAX_CLASSIC_KERNELS
+		const source = (weight + MAX_CLASSIC_KERNELS + 3) & ~3
+		const dest = source + MAX_CLASSIC_KERNELS * 4
+		ints[0] = rule.kernels.length
+		ints[1] = atlasRadius
+		floats[2] = rule.dt
+		floats.fill(1, sigma, sigma + MAX_CLASSIC_KERNELS)
 		const weights = kernelWeights(rule)
 		this.live.fill(0)
-		this.reach.fill(0)
-		this.source.fill(0)
-		this.dest.fill(0)
-		this.mu.fill(0)
-		this.sigma.fill(1)
-		this.weight.fill(0)
 		rule.kernels.forEach((kernel, index) => {
-			this.reach[index] = footprints[index] ?? 1
-			this.source[index * 3 + kernel.source] = 1
-			this.dest[index * 3 + kernel.dest] = 1
+			ints[reach + index] = footprints[index] ?? 1
+			floats[mu + index] = kernel.mu
+			floats[sigma + index] = Math.max(kernel.sigma, 1e-4)
+			floats[weight + index] = weights[index] ?? 0
+			floats[source + index * 4 + kernel.source] = 1
+			floats[dest + index * 4 + kernel.dest] = 1
 			this.live[kernel.dest] = 1
-			this.mu[index] = kernel.mu
-			this.sigma[index] = Math.max(kernel.sigma, 1e-4)
-			this.weight[index] = weights[index] ?? 0
 		})
+		device.queue.writeBuffer(this.ruleBuffer, 0, buffer)
 		this.creature = creature
 	}
 
@@ -213,75 +201,77 @@ export class ClassicSimulation implements Simulation {
 
 	/** Noise around (x, y): the rule decides whether it lives. */
 	sow(x: number, y: number, radius: number, _amount: readonly number[]): void {
-		const gl = this.gl
+		const device = this.gpu.device
 		const field = this.requireField()
-		const program = this.stampProgram
-		gl.bindFramebuffer(gl.FRAMEBUFFER, field.writeFramebuffer)
-		gl.viewport(0, 0, this.width, this.height)
-		gl.useProgram(program)
-		bindTexture(gl, 0, field.readTexture, this.nearest)
-		gl.uniform1i(uniform(gl, program, "u_state"), 0)
-		gl.uniform2f(uniform(gl, program, "u_center"), x, y)
-		gl.uniform1f(uniform(gl, program, "u_radius"), radius)
-		gl.uniform3fv(uniform(gl, program, "u_channel"), this.live)
-		gl.uniform1f(uniform(gl, program, "u_seed"), Math.random() * 100)
-		this.quad.draw(program)
+		device.queue.writeBuffer(
+			this.stampBuffer,
+			0,
+			new Float32Array([...this.live, radius, x, y, Math.random() * 100, 0]),
+		)
+		const encoder = device.createCommandEncoder()
+		dispatchCells(
+			encoder,
+			this.stampPipeline,
+			bindGroup(device, this.stampPipeline, [
+				field.read.createView(),
+				{ buffer: this.stampBuffer },
+				field.write.createView(),
+			]),
+			this.width,
+			this.height,
+		)
+		device.queue.submit([encoder.finish()])
 		field.swap()
-		gl.bindFramebuffer(gl.FRAMEBUFFER, null)
 	}
 
 	step(stir: Stir | undefined): void {
-		const gl = this.gl
+		const { device, timer } = this.gpu
 		const field = this.requireField()
-		const rule = this.requireCreature().rule
-		gl.viewport(0, 0, this.width, this.height)
+		const encoder = device.createCommandEncoder()
 
 		if (stir) {
-			const program = this.advectProgram
-			gl.bindFramebuffer(gl.FRAMEBUFFER, field.writeFramebuffer)
-			gl.useProgram(program)
-			bindTexture(gl, 0, field.readTexture, this.linear)
-			gl.uniform1i(uniform(gl, program, "u_state"), 0)
-			gl.uniform2f(uniform(gl, program, "u_pointer"), stir.x, stir.y)
-			gl.uniform2f(uniform(gl, program, "u_pointerVelocity"), stir.vx, stir.vy)
-			gl.uniform1f(uniform(gl, program, "u_pointerRadius"), stir.radius)
-			this.quad.draw(program)
+			device.queue.writeBuffer(
+				this.stirBuffer,
+				0,
+				new Float32Array([stir.x, stir.y, stir.vx, stir.vy, stir.radius]),
+			)
+			dispatchCells(
+				encoder,
+				this.advectPipeline,
+				bindGroup(device, this.advectPipeline, [
+					field.read.createView(),
+					{ buffer: this.stirBuffer },
+					field.write.createView(),
+				]),
+				this.width,
+				this.height,
+			)
 			field.swap()
 		}
 
-		gpuTimer.begin("classic")
-		const program = this.stepProgram
-		gl.bindFramebuffer(gl.FRAMEBUFFER, field.writeFramebuffer)
-		gl.useProgram(program)
-		bindTexture(gl, 0, field.readTexture, this.nearest)
-		gl.activeTexture(gl.TEXTURE1)
-		gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.requireKernels())
-		gl.bindSampler(1, this.nearest)
-		gl.uniform1i(uniform(gl, program, "u_state"), 0)
-		gl.uniform1i(uniform(gl, program, "u_kernels"), 1)
-		gl.uniform1i(uniform(gl, program, "u_atlasRadius"), this.atlasRadius)
-		gl.uniform1i(uniform(gl, program, "u_count"), rule.kernels.length)
-		gl.uniform1iv(uniform(gl, program, "u_reach"), this.reach)
-		gl.uniform3fv(uniform(gl, program, "u_source"), this.source)
-		gl.uniform3fv(uniform(gl, program, "u_dest"), this.dest)
-		gl.uniform1fv(uniform(gl, program, "u_mu"), this.mu)
-		gl.uniform1fv(uniform(gl, program, "u_sigma"), this.sigma)
-		gl.uniform1fv(uniform(gl, program, "u_weight"), this.weight)
-		gl.uniform1f(uniform(gl, program, "u_dt"), rule.dt)
-		this.quad.draw(program)
-		gpuTimer.end()
-		gl.activeTexture(gl.TEXTURE1)
-		gl.bindTexture(gl.TEXTURE_2D_ARRAY, null)
+		dispatchCells(
+			encoder,
+			this.stepPipeline,
+			bindGroup(device, this.stepPipeline, [
+				field.read.createView(),
+				{ buffer: this.requireKernels() },
+				{ buffer: this.ruleBuffer },
+				field.write.createView(),
+			]),
+			this.width,
+			this.height,
+			{ timer, label: "classic" },
+		)
+		device.queue.submit([encoder.finish()])
 		field.swap()
-		gl.bindFramebuffer(gl.FRAMEBUFFER, null)
 	}
 
 	/**
 	 * Classic Lenia can flood the field or die out, which Flow Lenia never
 	 * does. Reads the field back: call it every few seconds, not every frame.
 	 */
-	needsReseed(): boolean {
-		const [r, g, b] = this.mass()
+	async needsReseed(): Promise<boolean> {
+		const [r, g, b] = await this.mass()
 		const matter = r + g + b
 		return (
 			matter > this.width * this.height * FLOOD_SHARE ||
@@ -289,30 +279,16 @@ export class ClassicSimulation implements Simulation {
 		)
 	}
 
-	mass(): [number, number, number] {
-		const pixels = this.requireField().download()
-		const total: [number, number, number] = [0, 0, 0]
-		for (let index = 0; index < pixels.length; index += 4) {
-			total[0] += pixels[index] ?? 0
-			total[1] += pixels[index + 1] ?? 0
-			total[2] += pixels[index + 2] ?? 0
-		}
-		return total
+	mass(): Promise<[number, number, number]> {
+		return this.requireField().mass()
 	}
 
 	dispose(): void {
-		const gl = this.gl
-		gl.bindFramebuffer(gl.FRAMEBUFFER, null)
-		for (let unit = 0; unit < 2; unit++) gl.bindSampler(unit, null)
 		this.field?.dispose()
-		if (this.kernels) gl.deleteTexture(this.kernels)
-		this.quad.dispose()
-		gl.deleteSampler(this.nearest)
-		gl.deleteSampler(this.linear)
-		gl.deleteProgram(this.stepProgram)
-		gl.deleteProgram(this.advectProgram)
-		gl.deleteProgram(this.stampProgram)
-		gl.deleteProgram(this.copyProgram)
+		this.kernels?.destroy()
+		this.ruleBuffer.destroy()
+		this.stirBuffer.destroy()
+		this.stampBuffer.destroy()
 	}
 
 	private requireField(): PingPong {
@@ -320,7 +296,7 @@ export class ClassicSimulation implements Simulation {
 		return this.field
 	}
 
-	private requireKernels(): WebGLTexture {
+	private requireKernels(): GPUBuffer {
 		if (!this.kernels) throw new Error("No creature is loaded")
 		return this.kernels
 	}
@@ -380,17 +356,4 @@ function stamp(
 			}
 		}
 	}
-}
-
-function createSampler(
-	gl: WebGL2RenderingContext,
-	filter: number,
-): WebGLSampler {
-	const sampler = gl.createSampler()
-	if (!sampler) throw new Error("Could not create sampler")
-	gl.samplerParameteri(sampler, gl.TEXTURE_MIN_FILTER, filter)
-	gl.samplerParameteri(sampler, gl.TEXTURE_MAG_FILTER, filter)
-	gl.samplerParameteri(sampler, gl.TEXTURE_WRAP_S, gl.REPEAT)
-	gl.samplerParameteri(sampler, gl.TEXTURE_WRAP_T, gl.REPEAT)
-	return sampler
 }

@@ -1,6 +1,6 @@
 # Plan: move to WebGPU
 
-Status: in progress. Step 0 done.
+Status: in progress. Steps 0, 1 and 2 done.
 
 ## Intent
 
@@ -55,7 +55,7 @@ the affinity, a fifth in the reintegration. At speed 2.5 that is about
 14 ms of GPU per frame. Steps 3 and 4 aim at the right pass. Still to do: the
 same on a laptop with an integrated GPU.
 
-### Step 1: the WebGPU layer (medium)
+### Step 1: the WebGPU layer (done)
 
 `src/gpu/`: device and adapter (`powerPreference: "high-performance"`),
 canvas context, an rgba32float ping-pong with two bind groups (one per
@@ -83,26 +83,46 @@ WebGPU differences that change the code:
 - The WebGL2 and WebGPU contexts cannot share textures. The engine and the
   renderer must both move at the same time, and `src/gl/` goes away.
 
-### Step 2: port as is (medium to large)
+### Step 2: port as is (done)
 
-The same passes, the same formulas, translated to WGSL:
-- Flow: affinity, flow (two outputs: two storage textures instead of MRT),
-  reintegrate, stamp, copy.
-- Classic: its convolution, the update, the advection, the stamp.
-- Render: scene with trails, bloom (dual filter, additive blending: fine,
-  rgba16float is blendable), composite.
+The same passes, the same formulas, translated to WGSL. What changed from
+the design above:
+- The simulation went to compute shaders at once (it was as simple as
+  render pipelines): one invocation per cell, 8 × 8 workgroups (16 × 16 was
+  no faster, 4 × 4 twice as slow). The flow pass writes two storage textures.
+- Neighbors wrap with `wrapNear` (two selects) and `textureLoad`, so no pass
+  samples rgba32float: no optional feature is needed. The renderer copies
+  the field to rgba16float first, which the sampler filters everywhere; the
+  classic advection and the resize stretch interpolate by hand, in f32.
+- Rule parameters and kernels are storage buffers (no 16-byte stride on
+  scalar arrays). Flow kernels are now f32; WebGL2 stored them in half floats.
+- `mass()`, `needsReseed()` and the dev hook `steps(n)` return promises.
 
-The simplest port keeps render pipelines with a fullscreen triangle for
-everything. Moving the simulation to compute shaders can wait for step 3.
-Expected speed: about the same as WebGL2, maybe a little better (less driver
-overhead, no state to rebind). This step changes nothing visible: it is the
-base for steps 3 and 4.
+Checks, against the branch `webgl2-baseline`, same window, world and seed:
+- Classic (lanterns): fields identical to the bit after 1, 10 and 50 steps.
+- Flow (coral): after 1 step the fields differ by at most 5.6e-4. With the
+  kernels rounded to half floats as in WebGL2, by 1.2e-7: the port is
+  faithful, and the gap is the kernels' precision. After 50 steps the
+  histories have drifted apart, as they do between two GPUs.
+- Flow mass grows by the same float rounding on both: +0.066 over 500
+  steps on 2495 (coral), about +0.02 % over 4000 steps whatever the seed.
+- Taps, drags (both engines), resize, definition, palettes (ink and light)
+  and the classic reseed after an extinction work.
 
-Check: same seed, same world, one step on each backend (the WebGL2 build of
-`main` as the reference), then compare the
-fields read back (max difference near 1e-5: the order of the float sums
-differs). Mass stays constant over 10 000 steps. With seeds 11, 22 and 33,
-every curated world still moves after 4000 steps.
+Speed, ms per step measured by throughput (`steps(n)` then a readback, the
+readback's own time taken off), same M5 Pro:
+
+| World              | Cells   | WebGL2 | WebGPU |
+| ------------------ | ------- | ------ | ------ |
+| coral (Flow)       | 70 000  | 3.62   | 3.15   |
+| coral (Flow)       | 120 000 | 5.04   | 5.46   |
+| coral (Flow)       | 170 000 | 6.35   | 7.17   |
+| lanterns (classic) | 70 000  | 3.71   | 1.37   |
+| lanterns (classic) | 120 000 | 3.10   | 1.95   |
+| lanterns (classic) | 170 000 | 4.07   | 2.44   |
+
+As expected, about 1× for Flow (a little slower on big grids), and faster
+for classic Lenia, whose kernels are now read from a buffer.
 
 ### Step 3: tiled affinity (medium)
 

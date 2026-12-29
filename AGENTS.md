@@ -4,10 +4,13 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 
 ## What this is
 
-An art piece: a standalone TypeScript / WebGL2 **Flow Lenia** world that runs
+An art piece: a standalone TypeScript / WebGPU **Flow Lenia** world that runs
 by itself, with a minimal UI (speed, definition, a world selector, new world, the rule's numbers; Space pauses). One curated world runs
-**classic Lenia** instead. The field lives in RGBA32F textures: RGB = three
-kinds of matter. It advances with a ping-pong step.
+**classic Lenia** instead. The field lives in rgba32float textures: RGB = three
+kinds of matter. It advances with a ping-pong step, in compute shaders.
+There is no WebGL2 fallback: browsers without WebGPU get an error message.
+The WebGL2 version ended at the branch `webgl2-baseline`; the move is in
+[docs/plans/webgpu.md](docs/plans/webgpu.md).
 
 ## Tooling
 
@@ -28,21 +31,28 @@ Trust `bun run build`, which passes.
 
 ## The simulation (Flow Lenia)
 
-Code: [src/sim/flow.ts](src/sim/flow.ts), shaders in [src/sim/flowGlsl.ts](src/sim/flowGlsl.ts).
-One step = three passes:
-1. `AFFINITY_FRAG`: `U[dest] = sum_k h_k * G_k(K_k * A[source])`, with Gaussian
-   growth `2 exp(-((u - mu)/sigma)^2 / 2) - 1`. Kernels are packed 4 per RGBA
-   layer of a `TEXTURE_2D_ARRAY` (always `MAX_FLOW_KERNELS / 4` layers), sorted by
-   size, and each layer loops over its own footprint (`u_reach`).
-2. `FLOW_FRAG`: unnormalized Sobel. `F_c = (1 - a_c) grad U_c - a_c grad A_sum`,
+Code: [src/sim/flow.ts](src/sim/flow.ts), WGSL in [src/sim/flowWgsl.ts](src/sim/flowWgsl.ts).
+One step = three compute passes:
+1. `AFFINITY_WGSL`: `U[dest] = sum_k h_k * G_k(K_k * A[source])`, with Gaussian
+   growth `2 exp(-((u - mu)/sigma)^2 / 2) - 1`. Kernels are packed 4 per vec4
+   layer of a storage buffer (always `MAX_FLOW_KERNELS / 4` layers), sorted by
+   size, and each layer loops over its own footprint (`reach`). Kernel weights
+   are f32 (WebGL2 stored them in half floats).
+2. `FLOW_WGSL`: unnormalized Sobel. `F_c = (1 - a_c) grad U_c - a_c grad A_sum`,
    `a_c = clip((A_c / theta)^2, 0, 1)`. Writes the displacement `dt * F` (clipped to
-   `REINTEGRATION_RADIUS - SPREAD`) to two RGBA32F targets with MRT. The pointer
-   stir is added here.
-3. `REINTEGRATE_FRAG`: reintegration tracking. Total matter per channel is
-   conserved exactly; do not add clipping.
+   `REINTEGRATION_RADIUS - SPREAD`) to two rgba32float storage textures. The
+   pointer stir is added here.
+3. `REINTEGRATE_WGSL`: reintegration tracking. Total matter per channel is
+   conserved (to float32 rounding, about 3e-5 over 500 steps, as in WebGL2);
+   do not add clipping.
 
-Perf notes: neighbors wrap through the REPEAT sampler (`texture()`), not integer
-`%`. Per-tap integer modulo made the affinity pass ~3× slower. Cost scales
+Struct layouts in the WGSL (`World`, `Step`, `Rule`…) are filled by hand in
+the engines, with their byte sizes exported next to the shaders: change both
+together.
+
+Perf notes: neighbors wrap with `wrapNear` (two selects,
+[src/gpu/pipelines.ts](src/gpu/pipelines.ts)), not integer `%`: in WebGL2,
+per-tap integer modulo made the affinity pass ~3× slower. Cost scales
 with cells × kernel radius², so the definition (`ArtParams.cells`, [src/params.ts](src/params.ts):
 70 000, 120 000 or 170 000 cells, chosen in the panel; changing it reloads the
 world from the same seed) and
@@ -52,7 +62,7 @@ world from the same seed) and
 ## Classic Lenia
 
 Code: [src/sim/classic.ts](src/sim/classic.ts), shaders in
-[src/sim/classicGlsl.ts](src/sim/classicGlsl.ts), creatures (rule + exact
+[src/sim/classicWgsl.ts](src/sim/classicWgsl.ts), creatures (rule + exact
 pattern, from Bert Chan) in [src/sim/classicCreatures.ts](src/sim/classicCreatures.ts).
 A rule is a list of kernels, each reading one channel and feeding one:
 `A_dest <- clip(A_dest + dt * sum_k w_k G_k(K_k * A_source), 0, 1)`, with
@@ -122,8 +132,10 @@ hand: rewrite them if a shader's formula changes.
 
 ## Rendering
 
-[src/render/](src/render/): `display.ts` (scene + composite), `bloom.ts`,
-`palettes.ts` (`PALETTES`, offered in the panel: Lagune, the default, Phosphore and Aurore glow; Prusse and Riso are ink on paper, and turn the page's text dark through `body.paper`), and `renderGlsl.ts`. Colors are sRGB hex in the palette, converted to
+[src/render/](src/render/): `display.ts` (a half-float copy of the field,
+which the sampler can filter without an optional feature, then scene +
+composite), `bloom.ts`,
+`palettes.ts` (`PALETTES`, offered in the panel: Lagune, the default, Phosphore and Aurore glow; Prusse and Riso are ink on paper, and turn the page's text dark through `body.paper`), and `renderWgsl.ts`. Colors are sRGB hex in the palette, converted to
 linear; the composite converts back. The `ink` value mixes the additive light
 mode (0) with the subtractive ink mode (1).
 
@@ -144,6 +156,10 @@ status line, or delete the file, when one gets built.
 ## Dev hooks
 
 In dev only, `window.lenia` exposes `load(rule | id, seed?)` (a rule
-number or a curated world id, and an optional seed), `steps(n)`, `mass()`, `preview(look)` (show another `Ambiance`, for
-tuning), `season(i)` (jump to a season), `cycle`, `params` and `sim` (the
-active engine), for scripted surveys of worlds.
+number or a curated world id, and an optional seed), `steps(n)` and
+`mass()` (both return a promise: GPU readback is asynchronous),
+`timings()` (GPU ms per compute pass since the last call, from timestamp
+queries; the first call starts timing; render-pass timestamps are wrong
+under Metal, ignore them), `grid`, `preview(look)` (show another
+`Ambiance`, for tuning), `season(i)` (jump to a season), `cycle`, `params`,
+`gpu` and `sim` (the active engine), for scripted surveys of worlds.

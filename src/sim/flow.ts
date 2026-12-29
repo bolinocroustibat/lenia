@@ -1,25 +1,23 @@
-import { fieldLength, PingPong } from "../gl/pingPong"
-import { FullscreenQuad } from "../gl/quad"
-import { createProgram, uniform } from "../gl/shaders"
+import type { Gpu } from "../gpu/context"
+import { createFieldTexture, PingPong } from "../gpu/field"
 import {
-	bindTexture,
-	createFramebuffer,
-	createRenderTarget,
-	createTexture,
-	disposeTarget,
-	floatFormat,
-	type RenderTarget,
-} from "../gl/targets"
-import { gpuTimer } from "../gl/timer"
+	bindGroup,
+	computePipeline,
+	dispatchCells,
+	storageBuffer,
+	uniformBuffer,
+} from "../gpu/pipelines"
 import {
-	AFFINITY_FRAG,
-	COPY_FRAG,
-	FLOW_FRAG,
-	QUAD_VERT,
-	REINTEGRATE_FRAG,
+	AFFINITY_WGSL,
+	FLOW_STEP_BYTES,
+	FLOW_WGSL,
+	FLOW_WORLD_BYTES,
+	REINTEGRATE_WGSL,
 	REINTEGRATION_RADIUS,
-	STAMP_FRAG,
-} from "./flowGlsl"
+	STAMP_BYTES,
+	STAMP_WGSL,
+	STRETCH_WGSL,
+} from "./flowWgsl"
 import { type FlowWorld, MAX_FLOW_KERNELS, packFlowKernels } from "./genome"
 import { seedWorld } from "./seed"
 import type { Simulation, Stir } from "./simulation"
@@ -47,13 +45,30 @@ export function gridSizeForCanvas(
 	}
 }
 
-interface FlowTargets {
-	textures: [WebGLTexture, WebGLTexture]
-	framebuffer: WebGLFramebuffer
+/** Copy `source` into `destination`, stretched bilinearly, then swap it. */
+export function stretchField(
+	gpu: Gpu,
+	pipeline: GPUComputePipeline,
+	source: PingPong,
+	destination: PingPong,
+): void {
+	const encoder = gpu.device.createCommandEncoder()
+	dispatchCells(
+		encoder,
+		pipeline,
+		bindGroup(gpu.device, pipeline, [
+			source.read.createView(),
+			destination.write.createView(),
+		]),
+		destination.width,
+		destination.height,
+	)
+	gpu.device.queue.submit([encoder.finish()])
+	destination.swap()
 }
 
 /**
- * Flow Lenia on the GPU. Each step runs three passes:
+ * Flow Lenia on the GPU. Each step runs three compute passes:
  * affinity (convolutions + growth), flow (Sobel gradients), then
  * reintegration (matter moves, and its total is conserved).
  */
@@ -61,40 +76,36 @@ export class FlowSimulation implements Simulation {
 	/** Multiplies the world's theta (see Season.density). */
 	densityScale = 1
 	private field: PingPong | undefined
-	private affinity: RenderTarget | undefined
-	private flow: FlowTargets | undefined
+	private affinity: GPUTexture | undefined
+	private flow: [GPUTexture, GPUTexture] | undefined
 	private width = 0
 	private height = 0
 	private world: FlowWorld | undefined
-	private kernels: WebGLTexture | undefined
-	private atlasRadius = 1
-	private atlasReach: Int32Array = new Int32Array(MAX_FLOW_KERNELS / 4)
-	private readonly quad: FullscreenQuad
-	private readonly nearest: WebGLSampler
-	private readonly linear: WebGLSampler
-	private readonly affinityProgram: WebGLProgram
-	private readonly flowProgram: WebGLProgram
-	private readonly reintegrateProgram: WebGLProgram
-	private readonly stampProgram: WebGLProgram
-	private readonly copyProgram: WebGLProgram
-	private readonly source = new Float32Array(MAX_FLOW_KERNELS * 3)
-	private readonly dest = new Float32Array(MAX_FLOW_KERNELS * 3)
-	private readonly mu = new Float32Array(MAX_FLOW_KERNELS)
-	private readonly sigma = new Float32Array(MAX_FLOW_KERNELS)
-	private readonly h = new Float32Array(MAX_FLOW_KERNELS)
+	private kernels: GPUBuffer | undefined
+	private readonly worldBuffer: GPUBuffer
+	private readonly stepBuffer: GPUBuffer
+	private readonly stampBuffer: GPUBuffer
+	private readonly affinityPipeline: GPUComputePipeline
+	private readonly flowPipeline: GPUComputePipeline
+	private readonly reintegratePipeline: GPUComputePipeline
+	private readonly stampPipeline: GPUComputePipeline
+	private readonly stretchPipeline: GPUComputePipeline
+	private readonly stepData = new Float32Array(FLOW_STEP_BYTES / 4)
 
-	constructor(private readonly gl: WebGL2RenderingContext) {
-		this.quad = new FullscreenQuad(gl)
-		this.nearest = createSampler(gl, gl.NEAREST)
-		this.linear = createSampler(
-			gl,
-			gl.getExtension("OES_texture_float_linear") ? gl.LINEAR : gl.NEAREST,
+	constructor(private readonly gpu: Gpu) {
+		const device = gpu.device
+		this.affinityPipeline = computePipeline(device, AFFINITY_WGSL, "affinity")
+		this.flowPipeline = computePipeline(device, FLOW_WGSL, "flow")
+		this.reintegratePipeline = computePipeline(
+			device,
+			REINTEGRATE_WGSL,
+			"reintegrate",
 		)
-		this.affinityProgram = createProgram(gl, QUAD_VERT, AFFINITY_FRAG)
-		this.flowProgram = createProgram(gl, QUAD_VERT, FLOW_FRAG)
-		this.reintegrateProgram = createProgram(gl, QUAD_VERT, REINTEGRATE_FRAG)
-		this.stampProgram = createProgram(gl, QUAD_VERT, STAMP_FRAG)
-		this.copyProgram = createProgram(gl, QUAD_VERT, COPY_FRAG)
+		this.stampPipeline = computePipeline(device, STAMP_WGSL, "stamp")
+		this.stretchPipeline = computePipeline(device, STRETCH_WGSL, "stretch")
+		this.worldBuffer = storageBuffer(device, FLOW_WORLD_BYTES, "flow world")
+		this.stepBuffer = uniformBuffer(device, FLOW_STEP_BYTES, "flow step")
+		this.stampBuffer = uniformBuffer(device, STAMP_BYTES, "flow stamp")
 	}
 
 	get gridWidth(): number {
@@ -105,80 +116,62 @@ export class FlowSimulation implements Simulation {
 		return this.height
 	}
 
-	/** The current matter, RGBA32F with matter in RGB. */
-	get fieldTexture(): WebGLTexture {
-		return this.requireField().readTexture
-	}
-
-	/** Sampler for reading the field smoothly on screen. */
-	get linearSampler(): WebGLSampler {
-		return this.linear
+	/** The current matter, rgba32float with matter in RGB. */
+	get fieldTexture(): GPUTexture {
+		return this.requireField().read
 	}
 
 	/** Replace the grids. An existing field is stretched into the new size. */
 	resize(width: number, height: number): void {
 		if (this.field && width === this.width && height === this.height) return
-		const gl = this.gl
-		const next = new PingPong(gl, width, height)
+		const device = this.gpu.device
+		const next = new PingPong(device, width, height)
 		if (this.field) {
-			this.stretch(this.field, next)
+			stretchField(this.gpu, this.stretchPipeline, this.field, next)
 			this.field.dispose()
 		}
 		this.field = next
-		if (this.affinity) disposeTarget(gl, this.affinity)
-		this.affinity = createRenderTarget(gl, width, height, floatFormat(gl))
-		this.disposeFlow()
-		const textures: [WebGLTexture, WebGLTexture] = [
-			createTexture(gl, width, height, floatFormat(gl)),
-			createTexture(gl, width, height, floatFormat(gl)),
+		this.affinity?.destroy()
+		this.affinity = createFieldTexture(device, width, height, "affinity")
+		for (const texture of this.flow ?? []) texture.destroy()
+		this.flow = [
+			createFieldTexture(device, width, height, "flow 0"),
+			createFieldTexture(device, width, height, "flow 1"),
 		]
-		this.flow = { textures, framebuffer: createFramebuffer(gl, textures) }
 		this.width = width
 		this.height = height
 	}
 
 	/** Load a world's kernels. The field is left as it is. */
 	setWorld(world: FlowWorld): void {
-		const gl = this.gl
+		const device = this.gpu.device
 		const atlas = packFlowKernels(world.kernels)
-		const size = atlas.radius * 2 + 1
-		if (!this.kernels) {
-			const texture = gl.createTexture()
-			if (!texture) throw new Error("Could not create kernel atlas")
-			this.kernels = texture
-		}
-		gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.kernels)
-		gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
-		gl.texImage3D(
-			gl.TEXTURE_2D_ARRAY,
-			0,
-			gl.RGBA16F,
-			size,
-			size,
-			atlas.layers,
-			0,
-			gl.RGBA,
-			gl.FLOAT,
-			atlas.data,
-		)
-		gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
-		gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
-		gl.bindTexture(gl.TEXTURE_2D_ARRAY, null)
-		this.atlasRadius = atlas.radius
-		this.atlasReach = atlas.reach
+		this.kernels?.destroy()
+		this.kernels = storageBuffer(device, atlas.data.byteLength, "flow kernels")
+		device.queue.writeBuffer(this.kernels, 0, atlas.data)
 
-		this.source.fill(0)
-		this.dest.fill(0)
-		this.mu.fill(0)
-		this.sigma.fill(1)
-		this.h.fill(0)
+		// The World struct of AFFINITY_WGSL, in floats: radius, then reach
+		// at 4, then mu, sigma, h (a vec4 per layer), source and dest (a vec4
+		// per kernel).
+		const data = new ArrayBuffer(FLOW_WORLD_BYTES)
+		const ints = new Int32Array(data)
+		const floats = new Float32Array(data)
+		const mu = 8
+		const sigma = mu + MAX_FLOW_KERNELS
+		const h = sigma + MAX_FLOW_KERNELS
+		const source = h + MAX_FLOW_KERNELS
+		const dest = source + MAX_FLOW_KERNELS * 4
+		ints[0] = atlas.radius
+		ints.set(atlas.reach, 4)
+		floats.fill(1, sigma, sigma + MAX_FLOW_KERNELS)
 		world.kernels.forEach((kernel, index) => {
-			this.source[index * 3 + kernel.source] = 1
-			this.dest[index * 3 + kernel.dest] = 1
-			this.mu[index] = kernel.mu
-			this.sigma[index] = Math.max(kernel.sigma, 1e-4)
-			this.h[index] = kernel.h
+			floats[source + index * 4 + kernel.source] = 1
+			floats[dest + index * 4 + kernel.dest] = 1
+			floats[mu + index] = kernel.mu
+			floats[sigma + index] = Math.max(kernel.sigma, 1e-4)
+			floats[h + index] = kernel.h
 		})
+		device.queue.writeBuffer(this.worldBuffer, 0, data)
 		this.world = world
 	}
 
@@ -189,159 +182,122 @@ export class FlowSimulation implements Simulation {
 
 	/** Add a blob of matter around (x, y), in cells. */
 	sow(x: number, y: number, radius: number, amount: readonly number[]): void {
-		const gl = this.gl
+		const device = this.gpu.device
 		const field = this.requireField()
-		const program = this.stampProgram
-		gl.bindFramebuffer(gl.FRAMEBUFFER, field.writeFramebuffer)
-		gl.viewport(0, 0, this.width, this.height)
-		gl.useProgram(program)
-		bindTexture(gl, 0, field.readTexture, this.nearest)
-		gl.uniform1i(uniform(gl, program, "u_state"), 0)
-		gl.uniform2f(uniform(gl, program, "u_center"), x, y)
-		gl.uniform1f(uniform(gl, program, "u_radius"), radius)
-		gl.uniform3f(
-			uniform(gl, program, "u_amount"),
-			amount[0] ?? 0,
-			amount[1] ?? 0,
-			amount[2] ?? 0,
+		device.queue.writeBuffer(
+			this.stampBuffer,
+			0,
+			new Float32Array([
+				amount[0] ?? 0,
+				amount[1] ?? 0,
+				amount[2] ?? 0,
+				radius,
+				x,
+				y,
+				Math.random() * 100,
+				0,
+			]),
 		)
-		gl.uniform1f(uniform(gl, program, "u_seed"), Math.random() * 100)
-		this.quad.draw(program)
+		const encoder = device.createCommandEncoder()
+		dispatchCells(
+			encoder,
+			this.stampPipeline,
+			bindGroup(device, this.stampPipeline, [
+				field.read.createView(),
+				{ buffer: this.stampBuffer },
+				field.write.createView(),
+			]),
+			this.width,
+			this.height,
+		)
+		device.queue.submit([encoder.finish()])
 		field.swap()
 	}
 
 	step(stir: Stir | undefined): void {
-		const gl = this.gl
+		const { device, timer } = this.gpu
 		const field = this.requireField()
 		const affinity = this.requireAffinity()
-		const flow = this.requireFlow()
+		const [flow0, flow1] = this.requireFlow()
 		const kernels = this.requireKernels()
 		const world = this.requireWorld()
-		gl.viewport(0, 0, this.width, this.height)
 
-		// 1. Affinity.
-		gpuTimer.begin("affinity")
-		let program = this.affinityProgram
-		gl.bindFramebuffer(gl.FRAMEBUFFER, affinity.framebuffer)
-		gl.useProgram(program)
-		bindTexture(gl, 0, field.readTexture, this.nearest)
-		gl.activeTexture(gl.TEXTURE1)
-		gl.bindTexture(gl.TEXTURE_2D_ARRAY, kernels)
-		gl.bindSampler(1, this.nearest)
-		gl.uniform1i(uniform(gl, program, "u_state"), 0)
-		gl.uniform1i(uniform(gl, program, "u_kernels"), 1)
-		gl.uniform1i(uniform(gl, program, "u_radius"), this.atlasRadius)
-		gl.uniform1iv(uniform(gl, program, "u_reach"), this.atlasReach)
-		gl.uniform3fv(uniform(gl, program, "u_source"), this.source)
-		gl.uniform3fv(uniform(gl, program, "u_dest"), this.dest)
-		gl.uniform4fv(uniform(gl, program, "u_mu"), this.mu)
-		gl.uniform4fv(uniform(gl, program, "u_sigma"), this.sigma)
-		gl.uniform4fv(uniform(gl, program, "u_h"), this.h)
-		this.quad.draw(program)
-		gl.activeTexture(gl.TEXTURE1)
-		gl.bindTexture(gl.TEXTURE_2D_ARRAY, null)
-		gpuTimer.end()
+		// The Step struct of FLOW_WGSL and REINTEGRATE_WGSL.
+		const step = this.stepData
+		step[0] = world.theta * this.densityScale
+		step[1] = DT
+		step[2] = REINTEGRATION_RADIUS - SPREAD
+		step[3] = SPREAD
+		step[4] = stir?.x ?? 0
+		step[5] = stir?.y ?? 0
+		step[6] = stir?.vx ?? 0
+		step[7] = stir?.vy ?? 0
+		step[8] = stir?.radius ?? 0
+		device.queue.writeBuffer(this.stepBuffer, 0, step)
 
-		// 2. Flow.
-		gpuTimer.begin("flow")
-		program = this.flowProgram
-		gl.bindFramebuffer(gl.FRAMEBUFFER, flow.framebuffer)
-		gl.useProgram(program)
-		bindTexture(gl, 0, field.readTexture, this.nearest)
-		bindTexture(gl, 1, affinity.texture, this.nearest)
-		gl.uniform1i(uniform(gl, program, "u_state"), 0)
-		gl.uniform1i(uniform(gl, program, "u_affinity"), 1)
-		gl.uniform1f(
-			uniform(gl, program, "u_theta"),
-			world.theta * this.densityScale,
+		const state = field.read.createView()
+		const affinityView = affinity.createView()
+		const flow0View = flow0.createView()
+		const flow1View = flow1.createView()
+		const encoder = device.createCommandEncoder()
+		dispatchCells(
+			encoder,
+			this.affinityPipeline,
+			bindGroup(device, this.affinityPipeline, [
+				state,
+				{ buffer: kernels },
+				{ buffer: this.worldBuffer },
+				affinityView,
+			]),
+			this.width,
+			this.height,
+			{ timer, label: "affinity" },
 		)
-		gl.uniform1f(uniform(gl, program, "u_dt"), DT)
-		gl.uniform1f(
-			uniform(gl, program, "u_maxStep"),
-			REINTEGRATION_RADIUS - SPREAD,
+		dispatchCells(
+			encoder,
+			this.flowPipeline,
+			bindGroup(device, this.flowPipeline, [
+				state,
+				affinityView,
+				{ buffer: this.stepBuffer },
+				flow0View,
+				flow1View,
+			]),
+			this.width,
+			this.height,
+			{ timer, label: "flow" },
 		)
-		gl.uniform2f(uniform(gl, program, "u_pointer"), stir?.x ?? 0, stir?.y ?? 0)
-		gl.uniform2f(
-			uniform(gl, program, "u_pointerVelocity"),
-			stir?.vx ?? 0,
-			stir?.vy ?? 0,
+		dispatchCells(
+			encoder,
+			this.reintegratePipeline,
+			bindGroup(device, this.reintegratePipeline, [
+				state,
+				flow0View,
+				flow1View,
+				{ buffer: this.stepBuffer },
+				field.write.createView(),
+			]),
+			this.width,
+			this.height,
+			{ timer, label: "reintegrate" },
 		)
-		gl.uniform1f(uniform(gl, program, "u_pointerRadius"), stir?.radius ?? 0)
-		this.quad.draw(program)
-		gpuTimer.end()
-
-		// 3. Reintegration.
-		gpuTimer.begin("reintegrate")
-		program = this.reintegrateProgram
-		gl.bindFramebuffer(gl.FRAMEBUFFER, field.writeFramebuffer)
-		gl.useProgram(program)
-		bindTexture(gl, 0, field.readTexture, this.nearest)
-		bindTexture(gl, 1, flow.textures[0], this.nearest)
-		bindTexture(gl, 2, flow.textures[1], this.nearest)
-		gl.uniform1i(uniform(gl, program, "u_state"), 0)
-		gl.uniform1i(uniform(gl, program, "u_flow0"), 1)
-		gl.uniform1i(uniform(gl, program, "u_flow1"), 2)
-		gl.uniform1f(uniform(gl, program, "u_spread"), SPREAD)
-		this.quad.draw(program)
-		gpuTimer.end()
+		device.queue.submit([encoder.finish()])
 		field.swap()
-		gl.bindFramebuffer(gl.FRAMEBUFFER, null)
 	}
 
 	/** Total matter per channel. Reads the field back: debug only. */
-	mass(): [number, number, number] {
-		const pixels = this.requireField().download()
-		const total: [number, number, number] = [0, 0, 0]
-		for (let index = 0; index < pixels.length; index += 4) {
-			total[0] += pixels[index] ?? 0
-			total[1] += pixels[index + 1] ?? 0
-			total[2] += pixels[index + 2] ?? 0
-		}
-		return total
-	}
-
-	clear(): void {
-		this.requireField().upload(
-			new Float32Array(fieldLength(this.width, this.height)),
-		)
+	mass(): Promise<[number, number, number]> {
+		return this.requireField().mass()
 	}
 
 	dispose(): void {
-		const gl = this.gl
-		gl.bindFramebuffer(gl.FRAMEBUFFER, null)
-		for (let unit = 0; unit < 3; unit++) gl.bindSampler(unit, null)
 		this.field?.dispose()
-		if (this.affinity) disposeTarget(gl, this.affinity)
-		this.disposeFlow()
-		if (this.kernels) gl.deleteTexture(this.kernels)
-		this.quad.dispose()
-		gl.deleteSampler(this.nearest)
-		gl.deleteSampler(this.linear)
-		gl.deleteProgram(this.affinityProgram)
-		gl.deleteProgram(this.flowProgram)
-		gl.deleteProgram(this.reintegrateProgram)
-		gl.deleteProgram(this.stampProgram)
-		gl.deleteProgram(this.copyProgram)
-	}
-
-	private disposeFlow(): void {
-		if (!this.flow) return
-		const gl = this.gl
-		gl.deleteFramebuffer(this.flow.framebuffer)
-		for (const texture of this.flow.textures) gl.deleteTexture(texture)
-		this.flow = undefined
-	}
-
-	private stretch(source: PingPong, destination: PingPong): void {
-		const gl = this.gl
-		gl.bindFramebuffer(gl.FRAMEBUFFER, destination.writeFramebuffer)
-		gl.viewport(0, 0, destination.width, destination.height)
-		gl.useProgram(this.copyProgram)
-		bindTexture(gl, 0, source.readTexture, this.linear)
-		gl.uniform1i(uniform(gl, this.copyProgram, "u_state"), 0)
-		this.quad.draw(this.copyProgram)
-		destination.swap()
-		gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+		this.affinity?.destroy()
+		for (const texture of this.flow ?? []) texture.destroy()
+		this.kernels?.destroy()
+		this.worldBuffer.destroy()
+		this.stepBuffer.destroy()
+		this.stampBuffer.destroy()
 	}
 
 	private requireField(): PingPong {
@@ -349,17 +305,17 @@ export class FlowSimulation implements Simulation {
 		return this.field
 	}
 
-	private requireAffinity(): RenderTarget {
+	private requireAffinity(): GPUTexture {
 		if (!this.affinity) throw new Error("Affinity is not allocated")
 		return this.affinity
 	}
 
-	private requireFlow(): FlowTargets {
+	private requireFlow(): [GPUTexture, GPUTexture] {
 		if (!this.flow) throw new Error("Flow is not allocated")
 		return this.flow
 	}
 
-	private requireKernels(): WebGLTexture {
+	private requireKernels(): GPUBuffer {
 		if (!this.kernels) throw new Error("No world is loaded")
 		return this.kernels
 	}
@@ -368,17 +324,4 @@ export class FlowSimulation implements Simulation {
 		if (!this.world) throw new Error("No world is loaded")
 		return this.world
 	}
-}
-
-function createSampler(
-	gl: WebGL2RenderingContext,
-	filter: number,
-): WebGLSampler {
-	const sampler = gl.createSampler()
-	if (!sampler) throw new Error("Could not create sampler")
-	gl.samplerParameteri(sampler, gl.TEXTURE_MIN_FILTER, filter)
-	gl.samplerParameteri(sampler, gl.TEXTURE_MAG_FILTER, filter)
-	gl.samplerParameteri(sampler, gl.TEXTURE_WRAP_S, gl.REPEAT)
-	gl.samplerParameteri(sampler, gl.TEXTURE_WRAP_T, gl.REPEAT)
-	return sampler
 }

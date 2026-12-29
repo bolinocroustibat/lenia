@@ -1,4 +1,4 @@
-import { FIELD_CHANNELS, fieldLength } from "../gl/pingPong"
+import { FIELD_CHANNELS, fieldLength } from "../gpu/field"
 import { CHANNELS, KERNEL_SCALE } from "./genome"
 
 /** Cells of field per initial patch of matter. */
@@ -12,7 +12,7 @@ export function seedWorld(
 	width: number,
 	height: number,
 	rng: () => number,
-): Float32Array {
+): Float32Array<ArrayBuffer> {
 	const field = new Float32Array(fieldLength(width, height))
 	const count = Math.max(
 		3,
