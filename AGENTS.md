@@ -148,6 +148,11 @@ when a world loads, and the renderer never knows which one runs.
   the first world of a visit.
 - Curated rules were surveyed with one start each; with seeds 11, 22 and 33
   every curated world still moved after 4000 steps, a few of them slowly.
+- A second survey (rules 41 to 400, seed 11) measured how far bodies travel:
+  rules 1 to 40 mostly ripple in place, and no rule had true gliders (median
+  speed at most ~0.01 cells per step; a glider would make 0.1 to 0.5).
+  Rule 236, Necklaces, was the liveliest by eye: 30 to 43 % of its matter
+  moves (seeds 11, 22, 33), against 7 to 31 % for Plankton.
 
 ## Rule sheet
 

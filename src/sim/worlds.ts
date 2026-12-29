@@ -126,7 +126,8 @@ export interface World {
 /**
  * The curated worlds, from src/worlds.json. Flow rules were picked from a
  * survey of rules 1 to 40: each stays in motion after 4000 steps, and
- * together they cover distinct looks.
+ * together they cover distinct looks. Rule 236 (Necklaces) came from a
+ * second survey, of rules 41 to 400, for bodies that move.
  */
 export const WORLDS: readonly World[] = DATA.worlds.map((entry): World => {
 	const { id, name, text } = entry

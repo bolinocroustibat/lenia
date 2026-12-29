@@ -183,6 +183,19 @@
 			}
 		},
 		{
+			"id": "necklaces",
+			"engine": "flow",
+			"rule": 236,
+			"name": {
+				"fr": "Colliers",
+				"en": "Necklaces"
+			},
+			"text": {
+				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLe vert pâle, très attaché à lui-même de près, s’enfile en perles ; le vif colle à la moindre trace de sombre et l’entoure d’un liseré.\nÀ observer : les colliers de perles pâles qui rampent, se courbent et se cassent, et les cellules sombres cerclées de vif qui se rassemblent en grappes.",
+				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nPale green holds tightly to itself up close and threads into beads; bright green sticks to the faintest trace of dark and rims it.\nWatch for: the necklaces of pale beads that crawl, bend and break, and the dark cells rimmed with bright green that gather in clusters."
+			}
+		},
+		{
 			"id": "swimmer",
 			"engine": "classic",
 			"creature": "hydrogeminium",
