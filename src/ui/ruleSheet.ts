@@ -1,11 +1,15 @@
 import { kernelRadius, kernelWeights } from "../sim/classicCreatures"
+import { FLOW_DT } from "../sim/flow"
 import { generateWorld } from "../sim/genome"
-import type { World } from "../sim/worlds"
+import { type UiKey, uiText, type World, worldCode } from "../sim/worlds"
 
 /** Short names of the three kinds of matter, darkest first. */
-const CHANNEL_NAMES = ["sombre", "vif", "pâle"]
-/** Flow Lenia's time step (flow.ts). */
-const FLOW_DT = 0.2
+const CHANNEL_NAMES: readonly UiKey[] = ["dark", "bright", "pale"]
+
+/** "15 kernels", in `language`. */
+function kernelCount(count: number, language: string): string {
+	return `${count} ${uiText(count > 1 ? "kernels" : "kernel", language)}`
+}
 
 /** What the sheet shows: equations, global numbers, then one row per kernel. */
 interface Sheet {
@@ -17,19 +21,19 @@ interface Sheet {
 	rows: { source: number; dest: number; cells: string[] }[]
 }
 
-function flowSheet(rule: number): Sheet {
+function flowSheet(shown: World, rule: number, language: string): Sheet {
 	const world = generateWorld(rule)
 	return {
-		title: `Flow Lenia · règle ${rule}`,
+		title: worldCode(shown, language),
 		equations: [
 			"U_d = Σ_k h_k · G(K_k ∗ A_s)",
 			"G(u) = 2 exp(−(u − μ)² / 2σ²) − 1",
 			"K(D) = Σ_i b_i exp(−(D − a_i)² / w_i),  D = distance / R",
 			"F = (1 − α) ∇U − α ∇ΣA,  α = (A / θ)²",
-			"A ← A déplacé de dt · F (la matière est conservée)",
+			uiText("flowMove", language),
 		],
-		globals: `θ = ${world.theta} · dt = ${FLOW_DT} · ${world.kernels.length} noyaux`,
-		columns: ["R", "μ", "σ", "h", "anneaux (a, b, w)"],
+		globals: `θ = ${world.theta} · dt = ${FLOW_DT} · ${kernelCount(world.kernels.length, language)}`,
+		columns: ["R", "μ", "σ", "h", `${uiText("rings", language)} (a, b, w)`],
 		rows: world.kernels.map((kernel) => ({
 			source: kernel.source,
 			dest: kernel.dest,
@@ -49,20 +53,20 @@ function flowSheet(rule: number): Sheet {
 	}
 }
 
-function classicSheet(world: World): Sheet {
+function classicSheet(world: World, language: string): Sheet {
 	if (world.rule.engine !== "classic") throw new Error("not a classic world")
 	const creature = world.rule.creature
 	const rule = creature.rule
 	const weights = kernelWeights(rule)
 	return {
-		title: `Lenia classique · ${creature.species}`,
+		title: worldCode(world, language),
 		equations: [
 			"A_d ← clip(A_d + dt · Σ_k w_k · G(K_k ∗ A_s), 0, 1)",
 			"G(u) = 2 · max(0, 1 − (u − μ)² / 9σ²)⁴ − 1",
-			"K(D) : anneaux de hauteurs β_i, bosse (4f(1 − f))⁴ dans chacun",
+			uiText("classicKernel", language),
 		],
-		globals: `R = ${rule.radius} · dt = ${rule.dt} · ${rule.kernels.length} noyau${rule.kernels.length > 1 ? "x" : ""}`,
-		columns: ["R", "μ", "σ", "w", "anneaux β"],
+		globals: `R = ${rule.radius} · dt = ${rule.dt} · ${kernelCount(rule.kernels.length, language)}`,
+		columns: ["R", "μ", "σ", "w", `${uiText("rings", language)} β`],
 		rows: rule.kernels.map((kernel, index) => ({
 			source: kernel.source,
 			dest: kernel.dest,
@@ -77,12 +81,13 @@ function classicSheet(world: World): Sheet {
 	}
 }
 
-function channelCell(channel: number): HTMLSpanElement {
+function channelCell(channel: number, language: string): HTMLSpanElement {
 	const span = document.createElement("span")
 	span.className = "rule-channel"
 	// The palette's color for this matter, set on <body> by main.ts.
 	span.style.color = `var(--channel-${channel})`
-	span.textContent = CHANNEL_NAMES[channel] ?? String(channel)
+	const name = CHANNEL_NAMES[channel]
+	span.textContent = name ? uiText(name, language) : String(channel)
 	return span
 }
 
@@ -96,7 +101,7 @@ export class RuleSheet {
 	private world: World | undefined
 	private open = false
 
-	constructor() {
+	constructor(private readonly language: string) {
 		this.element = document.createElement("div")
 		this.element.className = "rule-sheet"
 		this.element.hidden = true
@@ -124,13 +129,13 @@ export class RuleSheet {
 		if (!world) return
 		const sheet =
 			world.rule.engine === "flow"
-				? flowSheet(world.rule.rule)
-				: classicSheet(world)
+				? flowSheet(world, world.rule.rule, this.language)
+				: classicSheet(world, this.language)
 
 		const close = document.createElement("button")
 		close.className = "rule-close"
 		close.textContent = "×"
-		close.title = "Fermer (P)"
+		close.title = uiText("closeRule", this.language)
 		close.addEventListener("click", () => this.toggle())
 
 		const title = document.createElement("h2")
@@ -160,7 +165,11 @@ export class RuleSheet {
 			const tr = body.insertRow()
 			tr.insertCell().textContent = String(index + 1)
 			const link = tr.insertCell()
-			link.append(channelCell(row.source), " → ", channelCell(row.dest))
+			link.append(
+				channelCell(row.source, this.language),
+				" → ",
+				channelCell(row.dest, this.language),
+			)
 			for (const cell of row.cells) tr.insertCell().textContent = cell
 		})
 

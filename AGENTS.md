@@ -116,7 +116,9 @@ when a world loads, and the renderer never knows which one runs.
 - The curated list, with names and texts in every language, is data:
   [src/worlds.json](src/worlds.json) (`languages`: the first is the fallback).
   Each entry points to its rule: a Flow `rule` number, or a classic `creature`
-  id registered in `CREATURES` ([src/sim/worlds.ts](src/sim/worlds.ts)). Texts
+  id registered in `CREATURES` ([src/sim/worlds.ts](src/sim/worlds.ts)). The
+  interface's own words (panel, title, rule sheet) are there too, under `ui`
+  (`uiText`); add a key to `UiKey` with each new one. Texts
   follow the browser's language (French when we lack it); `lang=en` in the
   URL hash forces one, and only then is it kept in the URL. A text has three
   lines, shown as paragraphs: what the model does (the same words for every

@@ -30,6 +30,7 @@ import {
 	pickLanguage,
 	sameWorld,
 	seedFromHash,
+	uiText,
 	WORLDS,
 	type World,
 	WorldDeck,
@@ -96,8 +97,11 @@ async function start(): Promise<void> {
 	const cycle = new Cycle()
 	const deck = new WorldDeck()
 	const pointer = new PointerInput(canvas)
-	const ruleSheet = new RuleSheet()
-	const overlay = new Overlay(() => ruleSheet.toggle())
+	const ruleSheet = new RuleSheet(language)
+	const overlay = new Overlay(
+		() => ruleSheet.toggle(),
+		uiText("showRule", language),
+	)
 	let world: World | undefined
 	/** Seed of the matter the world started from. */
 	let seed = 0
@@ -139,6 +143,7 @@ async function start(): Promise<void> {
 					WORLDS.find((entry) => entry.id === id) ?? worldFromRule(randomSeed())
 			},
 		},
+		language,
 	)
 
 	/** Load a world: its rule, then fresh matter from `nextSeed`. */

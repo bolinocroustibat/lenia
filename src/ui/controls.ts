@@ -1,6 +1,7 @@
 import { type ListBladeApi, Pane } from "tweakpane"
 import type { ArtParams } from "../params"
 import { PALETTES } from "../render/palettes"
+import { type UiKey, uiText } from "../sim/worlds"
 
 export interface ArtControls {
 	/** Re-read params after a keyboard shortcut changed them. */
@@ -31,32 +32,38 @@ export function mountControls(
 	params: ArtParams,
 	worlds: readonly WorldChoice[],
 	actions: ControlActions,
+	language: string,
 ): ArtControls {
+	const t = (key: UiKey) => uiText(key, language)
 	const pane = new Pane({ title: "Lenia", expanded: false })
 	pane.element.classList.add("art-pane")
 
 	pane.addBinding(params, "speed", {
-		label: "Vitesse",
+		label: t("speed"),
 		min: 0.25,
 		max: 4,
 		step: 0.25,
 	})
 	pane.addBinding(params, "palette", {
-		label: "Palette",
+		label: t("palette"),
 		options: Object.fromEntries(PALETTES.map((p) => [p.name, p.name])),
 	})
 	pane
 		.addBinding(params, "cells", {
-			label: "Définition",
-			options: { Basse: 70_000, Moyenne: 120_000, Haute: 170_000 },
+			label: t("definition"),
+			options: {
+				[t("low")]: 70_000,
+				[t("medium")]: 120_000,
+				[t("high")]: 170_000,
+			},
 		})
 		.on("change", actions.onDefinition)
 	const picker = pane.addBlade({
 		view: "list",
-		label: "Monde",
+		label: t("world"),
 		options: [
 			...worlds.map((world) => ({ text: world.name, value: world.id })),
-			{ text: "Règle au hasard", value: RANDOM_RULE },
+			{ text: t("randomRule"), value: RANDOM_RULE },
 		],
 		value: worlds[0]?.id ?? RANDOM_RULE,
 	}) as ListBladeApi<string>
@@ -65,7 +72,7 @@ export function mountControls(
 	picker.on("change", (event) => {
 		if (!following) actions.onPickWorld(event.value)
 	})
-	pane.addButton({ title: "Nouveau monde" }).on("click", actions.onNewWorld)
+	pane.addButton({ title: t("newWorld") }).on("click", actions.onNewWorld)
 
 	return {
 		refresh: () => pane.refresh(),

@@ -14,6 +14,33 @@
 		"fr": "règle",
 		"en": "rule"
 	},
+	"ui": {
+		"speed": { "fr": "Vitesse", "en": "Speed" },
+		"palette": { "fr": "Palette", "en": "Palette" },
+		"definition": { "fr": "Définition", "en": "Definition" },
+		"low": { "fr": "Basse", "en": "Low" },
+		"medium": { "fr": "Moyenne", "en": "Medium" },
+		"high": { "fr": "Haute", "en": "High" },
+		"world": { "fr": "Monde", "en": "World" },
+		"randomRule": { "fr": "Règle au hasard", "en": "Random rule" },
+		"newWorld": { "fr": "Nouveau monde", "en": "New world" },
+		"showRule": { "fr": "Voir la règle (P)", "en": "Show the rule (P)" },
+		"closeRule": { "fr": "Fermer (P)", "en": "Close (P)" },
+		"dark": { "fr": "sombre", "en": "dark" },
+		"bright": { "fr": "vif", "en": "bright" },
+		"pale": { "fr": "pâle", "en": "pale" },
+		"kernel": { "fr": "noyau", "en": "kernel" },
+		"kernels": { "fr": "noyaux", "en": "kernels" },
+		"rings": { "fr": "anneaux", "en": "rings" },
+		"flowMove": {
+			"fr": "A ← A déplacé de dt · F (la matière est conservée)",
+			"en": "A ← A moved by dt · F (matter is conserved)"
+		},
+		"classicKernel": {
+			"fr": "K(D) : anneaux de hauteurs β_i, bosse (4f(1 − f))⁴ dans chacun",
+			"en": "K(D): rings of heights β_i, a bump (4f(1 − f))⁴ in each"
+		}
+	},
 	"unknown": {
 		"name": {
 			"fr": "Monde inconnu",

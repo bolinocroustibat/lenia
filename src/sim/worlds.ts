@@ -34,8 +34,32 @@ interface WorldData {
 	modelLabel: { flow: Localized; classic: Localized }
 	/** Word shown before a Flow rule number. */
 	ruleLabel: Localized
+	/** The interface's own words: panel, title, rule sheet. */
+	ui: Record<UiKey, Localized>
 	worlds: WorldEntry[]
 }
+
+/** Keys of the interface's words in src/worlds.json. */
+export type UiKey =
+	| "speed"
+	| "palette"
+	| "definition"
+	| "low"
+	| "medium"
+	| "high"
+	| "world"
+	| "randomRule"
+	| "newWorld"
+	| "showRule"
+	| "closeRule"
+	| "dark"
+	| "bright"
+	| "pale"
+	| "kernel"
+	| "kernels"
+	| "rings"
+	| "flowMove"
+	| "classicKernel"
 
 const DATA = data as WorldData
 
@@ -68,6 +92,11 @@ export function pickLanguage(preferred: readonly string[]): string {
 /** A text in one language, falling back to the first language. */
 export function localize(text: Localized, language: string): string {
 	return text[language] ?? text[LANGUAGES[0] ?? "fr"] ?? ""
+}
+
+/** One of the interface's words, in `language`. */
+export function uiText(key: UiKey, language: string): string {
+	return localize(DATA.ui[key], language)
 }
 
 /** Classic creatures a world entry may name. */

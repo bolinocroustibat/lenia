@@ -33,8 +33,8 @@ import {
 import { seedWorld } from "./seed"
 import type { Simulation, Stir } from "./simulation"
 
-/** Flow Lenia time step. */
-const DT = 0.2
+/** Flow Lenia time step (also shown in the rule sheet). */
+export const FLOW_DT = 0.2
 /** Half side of the square each cell's matter is spread over when it moves. */
 const SPREAD = 0.65
 
@@ -263,7 +263,7 @@ export class FlowSimulation implements Simulation {
 		// The Step struct of FLOW_WGSL and the reintegration.
 		const step = this.stepData
 		step[0] = world.theta * this.densityScale
-		step[1] = DT
+		step[1] = FLOW_DT
 		step[2] = REINTEGRATION_RADIUS - SPREAD
 		step[3] = SPREAD
 		step[4] = stir?.x ?? 0
