@@ -9,7 +9,7 @@ by itself, with a minimal UI (speed, definition, a world selector, new world, th
 **classic Lenia** instead. The field lives in rgba32float textures: RGB = three
 kinds of matter. It advances with a ping-pong step, in compute shaders.
 There is no WebGL2 fallback: browsers without WebGPU get an error message.
-The WebGL2 version ended at the branch `webgl2-baseline`.
+The last WebGL2 version is commit `d4713a4`.
 
 ## Tooling
 
