@@ -52,12 +52,12 @@ export const PHOSPHORE: Ambiance = {
 	paper: 0,
 }
 
-/** Aurora: violet, sea green and pink glowing in a violet night. */
+/** Aurora: sea green, violet and pink glowing in a violet night. */
 export const AURORE: Ambiance = {
 	...PHOSPHORE,
 	name: "Aurore",
 	background: "#03020c",
-	colors: ["#7b2cff", "#1ff2a6", "#ff5fb0"],
+	colors: ["#1ff2a6", "#7b2cff", "#ff5fb0"],
 	core: 0.3,
 }
 
