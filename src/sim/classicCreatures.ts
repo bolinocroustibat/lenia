@@ -67,8 +67,9 @@ export interface ClassicCreature {
 	/** Copies sown at the start, kept apart. */
 	copies: number
 	/**
-	 * Screen size of a cell, as a multiple of the usual one. Above 1 the
-	 * creature shows bigger, and costs less (fewer cells).
+	 * How many times its native size the creature shows: its rule's radius
+	 * and its pattern are scaled by it, on cells of the usual size. (Bigger
+	 * cells did the same for less, but looked coarse.)
 	 */
 	zoom: number
 	/**

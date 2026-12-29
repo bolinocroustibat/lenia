@@ -129,7 +129,7 @@ export class ClassicSimulation implements Simulation {
 		}
 		this.convolution.setKernels(
 			rule.kernels.map((kernel) => {
-				const radius = kernelRadius(rule, kernel)
+				const radius = kernelRadius(rule, kernel) * creature.zoom
 				return {
 					footprint: kernelFootprint(radius),
 					weights: buildClassicKernel(radius, kernel.peaks),
@@ -169,7 +169,7 @@ export class ClassicSimulation implements Simulation {
 	seed(rng: () => number): void {
 		const creature = this.requireCreature()
 		const field = new Float32Array(fieldLength(this.width, this.height))
-		const gap = Math.max(...patternSize(creature)) * SPACING
+		const gap = Math.max(...patternSize(creature)) * creature.zoom * SPACING
 		const placed: [number, number][] = []
 		for (
 			let attempt = 0;
@@ -318,10 +318,32 @@ function torusDistance(
 	)
 }
 
+/** A layer's value at (x, y), in pattern cells, read bilinearly; 0 outside. */
+function patternSample(
+	creature: ClassicCreature,
+	layer: ClassicCreature["pattern"]["layers"][number],
+	x: number,
+	y: number,
+): number {
+	const [columns, rows] = patternSize(creature)
+	const x0 = Math.floor(x)
+	const y0 = Math.floor(y)
+	const fx = x - x0
+	const fy = y - y0
+	const at = (cx: number, cy: number) =>
+		cx < 0 || cy < 0 || cx >= columns || cy >= rows
+			? 0
+			: patternCell(creature, layer, cx, cy)
+	const top = at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx
+	const bottom = at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx
+	return top * (1 - fy) + bottom * fy
+}
+
 /**
  * Write one copy of a creature centered on (centerX, centerY), in one of the
- * eight orientations (quarter turns, mirrored or not) drawn from `rng`. The
- * kernels are round, so every orientation lives the same way.
+ * eight orientations (quarter turns, mirrored or not) drawn from `rng`, its
+ * pattern scaled by the creature's zoom. The kernels are round, so every
+ * orientation lives the same way.
  */
 function stamp(
 	field: Float32Array,
@@ -332,13 +354,21 @@ function stamp(
 	centerY: number,
 	rng: () => number,
 ): void {
-	const [columns, rows] = patternSize(creature)
+	const zoom = creature.zoom
+	const [patternColumns, patternRows] = patternSize(creature)
+	const columns = Math.round(patternColumns * zoom)
+	const rows = Math.round(patternRows * zoom)
 	const turns = Math.floor(rng() * 4)
 	const mirror = rng() < 0.5
 	for (const layer of creature.pattern.layers) {
 		for (let y = 0; y < rows; y++) {
 			for (let x = 0; x < columns; x++) {
-				const value = patternCell(creature, layer, x, y)
+				const value = patternSample(
+					creature,
+					layer,
+					(x + 0.5) / zoom - 0.5,
+					(y + 0.5) / zoom - 0.5,
+				)
 				if (value === 0) continue
 				// Offsets from the pattern's center, turned about it.
 				let u = (mirror ? columns - 1 - x : x) - Math.floor(columns / 2)

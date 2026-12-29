@@ -94,8 +94,10 @@ rounded to whole cells, as in Bert Chan's code (main rounded them). Both
 engines implement `Simulation`
 ([src/sim/simulation.ts](src/sim/simulation.ts)); `main.ts` switches engine
 when a world loads, and the renderer never knows which one runs.
-- Each creature sets `copies` (sown apart), `zoom` (bigger cells, so it
-  shows bigger and costs less) and `exposure` (Aquarium matter is dense in all
+- Each creature sets `copies` (sown apart), `zoom` (its rule's radius and its
+  pattern, read bilinearly, are scaled by it on cells of the usual size: it
+  shows bigger, as sharp as the others. Bigger cells, tried first, cost less
+  but looked coarse; Aquarium swarm and replicator held at zoom 2 either way) and `exposure` (Aquarium matter is dense in all
   three channels and burns to white at 1).
 - Only one copy of Hydrogeminium natans is sown: two copies that collide flood
   the whole field within ~1500 steps. Alone it ran 30 000 steps at constant mass.

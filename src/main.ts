@@ -234,15 +234,12 @@ async function start(): Promise<void> {
 		resizeCanvasToDisplay(canvas)
 		if (canvas.clientWidth < 1 || canvas.clientHeight < 1) return false
 		renderer.resize(canvas.width, canvas.height)
-		// A classic creature may ask for bigger cells, to show bigger.
-		const zoom = world?.rule.engine === "classic" ? world.rule.creature.zoom : 1
-		const cellSize =
-			cellSizeFor(
-				canvas.clientWidth,
-				canvas.clientHeight,
-				params.cells,
-				coarsen,
-			) * zoom
+		const cellSize = cellSizeFor(
+			canvas.clientWidth,
+			canvas.clientHeight,
+			params.cells,
+			coarsen,
+		)
 		const grid = gridSizeForCanvas(
 			canvas.clientWidth,
 			canvas.clientHeight,
