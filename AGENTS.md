@@ -198,6 +198,11 @@ halo of matter 2, a nucleus of matter 3; `favicon.ico`,
 a band with the title). They were rendered once in a headless browser, with
 no script kept: redo them if the palette or the worlds change.
 
+The panel's foot ends with the version ([src/ui/version.ts](src/ui/version.ts)): `git
+describe --tags` at build time (`__VERSION__`, defined in `vite.config.ts`), "v0.5.0" on a tag, else
+only the commit ("00711cd"), linked to the GitHub repository. CI checks out with
+`fetch-depth: 0` for the tags; without git the link shows "Code source".
+
 ## Seasons
 
 [src/cycles.ts](src/cycles.ts): a loop of four seasons (hold 70 s, fade 30 s)

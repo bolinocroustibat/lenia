@@ -30,6 +30,7 @@
 		"newWorld": { "fr": "Suivant", "en": "Next" },
 		"showRule": { "fr": "Comment ça marche", "en": "How it works" },
 		"closeRule": { "fr": "Replier", "en": "Fold" },
+		"source": { "fr": "Code source", "en": "Source code" },
 		"ruleNumber": { "fr": "règle n°", "en": "rule no." },
 		"seed": { "fr": "graine", "en": "seed" },
 		"matter": { "fr": "matière", "en": "matter" },

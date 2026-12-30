@@ -44,6 +44,7 @@ import { createControls } from "./ui/controls"
 import { Overlay } from "./ui/overlay"
 import { PointerInput } from "./ui/pointer"
 import { ruleDetails } from "./ui/ruleDetails"
+import { versionLink } from "./ui/version"
 
 /** A drag moves matter by this share of the pointer's own motion. */
 const STIR_GAIN = 0.35
@@ -170,6 +171,7 @@ async function start(): Promise<void> {
 		uiText("showRule", language),
 		uiText("closeRule", language),
 		controls.element,
+		versionLink(uiText("source", language)),
 	)
 
 	/** Load a world: its rule, then fresh matter from `nextSeed`. */

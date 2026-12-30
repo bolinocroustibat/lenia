@@ -11,6 +11,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # All history and tags, for the version shown in the panel (git describe)
+          fetch-depth: 0
 
       - name: Cache Bun dependencies
         uses: actions/cache@v6
@@ -47,6 +50,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # All history and tags, for the version shown in the panel (git describe)
+          fetch-depth: 0
 
       - name: Cache Bun dependencies
         uses: actions/cache@v6

@@ -60,11 +60,13 @@ export class Overlay {
 	 * @param openHint Words of the link that opens the details ("How it works").
 	 * @param closeHint Its words while they are open ("Fold").
 	 * @param controls The settings, kept at the panel's foot.
+	 * @param aside Shown at the right of the link, on the foot's last line.
 	 */
 	constructor(
 		private readonly openHint: string,
 		private readonly closeHint: string,
 		controls: HTMLElement,
+		aside?: HTMLElement,
 	) {
 		this.panel = document.createElement("div")
 		this.panel.className = "world-panel"
@@ -77,7 +79,11 @@ export class Overlay {
 			this.toggleDetails()
 			this.more.blur()
 		})
-		controls.append(this.more)
+		const foot = document.createElement("div")
+		foot.className = "world-foot"
+		foot.append(this.more)
+		if (aside) foot.append(aside)
+		controls.append(foot)
 		this.panel.append(this.scroll, controls)
 		document.body.appendChild(this.panel)
 		const wake = () => this.wake()

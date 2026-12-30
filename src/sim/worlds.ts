@@ -56,6 +56,7 @@ export type UiKey =
 	| "newWorld"
 	| "showRule"
 	| "closeRule"
+	| "source"
 	| "ruleNumber"
 	| "seed"
 	| "chanCreature"

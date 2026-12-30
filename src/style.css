@@ -232,6 +232,32 @@ body.ui-hidden .world-panel:not(.open) {
 	background: currentColor;
 }
 
+/* The foot's last line: the details link, and the version at the right. */
+.world-foot {
+	display: flex;
+	align-self: stretch;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+/* The version, a quiet link to this build's source code. */
+.world-version {
+	color: inherit;
+	font-size: 0.75rem;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	opacity: 0.4;
+}
+
+.world-version:hover,
+.world-version:focus-visible {
+	opacity: 0.85;
+	text-decoration: underline dotted;
+	text-underline-offset: 0.25em;
+}
+
 /* The link that opens the rule's details, and folds them again. */
 .world-more {
 	display: inline-flex;
