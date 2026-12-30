@@ -478,7 +478,7 @@ async function start(): Promise<void> {
 					pendingSeed = nextSeed
 				},
 				/**
-				 * For optim/'s parity test: the loaded Flow world on its own 64 × 64
+				 * For culture/'s parity test: the loaded Flow world on its own 64 × 64
 				 * grid, sown from `dumpSeed`, then `count` steps later. Fields are
 				 * base64 rgba32float, row by row.
 				 */

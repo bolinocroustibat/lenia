@@ -3,7 +3,7 @@ import { type FlowKernel, type FlowWorld, MAX_FLOW_KERNELS } from "./genome"
 /**
  * A Flow genome as text, for URLs and worlds.json: every number on 16 bits,
  * then base64url. The code and the genome map one to one: decoding gives
- * numbers already on the grid, which encode back to the same code. optim/
+ * numbers already on the grid, which encode back to the same code. culture/
  * reads and writes the same format; change both together.
  *
  * Bytes: version, kinds of matter, kernels, theta (u16), then per kernel

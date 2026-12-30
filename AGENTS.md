@@ -155,7 +155,7 @@ There is no stir any more: it moved matter without showing it.
   to one: a genome is rounded onto the code's grid before it runs
   (`worldFromGenome`), so a world runs exactly what its code says. The
   cartel shows a 6-character print of the code (`genomePrint`, FNV-1a: a
-  label, never a key). The future optimizer (optim/) will read and write the
+  label, never a key). Culture (culture/, the planned tool that grows creatures) will read and write the
   same code; change both together, and a new layout needs a new version.
   `randomGenome(channels)` draws one in the parameter ranges of the Flow
   Lenia paper: three self kernels per kind of matter, one per ordered pair,
@@ -282,7 +282,7 @@ under Metal, ignore them), `grid`, `preview(look)` (show another
 `Ambiance`, for tuning), `season(i)` (jump to a season), `cycle`, `params`,
 `gpu` and `sim` (the active engine), for scripted surveys of worlds.
 `dump(steps, seed?)` runs the loaded Flow world on its own 64 × 64 grid and returns its first and
-last fields (base64 rgba32float), for the optimizer's parity test.
+last fields (base64 rgba32float), for culture's parity test.
 
 ## Survey of 2 and 4 kinds of matter
 
