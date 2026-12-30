@@ -1,8 +1,9 @@
 # Plan: culture, a tool that grows creatures, starting with gliders
 
 Status: part 1 built (`culture/`, untested against the piece beyond its
-genome codes and kernel weights); part 2, parity tests and the first
-campaign, not started. The piece's side is done: Flow rules are genome
+genome codes and kernel weights) and corrected after a first test run (see
+"What the test run taught"); part 2, parity tests and the first campaign,
+not started. The piece's side is done: Flow rules are genome
 codes (see below).
 
 ## Intent
@@ -73,14 +74,40 @@ glider objective, sep-CMA-ES with resumable runs, and the CLI (`bench`,
 - the reintegration scatters to 3 × 3 cells instead of gathering with rolls
   over 11 × 11 (same sums, far faster), and the step is compiled with
   `torch.compile`;
-- a first short run (8 generations from Pollen) found nothing, and showed
-  why: one central patch only closes into a still ring, and Pollen's
-  near-gliders are specks of mass ~9 that following the heaviest body never
-  saw. The start is now the piece's (one patch per 4500 cells, on a 192²
-  torus, ~2.5 min a generation), and the objective follows every body and
-  scores the best track (speed², stabilities, visibility, duration);
-- scores are noisy: GPU sums in a varying order, amplified by the
-  dynamics, so a genome scores differently twice.
+- the start is the piece's (one patch per 4500 cells, on a 192² torus),
+  and the objective follows every body and scores the best track (speed²,
+  stabilities, visibility, duration): see "What the test run taught" below.
+
+### What the test run taught
+
+A first short run (8 generations of 24 genomes × 3 seeds, from Pollen, on
+the first design: one central patch, 128², the heaviest body followed)
+found nothing: best speed 0.0003 to 0.005 cells a step. Looking at why:
+- **One patch is not the piece's start.** Alone, Pollen's patch closes into
+  a still ring (3 cells in 2000 steps). Its movers are born where kinds of
+  matter meet: with 15 patches on 256², they appear within 1000 steps.
+- **Pollen's near-gliders are specks**: mass ~9, 0.09 to 0.14 cells a step,
+  shed by a big body; the big bodies (mass 100 to 1000) drift at 0.004 to
+  0.02. Following the heaviest body could never see them: every body must
+  be tracked.
+- **Speed must outweigh size.** With speed × visibility, a blob of mass 359
+  drifting at 0.010 beat Pollen's specks at 0.055; with speed², the curated
+  worlds score 3 to 75 times the random genomes tried, Necklaces (0.024,
+  mass 108) and Pollen (0.091, mass 9) first. The visibility term
+  (mass / (mass + 50)) is a guess at what shows on screen: tune it if finds
+  are too small to see.
+- **Scores are noisy.** `scatter_add` sums in a varying order on the GPU
+  and the dynamics amplify it: Pollen's worst seed measured 0.036 then 0.091
+  cells a step. A genome's score is its worst of 3 seeds, so one unlucky
+  seed sinks it; CMA-ES tolerates that, but the best of a run must be scored
+  again (several times, more seeds) before it is believed, and `best`
+  could keep the few best rather than one.
+- **Cost.** 192² holds 8 patches with room to travel, but a step of 72
+  worlds takes 46 to 48 ms (12 to 22 ms at 128²): ~2.5 min a generation
+  (from the bench, not yet timed in a run), ~200 generations a night. 160²
+  is a middle ground if that is too slow.
+- The first run says nothing about CMA-ES itself (its measure was blind):
+  whether `sigma` suits a start like Pollen is still to see.
 
 ### 2. Parity, then the first run: not started
 
@@ -94,8 +121,10 @@ glider objective, sep-CMA-ES with resumable runs, and the CLI (`bench`,
   field to ~1e-5, and after 100 steps the total mass per channel and the
   histogram of matter match (the fields themselves drift apart,
   chaotically).
-- `bench` on the M5 Pro, batch 72 at 128²: the real seconds per
-  generation, noted in AGENTS.md with the other perf notes.
+- Time a real generation at 192² (the bench says ~2.5 min) and note it in
+  AGENTS.md.
+- Score the curated worlds and the first finds several times each, to see
+  how wide the noise is before trusting a ranking.
 - First campaign, one run per number of kinds of matter, overnight each
   (or side by side on a rented GPU): from Strangers (2), Necklaces (3, the
   liveliest 3-kind world) and Pollen (4), then from random genomes of each
@@ -109,11 +138,13 @@ glider objective, sep-CMA-ES with resumable runs, and the CLI (`bench`,
 - A glider found in PyTorch may not glide in WebGPU (float rounding,
   `torch.roll` against `wrapNear`, FFT differences): every find goes
   through the verification below, and some will fail.
-- MPS speed is unmeasured; if it disappoints, the same code runs on a
-  rented CUDA GPU.
+- MPS speed: 46 to 48 ms a step for 72 worlds of 192²; if that is too
+  slow, the same code runs on a rented CUDA GPU.
 - The glider measure can be gamed (a body that spreads slowly drifts its
-  centroid too): the shape and mass terms, and looking at each find, are
-  there for that.
+  centroid too, a big blob drifts a little): the shape and mass terms,
+  speed², and looking at each find are there for that.
+- Gliders as small as Pollen's specks (mass ~9) may score well and hardly
+  show in the piece.
 - The code's ranges bound the search (radius 2 to 26 cells, `mu` 0 to 1,
   `sigma` 0.0001 to 0.3001…); widening one needs a new code version.
 
@@ -122,8 +153,8 @@ glider objective, sep-CMA-ES with resumable runs, and the CLI (`bench`,
 1. `cd culture && uv run pytest` and `uv run ruff check`, all green.
 2. `bun run check` and `bun run build` pass.
 3. `uv run lenia-culture run --from pollen --gens 3` finishes; a second run
-   killed halfway goes on with `resume`; the log shows Pollen's fitness
-   near the survey's ~0.1 cells per step.
+   killed halfway goes on with `resume`; the log's speeds are those of
+   Pollen's specks (0.04 to 0.14 cells a step), not ~0.001.
 4. Open the best code's link in `bun run dev` at full definition with
    seeds 11, 22 and 33 for 4000 steps, and look at it: it still glides in
    WebGPU. Only a genome that passes gets a name, a text and an entry in
