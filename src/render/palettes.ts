@@ -93,14 +93,6 @@ const INK: Omit<Ambiance, "name" | "background" | "colors"> = {
 	paper: 0.6,
 }
 
-/** Agar: a culture in a Petri dish, Prussian blue, ochre, black and madder ink on cream. */
-export const AGAR: Ambiance = {
-	...INK,
-	name: "agar",
-	background: "#f0eadb",
-	colors: ["#1d4e7a", "#c98a2b", "#1a1a1a", "#b3362b"],
-}
-
 /** Salt marsh: the pink basins of a saltern, risograph blue, pink, yellow and green on off-white. */
 export const SALT_MARSH: Ambiance = {
 	...INK,
@@ -114,7 +106,6 @@ export const PALETTES: readonly Ambiance[] = [
 	LAGOON,
 	ABYSS,
 	HOT_SPRING,
-	AGAR,
 	SALT_MARSH,
 ]
 

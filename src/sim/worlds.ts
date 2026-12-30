@@ -47,7 +47,6 @@ export type UiKey =
 	| "lagoon"
 	| "abyss"
 	| "hotSpring"
-	| "agar"
 	| "saltMarsh"
 	| "definition"
 	| "soundOff"

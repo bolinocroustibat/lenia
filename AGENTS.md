@@ -206,7 +206,7 @@ changes.
 [src/render/](src/render/): `display.ts` (a half-float copy of the field,
 which the sampler can filter without an optional feature, then scene +
 composite), `bloom.ts`,
-`palettes.ts` (`PALETTES`, offered in the panel as "Couleurs" / "Colors", named after places where bacteria live, their names `ui` words: Lagoon, the default, Abyss and Hot spring glow; Agar and Salt marsh are ink on paper; each has a fourth color, for worlds with a fourth kind of matter; the texts keep their dark backdrop on every palette), and `renderWgsl.ts`. Colors are sRGB hex in the palette, converted to
+`palettes.ts` (`PALETTES`, offered in the panel as "Couleurs" / "Colors", named after places where bacteria live, their names `ui` words: Lagoon, the default, Abyss and Hot spring glow; Salt marsh is ink on paper; each has a fourth color, for worlds with a fourth kind of matter; the texts keep their dark backdrop on every palette), and `renderWgsl.ts`. Colors are sRGB hex in the palette, converted to
 linear; the composite converts back. The `ink` value mixes the additive light
 mode (0) with the subtractive ink mode (1).
 
