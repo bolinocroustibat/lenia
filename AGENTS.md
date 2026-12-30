@@ -374,10 +374,12 @@ search finds/ already holds (`--again` overrides). Raise the objective's
   a generation (× 3 seeds = one batch), IPOP restarts from the best so far.
   A run searches with one number of kinds of matter, its start's.
 - First find: Tandems (291e5b), from a random 4-kind genome in 4
-  generations (`finds/random4-first.json`): bodies of matter 2 of mass
-  100 to 900 travel at 0.02 to 0.09 cells a step with matter 4 riding
-  them, and divide; its score is 1 to 8 times Necklaces' and Pollen's over
-  seeds 11 to 66. Kept after a look in the piece.
+  generations (`finds/random4-first.json`). Its near-gliders are bodies
+  of about 60 % matter 2 and 35 % matter 4, mass 140 to 230: 0.08 cells a
+  step for 500 to 750 steps, then they divide (seeds 11, 22, 33); bodies of
+  matter 2 alone move at 0.02 to 0.04. Its score is 1 to 8 times
+  Necklaces' and Pollen's over seeds 11 to 66. Kept after a look in the
+  piece.
 - Every find must be checked in the piece (its link, seeds 11, 22, 33, 4000
   steps) before it gets a name: the two physics drift apart.
 
