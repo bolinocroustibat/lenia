@@ -1,0 +1,164 @@
+{
+  "name": "tandems-1",
+  "updated": "2026-12-30T23:55:26+00:00",
+  "search": {
+    "start": "AQQYAIAC1mxBu1M1YadWibB_YJ0AAAqBT_pSOZlLq2gI3pSu2H2hrcq86-AS7jHOWKokGtBaMVt3lGAHJmKlFSVjyyLDicBEozHJDPA6vTOSPPMx1eUM53JMjQAA__9alqoqhhWIYk0GWLKiIgAAs84K14IN-BKm1UgqrNgcYsXwHifUAABqQbg5ELgKIWsKYwmZdzZZ5gQluEUZCmk0dcQTc6EkgmIAqqROMdV5WwNBf1BX8TO3uVJLToKqrs5tH4gNUWFFv6WQ6LA3KzYCRxs24MyT__97YLV_yAYGa1GxU4tC__9liLXVYIS7vQAAPwzXQI6C9h8AxETINQghrfO9m6E0rG2MrT2PqcUAAMxinIwAbyF__v8avPSEOqaMW8cgdZObAAD-W7B8uVgLN1DR2OZaYQbRs0IA3DT__6bVXkoAAHMsp0QEDk5DRTaSYx2JPqKOnFEQvryVz-0KXrxFaDkPfE1TipmA2c7cvOyocTcheN92bA0RMQAAujQPvTrSm9rlP8LOwgvMcdr__5DYzntBSCpWqR4FAAAHTFKhDM8s0b1W1lQo1B94lHNLGMlt__8DxBj__0Uzszz__xZP___Mp2Wz14PTSSdphggF8jX__4ZqryVK2KfLgtv6kx5EuhN9a7Kv__8BxSWelfIzYshHbv__cc0LlthjlWCzcb6ARzYKxQnJfNwDcDAqds0NP51LcyqA-JDcBbSUsZsO6yUmU7eJJIB4cVhnDp7k4ShcR9DhRkYxn2sPtToHbSzOgmOJzG-odTkI9BxhF1v-hU0CPM4JqhMLygFnRGkAAGY5XaVNJ_6pIAk9AGkCBHIFgwauzQqfwpKbKAntlpKddCLE-RS9asWHs9c",
+    "objective": {
+      "name": "glider",
+      "version": 2,
+      "size": 192,
+      "warmup": 1000,
+      "steps": 2000,
+      "every": 50
+    },
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "population": 24,
+    "sigma": 0.05
+  },
+  "matter": 4,
+  "start_print": "291e5b",
+  "generations": 15,
+  "of": 15,
+  "restarts": 0,
+  "best": {
+    "fitness": 0.00232131493474964,
+    "print": "117998",
+    "descriptors": {
+      "speed": 0.08030762739988903,
+      "size": 52.048458345474735,
+      "drift": 0.0031961554373585166,
+      "mass_stability": 0.994146033179641,
+      "shape_stability": 0.9464716399314131,
+      "span": 0.75,
+      "bodies": 8.853658536585366
+    },
+    "code": "AQQYAIAChXj7xro0nrjXeT1njqwyHOhfRN46PZEqw44IhZNp3TmcDNLe0pwoWUDUTrkLG8B_MOZ0TVQH7VOTEuJhNCVltDtlLzkSDNBEgiRdOhxAYfIM34kNjnQf__8psMUIeTb1cXYyKLsbJM0ZdbQKBZpA-66Z9lN1oncoc8ESFhPIaRhpOkxQMrgKH2tCdc-nWjPd80cL7zZOCkwyK7WzdMxEMoAAjrdtOexnlw1ij5pW3yODooBNPI_swBBwWZkNL2_R1SCU7bryMOAMIkif2tSIguA2cOZvag0GfmWJQeQ0OOegkh_qhYhC034gUwm1Qs-SMjwAFlGSHjklXuhTsM8gGmAiyJqc-8W3ARJqgZoAfD9X-iQUWfv4PQ6WQtLkd3bKZS8NdieJDVELL2WI7ShaHg_Mu3sGyTYH11O7EDsTEnUb_D4EWkFyVV2NUhPxTv2W6zrIwVae7uDkXJNImS4PH0CHdl2GftJgsRicHyWja2pAHR5SGaYn_jYPZS94oyT4JL0mx0nBvePI--zrEHKFRtlguAsFLRNhZZufqNNKv9h6KVeIuRV_KGGYMOhG_PIDpwsX4NQv_D271Q5JIuyVnoWjHIGKV7tgDSgFMzP49ISFcBR7x8HxH9KHps1JjzE6Y6W3FPoBTxxQmThQIeRTRo7kLdcRpLtZc2oTZeqB7CUKIQtcdisdVz9-haUb5qY8aQ2cgqPRGTOaM7IOMCL4SRSxAniJfR9V7ZjA1vw5mdnjIhYXLX4PJzofXNzHEFXtqbavsULR6WBHD0N7rck6DMcJeA7Fx45R6loWDFtCb4Y-KDOjAAAAAMgniXAF0hsEz3WrUqj-IFjoCYN3birH-Al8VYWPCNE",
+    "link": "http://localhost:5173/#genome=AQQYAIAChXj7xro0nrjXeT1njqwyHOhfRN46PZEqw44IhZNp3TmcDNLe0pwoWUDUTrkLG8B_MOZ0TVQH7VOTEuJhNCVltDtlLzkSDNBEgiRdOhxAYfIM34kNjnQf__8psMUIeTb1cXYyKLsbJM0ZdbQKBZpA-66Z9lN1oncoc8ESFhPIaRhpOkxQMrgKH2tCdc-nWjPd80cL7zZOCkwyK7WzdMxEMoAAjrdtOexnlw1ij5pW3yODooBNPI_swBBwWZkNL2_R1SCU7bryMOAMIkif2tSIguA2cOZvag0GfmWJQeQ0OOegkh_qhYhC034gUwm1Qs-SMjwAFlGSHjklXuhTsM8gGmAiyJqc-8W3ARJqgZoAfD9X-iQUWfv4PQ6WQtLkd3bKZS8NdieJDVELL2WI7ShaHg_Mu3sGyTYH11O7EDsTEnUb_D4EWkFyVV2NUhPxTv2W6zrIwVae7uDkXJNImS4PH0CHdl2GftJgsRicHyWja2pAHR5SGaYn_jYPZS94oyT4JL0mx0nBvePI--zrEHKFRtlguAsFLRNhZZufqNNKv9h6KVeIuRV_KGGYMOhG_PIDpwsX4NQv_D271Q5JIuyVnoWjHIGKV7tgDSgFMzP49ISFcBR7x8HxH9KHps1JjzE6Y6W3FPoBTxxQmThQIeRTRo7kLdcRpLtZc2oTZeqB7CUKIQtcdisdVz9-haUb5qY8aQ2cgqPRGTOaM7IOMCL4SRSxAniJfR9V7ZjA1vw5mdnjIhYXLX4PJzofXNzHEFXtqbavsULR6WBHD0N7rck6DMcJeA7Fx45R6loWDFtCb4Y-KDOjAAAAAMgniXAF0hsEz3WrUqj-IFjoCYN3birH-Al8VYWPCNE&seed=11"
+  },
+  "curve": [
+    {
+      "generation": 1,
+      "best": 0.00013717921238583212,
+      "mean": 2.444931910807508e-05,
+      "speed": 0.035569969212659765,
+      "size": 32.611946378435405,
+      "seconds": 136.3
+    },
+    {
+      "generation": 2,
+      "best": 6.539746770241892e-05,
+      "mean": 1.2469049070377284e-05,
+      "speed": 0.008566059514920954,
+      "size": 2045.7913161057693,
+      "seconds": 139.2
+    },
+    {
+      "generation": 3,
+      "best": 7.324456201244151e-05,
+      "mean": 1.290931404368262e-05,
+      "speed": 0.008852106979638407,
+      "size": 2512.945675733613,
+      "seconds": 139.0
+    },
+    {
+      "generation": 4,
+      "best": 0.0003340464727624525,
+      "mean": 3.5652849532000265e-05,
+      "speed": 0.029369216498442017,
+      "size": 1035.403962787829,
+      "seconds": 134.0
+    },
+    {
+      "generation": 5,
+      "best": 0.000829661535438633,
+      "mean": 7.096962817074413e-05,
+      "speed": 0.061314941426786465,
+      "size": 256.6816469828288,
+      "seconds": 133.9
+    },
+    {
+      "generation": 6,
+      "best": 0.0005091336089595791,
+      "mean": 5.704116847182058e-05,
+      "speed": 0.05354253653035641,
+      "size": 385.5503234863281,
+      "seconds": 133.9
+    },
+    {
+      "generation": 7,
+      "best": 0.0003259629702703651,
+      "mean": 5.5520429548755076e-05,
+      "speed": 0.04063898781957357,
+      "size": 107.01564201941856,
+      "seconds": 133.7
+    },
+    {
+      "generation": 8,
+      "best": 0.00030232107309223407,
+      "mean": 5.5847977597697925e-05,
+      "speed": 0.0294372328409178,
+      "size": 57.86889227505388,
+      "seconds": 133.5
+    },
+    {
+      "generation": 9,
+      "best": 0.001381145089659274,
+      "mean": 0.000146643305681981,
+      "speed": 0.06525443369471971,
+      "size": 34.549789531810866,
+      "seconds": 133.6
+    },
+    {
+      "generation": 10,
+      "best": 0.0011537569131555483,
+      "mean": 0.0001669970016941494,
+      "speed": 0.04609789966144978,
+      "size": 358.7719975224248,
+      "seconds": 133.7
+    },
+    {
+      "generation": 11,
+      "best": 0.00232131493474964,
+      "mean": 0.0002465165953736368,
+      "speed": 0.08030762739988903,
+      "size": 52.048458345474735,
+      "seconds": 133.7
+    },
+    {
+      "generation": 12,
+      "best": 0.0007059688059206666,
+      "mean": 0.00013526032742012208,
+      "speed": 0.033155953751419255,
+      "size": 299.26612091064453,
+      "seconds": 135.4
+    },
+    {
+      "generation": 13,
+      "best": 0.0006886269055704386,
+      "mean": 0.00012258852702567554,
+      "speed": 0.02869716230435226,
+      "size": 1566.2677299685595,
+      "seconds": 135.1
+    },
+    {
+      "generation": 14,
+      "best": 0.0012902045490543327,
+      "mean": 0.00018940703329608838,
+      "speed": 0.05062306222229911,
+      "size": 316.336689453125,
+      "seconds": 134.1
+    },
+    {
+      "generation": 15,
+      "best": 0.00068516094527297,
+      "mean": 0.00017697252384753923,
+      "speed": 0.028668653227688728,
+      "size": 304.957365454697,
+      "seconds": 135.9
+    }
+  ]
+}
