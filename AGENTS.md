@@ -235,8 +235,9 @@ author's other sites), description, canonical URL
 `favicon.svg` (a soft creature in the Lagoon colors: a body of matter 1, a
 halo of matter 2, a nucleus of matter 3; `favicon.ico`,
 48 px, and `apple-touch-icon.png`, 180 px, are renders of it) and
-`og-image.jpg` (1200 × 630: six Flow worlds, seed 11 after 3000 steps, over
-a band with the title). They were rendered once in a headless browser, with
+`og-image.jpg` (1200 × 630: Pollen in Hot spring, seed 11 after 3000 steps,
+with "Artificial life simulation" in Iowan Old Style italic, bottom left, on
+a dark gradient). They were rendered once in a headless browser, with
 no script kept: redo them if the palette or the worlds change.
 
 The panel's foot ends with the speaker, then the version ([src/ui/version.ts](src/ui/version.ts)): `git
