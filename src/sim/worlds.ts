@@ -7,7 +7,7 @@ import {
 	COLONY,
 	HYDROGEMINIUM,
 } from "./classicCreatures"
-import { randomSeed } from "./genome"
+import { CHANNELS, MAX_CHANNELS, randomSeed } from "./genome"
 
 /** The deck's card for a random, never-seen rule. */
 const RANDOM = -1
@@ -21,6 +21,8 @@ interface WorldEntry {
 	engine: string
 	/** Flow rule number. */
 	rule?: number
+	/** Kinds of matter of a Flow rule, 3 when unset. */
+	channels?: number
 	creature?: string
 	name: Localized
 	text: Localized
@@ -60,8 +62,11 @@ export type UiKey =
 	| "ruleNumber"
 	| "seed"
 	| "chanCreature"
+	| "kindsOfMatter"
 	| "matter"
 	| "flowIntro"
+	| "flowIntro2"
+	| "flowIntro4"
 	| "classicIntro"
 	| "flowPerceive"
 	| "classicPerceive"
@@ -135,8 +140,8 @@ export type WorldRule =
 	| {
 			engine: "flow"
 			rule: number
-			/** Kinds of matter, 3 when unset. Only the dev hooks set it, for surveys. */
-			channels?: number
+			/** Kinds of matter: 2, 3 or 4. One rule number draws other kernels for each. */
+			channels: number
 	  }
 	| { engine: "classic"; creature: ClassicCreature }
 
@@ -154,12 +159,19 @@ export interface World {
  * The curated worlds, from src/worlds.json. Flow rules were picked from a
  * survey of rules 1 to 40: each stays in motion after 4000 steps, and
  * together they cover distinct looks. Rule 236 (Necklaces) came from a
- * second survey, of rules 41 to 400, for bodies that move.
+ * second survey, of rules 41 to 400, for bodies that move; the worlds with 2
+ * or 4 kinds of matter, from a third, of rules 1 to 200 with each count.
  */
 export const WORLDS: readonly World[] = DATA.worlds.map((entry): World => {
 	const { id, name, text } = entry
 	if (entry.engine === "flow" && typeof entry.rule === "number") {
-		return { id, name, text, rule: { engine: "flow", rule: entry.rule } }
+		const channels = entry.channels ?? CHANNELS
+		return {
+			id,
+			name,
+			text,
+			rule: { engine: "flow", rule: entry.rule, channels },
+		}
 	}
 	const creature =
 		entry.engine === "classic" && typeof entry.creature === "string"
@@ -169,22 +181,27 @@ export const WORLDS: readonly World[] = DATA.worlds.map((entry): World => {
 	return { id, name, text, rule: { engine: "classic", creature } }
 })
 
-/** The curated world with this Flow rule number, or an unnamed one. */
-export function worldFromRule(rule: number): World {
+/** The curated world with this Flow rule and kinds of matter, or an unnamed one. */
+export function worldFromRule(rule: number, channels = CHANNELS): World {
 	return (
 		WORLDS.find(
-			(world) => world.rule.engine === "flow" && world.rule.rule === rule,
+			(world) =>
+				world.rule.engine === "flow" &&
+				world.rule.rule === rule &&
+				world.rule.channels === channels,
 		) ?? {
 			...DATA.unknown,
-			rule: { engine: "flow", rule },
+			rule: { engine: "flow", rule, channels },
 		}
 	)
 }
 
 /**
  * The line under a world's name, as on a museum label: its model, its rule
- * and its seed ("Flow Lenia, règle n° 236, graine 11"). A classic world is
- * named after its creature, so the line credits Bert Chan instead.
+ * and its seed ("Flow Lenia, règle n° 236, graine 11"), with its kinds of
+ * matter when there are not three ("Flow Lenia, 4 matières, règle n° 103…").
+ * A classic world is named after its creature, so the line credits Bert Chan
+ * instead.
  */
 export function worldCartel(
 	world: World,
@@ -194,9 +211,17 @@ export function worldCartel(
 	const model = localize(DATA.modelLabel[world.rule.engine], language)
 	const rule =
 		world.rule.engine === "flow"
-			? `${uiText("ruleNumber", language)} ${world.rule.rule}`
+			? `${kindsOf(world, language)}${uiText("ruleNumber", language)} ${world.rule.rule}`
 			: uiText("chanCreature", language)
 	return `${model}, ${rule}, ${uiText("seed", language)} ${seed}`
+}
+
+/** "4 matières, " for a Flow world without three kinds of matter, else nothing. */
+function kindsOf(world: World, language: string): string {
+	if (world.rule.engine !== "flow" || world.rule.channels === CHANNELS)
+		return ""
+	const kinds = uiText("kindsOfMatter", language)
+	return `${kinds.replace("{n}", String(world.rule.channels))}, `
 }
 
 /** Model and rule, for the console (« Flow Lenia · règle 16 »). */
@@ -204,30 +229,36 @@ export function worldCode(world: World, language: string): string {
 	const model = localize(DATA.modelLabel[world.rule.engine], language)
 	const rule =
 		world.rule.engine === "flow"
-			? `${localize(DATA.ruleLabel, language)} ${world.rule.rule}`
+			? `${kindsOf(world, language)}${localize(DATA.ruleLabel, language)} ${world.rule.rule}`
 			: world.rule.creature.species
 	return `${model} · ${rule}`
 }
 
 /**
  * URL hash for a world started from `seed`: `world=<id>` when curated, else
- * `rule=<n>`, then `seed=<n>`.
+ * `rule=<n>` (and `matter=<n>` without three kinds of matter), then `seed=<n>`.
  */
 export function worldHash(world: World, seed: number): string {
 	const rule = world.id
 		? `world=${world.id}`
 		: world.rule.engine === "flow"
-			? `rule=${world.rule.rule}`
+			? `rule=${world.rule.rule}${world.rule.channels === CHANNELS ? "" : `&matter=${world.rule.channels}`}`
 			: ""
 	return `#${rule}&seed=${seed}`
 }
 
-/** The world a URL hash names (`world=<id>` or `rule=<n>`), if any. */
+/** The world a URL hash names (`world=<id>`, or `rule=<n>` and maybe `matter=<n>`), if any. */
 export function worldFromHash(hash: string): World | undefined {
 	const named = hashParam(hash, "world")
 	if (named) return WORLDS.find((world) => world.id === named)
 	const rule = integer(hashParam(hash, "rule"))
-	return rule === undefined ? undefined : worldFromRule(rule)
+	if (rule === undefined) return undefined
+	const kinds = integer(hashParam(hash, "matter"))
+	const channels =
+		kinds !== undefined && kinds >= 2 && kinds <= MAX_CHANNELS
+			? kinds
+			: CHANNELS
+	return worldFromRule(rule, channels)
 }
 
 /** The seed a URL hash gives for the starting matter (`seed=<n>`), if any. */
@@ -248,7 +279,7 @@ function integer(text: string | undefined): number | undefined {
 /** True when both name the same rule. */
 export function sameWorld(a: World, b: World): boolean {
 	if (a.rule.engine === "flow" && b.rule.engine === "flow") {
-		return a.rule.rule === b.rule.rule
+		return a.rule.rule === b.rule.rule && a.rule.channels === b.rule.channels
 	}
 	return (
 		a.rule.engine === "classic" &&

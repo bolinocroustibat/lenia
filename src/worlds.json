@@ -38,6 +38,14 @@
 			"fr": "Les trois matières, [matière 1], [matière 2] et [matière 3], ne se créent ni ne se perdent, mais se déplacent. En chaque point et à chaque instant, elles :",
 			"en": "The three kinds of matter, [matter 1], [matter 2] and [matter 3], are never created or lost, but they move. At each point and each moment, they:"
 		},
+		"flowIntro2": {
+			"fr": "Les deux matières, [matière 1] et [matière 2], ne se créent ni ne se perdent, mais se déplacent. En chaque point et à chaque instant, elles :",
+			"en": "The two kinds of matter, [matter 1] and [matter 2], are never created or lost, but they move. At each point and each moment, they:"
+		},
+		"flowIntro4": {
+			"fr": "Les quatre matières, [matière 1], [matière 2], [matière 3] et [matière 4], ne se créent ni ne se perdent, mais se déplacent. En chaque point et à chaque instant, elles :",
+			"en": "The four kinds of matter, [matter 1], [matter 2], [matter 3] and [matter 4], are never created or lost, but they move. At each point and each moment, they:"
+		},
 		"classicIntro": {
 			"fr": "Ici, la matière n’est pas conservée : elle naît et s’efface. En chaque point et à chaque instant, elle :",
 			"en": "Here, matter is not conserved: it is born and fades. At each point and each moment, it:"
@@ -103,7 +111,8 @@
 		"chanCreature": {
 			"fr": "créature de Bert Chan",
 			"en": "a creature by Bert Chan"
-		}
+		},
+		"kindsOfMatter": { "fr": "{n} matières", "en": "{n} kinds of matter" }
 	},
 	"unknown": {
 		"name": {
@@ -257,6 +266,48 @@
 			"text": {
 				"fr": "La [matière 3], très attachée à elle-même de près, s’enfile en perles ; la [matière 2] colle à la moindre trace de [matière 1] et l’entoure d’un liseré.\nDans ce monde, les colliers de perles rampent, se courbent et se cassent, et les cellules de [matière 1] cerclées de [matière 2] se rassemblent en grappes.",
 				"en": "[Matter 3] holds tightly to itself up close and threads into beads; [matter 2] sticks to the faintest trace of [matter 1] and rims it.\nIn this world, the necklaces of beads crawl, bend and break, and the cells of [matter 1] rimmed with [matter 2] gather in clusters."
+			}
+		},
+		{
+			"id": "pollen",
+			"engine": "flow",
+			"rule": 103,
+			"channels": 4,
+			"name": {
+				"fr": "Pollen",
+				"en": "Pollen"
+			},
+			"text": {
+				"fr": "La [matière 1] ne tolère d’elle-même, tout près, qu’une densité très faible ; la [matière 3] et la [matière 4] la recherchent, la [matière 4] de loin, tandis que la [matière 2] ne se soucie guère que d’elle-même et de la [matière 3].\nC’est pourquoi une poussière de grains de [matière 1] dérive lentement entre des anneaux de [matière 2] ; les grains qui frôlent une cellule de [matière 3] ou de [matière 4] s’y accrochent et la hérissent de piquants.",
+				"en": "[Matter 1] tolerates only a very thin density of itself up close; [matter 3] and [matter 4] seek it, [matter 4] from afar, while [matter 2] cares for little but itself and [matter 3].\nThat is why a dust of [matter 1] grains drifts slowly between rings of [matter 2]; grains that brush a cell of [matter 3] or [matter 4] cling to it and bristle it with spines."
+			}
+		},
+		{
+			"id": "caravans",
+			"engine": "flow",
+			"rule": 21,
+			"channels": 4,
+			"name": {
+				"fr": "Caravanes",
+				"en": "Caravans"
+			},
+			"text": {
+				"fr": "La [matière 1] se tient en petits grains creux ; la [matière 2] colle à elle de tout près, la [matière 3] la cherche à courte distance, et la [matière 4] veut un peu de [matière 2] autour d’elle, pas davantage.\nAinsi les grains de [matière 1] voyagent en file, comme des caravanes qui traînent des lambeaux de [matière 4], pendant que la [matière 2] forme des disques que la [matière 3] couronne de rayons.",
+				"en": "[Matter 1] keeps to small hollow grains; [matter 2] sticks to it up close, [matter 3] seeks it a short way off, and [matter 4] wants a little [matter 2] around it, no more.\nSo the grains of [matter 1] travel in single file, like caravans trailing shreds of [matter 4], while [matter 2] forms disks that [matter 3] crowns with rays."
+			}
+		},
+		{
+			"id": "strangers",
+			"engine": "flow",
+			"rule": 59,
+			"channels": 2,
+			"name": {
+				"fr": "Étrangers",
+				"en": "Strangers"
+			},
+			"text": {
+				"fr": "Les deux matières s’ignorent presque : chacune ne perçoit qu’elle-même, la [matière 1] à une densité basse et précise, la [matière 2] de très près, par petits traits.\nSi bien que la [matière 1] dessine des membranes autour de petits organites, que la [matière 2] trace des anneaux, des fleurs et des cellules pointillées, et que les deux se traversent sans se gêner.",
+				"en": "The two kinds of matter all but ignore each other: each perceives only itself, [matter 1] at a low, precise density, [matter 2] very close, in short dashes.\nAs a result [matter 1] draws membranes around small organelles, [matter 2] traces rings, flowers and dotted cells, and the two pass through each other without getting in the way."
 			}
 		},
 		{

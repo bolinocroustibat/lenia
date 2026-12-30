@@ -75,10 +75,17 @@ const CLASSIC_STEPS: readonly Step[] = [
 	},
 ]
 
-function flowDetails(rule: number): Details {
-	const world = generateWorld(rule)
+/** What the model does, said for the world's kinds of matter. */
+const FLOW_INTROS: Record<number, UiKey> = {
+	2: "flowIntro2",
+	3: "flowIntro",
+	4: "flowIntro4",
+}
+
+function flowDetails(rule: number, channels: number): Details {
+	const world = generateWorld(rule, channels)
 	return {
-		intro: "flowIntro",
+		intro: FLOW_INTROS[channels] ?? "flowIntro",
 		steps: FLOW_STEPS,
 		globals: `θ = ${world.theta} · dt = ${FLOW_DT}`,
 		sentence: "flowSeeks",
@@ -198,7 +205,7 @@ function element<K extends keyof HTMLElementTagNameMap>(
 export function ruleDetails(world: World, language: string): HTMLElement {
 	const details =
 		world.rule.engine === "flow"
-			? flowDetails(world.rule.rule)
+			? flowDetails(world.rule.rule, world.rule.channels)
 			: classicDetails(world)
 	const root = element("div", "rule-details")
 

@@ -1,10 +1,11 @@
 /**
- * The three kinds of matter, named "matter 1, 2, 3" (not by color: every
- * palette shows them differently), with a dot, in the palette's color.
+ * The kinds of matter, named "matter 1, 2, 3" (and 4 in some worlds; not
+ * by color: every palette shows them differently), with a dot, in the
+ * palette's color.
  */
 
 /** A bracketed name in a world's text, its last digit the matter: "[matter 2]". */
-const MATTER_TAG = /\[([^\]]*?([1-3]))\]/g
+const MATTER_TAG = /\[([^\]]*?([1-4]))\]/g
 
 /** `label` and a dot before it, in matter `channel`'s color (0-based). */
 export function matterSpan(channel: number, label: string): HTMLSpanElement {

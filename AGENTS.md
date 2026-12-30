@@ -117,7 +117,8 @@ when a world loads, and the renderer never knows which one runs.
 
 - The curated list, with names and texts in every language, is data:
   [src/worlds.json](src/worlds.json) (`languages`: the first is the fallback).
-  Each entry points to its rule: a Flow `rule` number, or a classic `creature`
+  Each entry points to its rule: a Flow `rule` number (with `channels`, its
+  kinds of matter, when not 3: Pollen and Caravans have 4, Strangers 2), or a classic `creature`
   id registered in `CREATURES` ([src/sim/worlds.ts](src/sim/worlds.ts)). The
   interface's own words (settings, world panel, rule details) are there too, under `ui`
   (`uiText`); add a key to `UiKey` with each new one. Texts
@@ -144,8 +145,8 @@ when a world loads, and the renderer never knows which one runs.
   facing for classic). It is drawn at random on each load unless the URL gives
   one. The same seed gives the same start, not the same history: frame
   timing, the visitor and GPU rounding make runs drift apart.
-- The URL: `#world=<id>` (curated) or `#rule=<n>` (random rule), then
-  `&seed=<n>`, then `&lang=<code>` if the URL asked for one. Keys are English
+- The URL: `#world=<id>` (curated) or `#rule=<n>` (random rule, with
+  `&matter=<n>` when it has 2 or 4 kinds of matter), then `&seed=<n>`, then `&lang=<code>` if the URL asked for one. Keys are English
   whatever the language shown, and so are world ids (the English name).
 - `WorldDeck` ([src/sim/worlds.ts](src/sim/worlds.ts)) deals the worlds (`N`, the
   button) in shuffled rounds: the curated worlds plus one random rule, never
@@ -162,7 +163,7 @@ when a world loads, and the renderer never knows which one runs.
 
 One panel ([src/ui/overlay.ts](src/ui/overlay.ts)), bottom left: the world's
 name, a line under it as on a museum label (`worldCartel`: "Flow Lenia, règle n° 236,
-graine 11", updated when the world is sown again), and its text; the text
+graine 11", or "Flow Lenia, 4 matières, règle n° 103, graine 33", updated when the world is sown again), and its text; the text
 folds once read. A link at the panel's foot, under the settings ("Comment ça
 marche" / "How it works", the `showRule` word; the panel's bottom anchors it,
 so it never moves), or `P`, unfolds between the text and the settings, with a short animation, the rule's details
@@ -241,4 +242,6 @@ kinds, 17 % with 4, 13 % for the curated 3-kind worlds. With 4 kinds, rules
 103 and 21 have bodies that keep mass and heading while moving ~0.1 and ~0.085
 cells per step, with all three seeds (the first near-gliders found); 98 too,
 but not with seed 33. With 2 kinds, 59 (51 to 55 % moves) and 93 are the
-liveliest, 60 and 128 have a few slow movers. No curated world uses them yet.
+liveliest, 60 and 128 have a few slow movers. Curated from it: Pollen (103,
+4 kinds), Caravans (21, 4 kinds) and Strangers (59, 2 kinds). The deck's
+random rule still has 3 kinds.
