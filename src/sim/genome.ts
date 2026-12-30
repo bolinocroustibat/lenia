@@ -1,9 +1,9 @@
 import type { KernelImage } from "../gpu/convolution"
 /**
- * A Flow Lenia rule is fully described by one integer, its rule number.
- * The number drives a small PRNG that draws every kernel, following the
+ * A Flow Lenia rule is its genome: every kernel's numbers, in the clear
+ * (genomeCode.ts writes it as text). A random one draws them in the
  * parameter ranges of Plantec et al., "Flow Lenia" (2022). The matter a
- * world starts from comes from another number, its seed (see seed.ts).
+ * world starts from comes from a number, its seed (see seed.ts).
  */
 
 /** Kinds of matter of the curated worlds: red, green, blue. */
@@ -47,8 +47,6 @@ export interface FlowKernel {
 }
 
 export interface FlowWorld {
-	/** Rule number the kernels were drawn from. */
-	rule: number
 	kernels: readonly FlowKernel[]
 	/** Kinds of matter: 3 in the curated worlds, else 2 or 4. */
 	channels: number
@@ -68,7 +66,7 @@ export function createRng(seed: number): () => number {
 	}
 }
 
-/** A fresh rule number or seed that fits in a URL. */
+/** A fresh seed that fits in a URL. */
 export function randomSeed(): number {
 	return Math.floor(Math.random() * 1_000_000_000)
 }
@@ -80,13 +78,15 @@ function uniform(rng: () => number, min: number, max: number): number {
 /**
  * Three self kernels per channel, then one kernel for each ordered pair of
  * different channels: 9 + 6 = 15 kernels with three kinds of matter, 8 with
- * two, 24 with four. One rule number draws other kernels for each count.
+ * two, 24 with four.
  */
-export function generateWorld(rule: number, channels = CHANNELS): FlowWorld {
+export function randomGenome(
+	channels = CHANNELS,
+	rng: () => number = Math.random,
+): FlowWorld {
 	if (!Number.isInteger(channels) || channels < 2 || channels > MAX_CHANNELS) {
 		throw new Error(`${channels} kinds of matter, from 2 to ${MAX_CHANNELS}`)
 	}
-	const rng = createRng(rule)
 	const links: [number, number][] = []
 	for (let channel = 0; channel < channels; channel++) {
 		for (let copy = 0; copy < 3; copy++) links.push([channel, channel])
@@ -121,7 +121,7 @@ export function generateWorld(rule: number, channels = CHANNELS): FlowWorld {
 	// kept for the rule sheet's rows. It does not change the rule: affinity
 	// is a sum.
 	kernels.sort((a, b) => b.radius - a.radius)
-	return { rule, kernels, channels, theta: 1 }
+	return { kernels, channels, theta: 1 }
 }
 
 /** Cells from the center to the last nonzero weight. */

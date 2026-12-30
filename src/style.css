@@ -388,7 +388,8 @@ body.ui-hidden .world-panel:not(.open) {
 }
 
 .rule-formula,
-.rule-numbers {
+.rule-numbers,
+.rule-code {
 	font:
 		11.5px / 1.45 ui-monospace,
 		"SF Mono",
@@ -418,6 +419,33 @@ body.ui-hidden .world-panel:not(.open) {
 	margin: 0;
 	font-size: 1.15rem;
 	font-weight: 500;
+}
+
+/* The genome's whole code, at the end of the details. */
+.rule-code {
+	margin: 0.4rem 0 0;
+	opacity: 0.45;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+
+.rule-copy {
+	padding: 0;
+	background: none;
+	border: none;
+	color: inherit;
+	font: inherit;
+	font-size: 0.85rem;
+	font-style: italic;
+	text-decoration: underline dotted;
+	text-underline-offset: 0.25em;
+	opacity: 0.65;
+	cursor: pointer;
+}
+
+.rule-copy:hover,
+.rule-copy:focus-visible {
+	opacity: 1;
 }
 
 .rule-perceptions {

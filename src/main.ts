@@ -21,10 +21,11 @@ import { ClassicSimulation } from "./sim/classic"
 import { FlowSimulation, gridSizeForCanvas } from "./sim/flow"
 import {
 	createRng,
-	generateWorld,
+	type FlowWorld,
 	KERNEL_SCALE,
 	randomSeed,
 } from "./sim/genome"
+import { decodeGenome } from "./sim/genomeCode"
 import type { Simulation } from "./sim/simulation"
 import {
 	languageFromHash,
@@ -39,8 +40,8 @@ import {
 	WorldDeck,
 	worldCartel,
 	worldCode,
+	worldFromGenome,
 	worldFromHash,
-	worldFromRule,
 	worldHash,
 } from "./sim/worlds"
 import { createControls } from "./ui/controls"
@@ -194,7 +195,7 @@ async function start(): Promise<void> {
 		world = next
 		loads++
 		if (next.rule.engine === "flow") {
-			flow.setWorld(generateWorld(next.rule.rule, next.rule.channels))
+			flow.setWorld(next.rule.genome)
 			sim = flow
 		} else {
 			classic.setCreature(next.rule.creature)
@@ -306,7 +307,7 @@ async function start(): Promise<void> {
 		// Visitor.
 		// Each tap and each stroke sows the next kind of matter in turn.
 		const { taps, traces } = pointer.frame()
-		const kinds = world?.rule.engine === "flow" ? world.rule.channels : 3
+		const kinds = world?.rule.engine === "flow" ? world.rule.genome.channels : 3
 		for (const tap of taps) {
 			const [x, y] = toCells(tap.x, tap.y)
 			const amount = new Array<number>(kinds).fill(0)
@@ -467,13 +468,54 @@ async function start(): Promise<void> {
 	if (import.meta.env.DEV) {
 		Object.assign(window, {
 			lenia: {
-				/** A rule number (with 2 to 4 kinds of matter) or a curated world id. */
-				load: (next: number | string, nextSeed?: number, channels?: number) => {
+				/** A curated world id, a genome code, or a genome (FlowWorld). */
+				load: (next: string | FlowWorld, nextSeed?: number) => {
 					pendingWorld =
-						typeof next === "number"
-							? worldFromRule(next, channels)
-							: WORLDS.find((entry) => entry.id === next)
+						typeof next !== "string"
+							? worldFromGenome(next)
+							: (WORLDS.find((entry) => entry.id === next) ??
+								worldFromGenome(decodeGenome(next)))
 					pendingSeed = nextSeed
+				},
+				/**
+				 * For optim/'s parity test: the loaded Flow world on its own 64 × 64
+				 * grid, sown from `dumpSeed`, then `count` steps later. Fields are
+				 * base64 rgba32float, row by row.
+				 */
+				dump: async (count: number, dumpSeed = 11) => {
+					if (world?.rule.engine !== "flow") throw new Error("not a Flow world")
+					const kernels = world.rule.genome
+					const probe = new FlowSimulation(gpu)
+					probe.resize(64, 64)
+					probe.setWorld(kernels)
+					probe.seed(createRng(dumpSeed))
+					const read = async () => {
+						const field = await downloadTexture(
+							gpu.device,
+							probe.fieldTexture,
+							64,
+							64,
+						)
+						const bytes = new Uint8Array(
+							field.buffer,
+							field.byteOffset,
+							field.byteLength,
+						)
+						let text = ""
+						for (const byte of bytes) text += String.fromCharCode(byte)
+						return btoa(text)
+					}
+					const field0 = await read()
+					for (let i = 0; i < count; i++) probe.step()
+					const fieldN = await read()
+					probe.dispose()
+					return {
+						world: kernels,
+						seed: dumpSeed,
+						steps: count,
+						field0,
+						fieldN,
+					}
 				},
 				steps: async (count: number) => {
 					for (let i = 0; i < count; i++) sim.step()

@@ -7,9 +7,10 @@ import {
 	COLONY,
 	HYDROGEMINIUM,
 } from "./classicCreatures"
-import { CHANNELS, MAX_CHANNELS, randomSeed } from "./genome"
+import { CHANNELS, type FlowWorld, randomGenome } from "./genome"
+import { decodeGenome, encodeGenome, genomePrint } from "./genomeCode"
 
-/** The deck's card for a random, never-seen rule. */
+/** The deck's card for a random, never-seen genome. */
 const RANDOM = -1
 
 /** A text in every language of src/worlds.json, keyed by language code. */
@@ -19,10 +20,8 @@ export type Localized = Readonly<Record<string, string>>
 interface WorldEntry {
 	id: string
 	engine: string
-	/** Flow rule number. */
-	rule?: number
-	/** Kinds of matter of a Flow rule, 3 when unset. */
-	channels?: number
+	/** Flow genome, as its code (genomeCode.ts). */
+	genome?: string
 	creature?: string
 	name: Localized
 	text: Localized
@@ -34,8 +33,6 @@ interface WorldData {
 	unknown: { name: Localized; text: Localized }
 	/** Name of each model, shown in the label beside the world's name. */
 	modelLabel: { flow: Localized; classic: Localized }
-	/** Word shown before a Flow rule number. */
-	ruleLabel: Localized
 	/** The interface's own words: panel, title, rule sheet. */
 	ui: Record<UiKey, Localized>
 	worlds: WorldEntry[]
@@ -61,7 +58,10 @@ export type UiKey =
 	| "showRule"
 	| "closeRule"
 	| "source"
-	| "ruleNumber"
+	| "genome"
+	| "genomeCode"
+	| "copy"
+	| "copied"
 	| "seed"
 	| "chanCreature"
 	| "kindsOfMatter"
@@ -137,14 +137,12 @@ const CREATURES: Record<string, ClassicCreature> = {
 	catenopteryx: CATENOPTERYX,
 }
 
-/** The rule a world runs: a Flow Lenia rule number, or a classic Lenia creature. */
+/**
+ * The rule a world runs: a Flow Lenia genome (with its code, which names it
+ * in URLs), or a classic Lenia creature.
+ */
 export type WorldRule =
-	| {
-			engine: "flow"
-			rule: number
-			/** Kinds of matter: 2, 3 or 4. One rule number draws other kernels for each. */
-			channels: number
-	  }
+	| { engine: "flow"; genome: FlowWorld; code: string }
 	| { engine: "classic"; creature: ClassicCreature }
 
 /** A world as the visitor meets it. */
@@ -158,21 +156,19 @@ export interface World {
 }
 
 /**
- * The curated worlds, from src/worlds.json. Flow rules were picked from a
- * survey of rules 1 to 40: each stays in motion after 4000 steps, and
- * together they cover distinct looks. Rule 236 (Necklaces) came from a
- * second survey, of rules 41 to 400, for bodies that move; the worlds with 2
- * or 4 kinds of matter, from a third, of rules 1 to 200 with each count.
+ * The curated worlds, from src/worlds.json. Their Flow genomes come from
+ * surveys of the rule numbers the earlier generator drew from (see
+ * AGENTS.md): each stays in motion after 4000 steps.
  */
 export const WORLDS: readonly World[] = DATA.worlds.map((entry): World => {
 	const { id, name, text } = entry
-	if (entry.engine === "flow" && typeof entry.rule === "number") {
-		const channels = entry.channels ?? CHANNELS
+	if (entry.engine === "flow" && typeof entry.genome === "string") {
+		const genome = decodeGenome(entry.genome)
 		return {
 			id,
 			name,
 			text,
-			rule: { engine: "flow", rule: entry.rule, channels },
+			rule: { engine: "flow", genome, code: entry.genome },
 		}
 	}
 	const creature =
@@ -183,35 +179,37 @@ export const WORLDS: readonly World[] = DATA.worlds.map((entry): World => {
 	return { id, name, text, rule: { engine: "classic", creature } }
 })
 
-/** The curated world with this Flow rule and kinds of matter, or an unnamed one. */
-export function worldFromRule(rule: number, channels = CHANNELS): World {
+/**
+ * The curated world with this genome, or an unnamed one. The genome is
+ * rounded onto its code's grid first, so the world runs what its URL names.
+ */
+export function worldFromGenome(genome: FlowWorld): World {
+	const code = encodeGenome(genome)
 	return (
 		WORLDS.find(
-			(world) =>
-				world.rule.engine === "flow" &&
-				world.rule.rule === rule &&
-				world.rule.channels === channels,
+			(world) => world.rule.engine === "flow" && world.rule.code === code,
 		) ?? {
 			...DATA.unknown,
-			rule: { engine: "flow", rule, channels },
+			rule: { engine: "flow", genome: decodeGenome(code), code },
 		}
 	)
 }
 
 /**
- * A never-seen Flow rule. One time in three it has 4 kinds of matter (livelier
+ * A never-seen Flow genome. One time in three it has 4 kinds of matter (livelier
  * on average than the curated 3-kind worlds), one in six 2 (calmer), else 3.
  */
 export function randomWorld(): World {
 	const draw = Math.random()
 	const channels = draw < 1 / 3 ? 4 : draw < 1 / 2 ? 2 : CHANNELS
-	return worldFromRule(randomSeed(), channels)
+	return worldFromGenome(randomGenome(channels))
 }
 
 /**
- * The line under a world's name, as on a museum label: its model, its rule
- * and its seed ("Flow Lenia, règle n° 236, graine 11"), with its kinds of
- * matter when there are not three ("Flow Lenia, 4 matières, règle n° 103…").
+ * The line under a world's name, as on a museum label: its model, its
+ * genome's print and its seed ("Flow Lenia, génome 144618, graine 11"), with
+ * its kinds of matter when there are not three ("Flow Lenia, 4 matières,
+ * génome ccfffc…").
  * A classic world is named after its creature, so the line credits Bert Chan
  * instead.
  */
@@ -222,55 +220,57 @@ export function worldCartel(
 ): string {
 	const model = localize(DATA.modelLabel[world.rule.engine], language)
 	const rule =
-		world.rule.engine === "flow"
-			? `${kindsOf(world, language)}${uiText("ruleNumber", language)} ${world.rule.rule}`
-			: uiText("chanCreature", language)
+		world.rule.engine === "classic"
+			? uiText("chanCreature", language)
+			: genomeLabel(world, language)
 	return `${model}, ${rule}, ${uiText("seed", language)} ${seed}`
 }
 
-/** "4 matières, " for a Flow world without three kinds of matter, else nothing. */
-function kindsOf(world: World, language: string): string {
-	if (world.rule.engine !== "flow" || world.rule.channels === CHANNELS)
-		return ""
-	const kinds = uiText("kindsOfMatter", language)
-	return `${kinds.replace("{n}", String(world.rule.channels))}, `
+/** "4 matières, génome ccfffc": kinds of matter when not three, then the print. */
+function genomeLabel(world: World, language: string): string {
+	if (world.rule.engine !== "flow") return ""
+	const channels = world.rule.genome.channels
+	const kinds =
+		channels === CHANNELS
+			? ""
+			: `${uiText("kindsOfMatter", language).replace("{n}", String(channels))}, `
+	return `${kinds}${uiText("genome", language)} ${genomePrint(world.rule.code)}`
 }
 
-/** Model and rule, for the console (« Flow Lenia · règle 16 »). */
+/** Model and rule, for the console (« Flow Lenia · génome 841701 »). */
 export function worldCode(world: World, language: string): string {
 	const model = localize(DATA.modelLabel[world.rule.engine], language)
 	const rule =
-		world.rule.engine === "flow"
-			? `${kindsOf(world, language)}${localize(DATA.ruleLabel, language)} ${world.rule.rule}`
-			: world.rule.creature.species
+		world.rule.engine === "classic"
+			? world.rule.creature.species
+			: genomeLabel(world, language)
 	return `${model} · ${rule}`
 }
 
 /**
  * URL hash for a world started from `seed`: `world=<id>` when curated, else
- * `rule=<n>` (and `matter=<n>` without three kinds of matter), then `seed=<n>`.
+ * `genome=<code>`, then `seed=<n>`.
  */
 export function worldHash(world: World, seed: number): string {
 	const rule = world.id
 		? `world=${world.id}`
 		: world.rule.engine === "flow"
-			? `rule=${world.rule.rule}${world.rule.channels === CHANNELS ? "" : `&matter=${world.rule.channels}`}`
+			? `genome=${world.rule.code}`
 			: ""
 	return `#${rule}&seed=${seed}`
 }
 
-/** The world a URL hash names (`world=<id>`, or `rule=<n>` and maybe `matter=<n>`), if any. */
+/** The world a URL hash names (`world=<id>` or `genome=<code>`), if any. */
 export function worldFromHash(hash: string): World | undefined {
 	const named = hashParam(hash, "world")
 	if (named) return WORLDS.find((world) => world.id === named)
-	const rule = integer(hashParam(hash, "rule"))
-	if (rule === undefined) return undefined
-	const kinds = integer(hashParam(hash, "matter"))
-	const channels =
-		kinds !== undefined && kinds >= 2 && kinds <= MAX_CHANNELS
-			? kinds
-			: CHANNELS
-	return worldFromRule(rule, channels)
+	const code = hashParam(hash, "genome")
+	if (!code) return undefined
+	try {
+		return worldFromGenome(decodeGenome(code))
+	} catch {
+		return undefined
+	}
 }
 
 /** The seed a URL hash gives for the starting matter (`seed=<n>`), if any. */
@@ -278,10 +278,10 @@ export function seedFromHash(hash: string): number | undefined {
 	return integer(hashParam(hash, "seed"))
 }
 
-/** Largest rule or seed: the PRNG keeps 32 bits, so a bigger one would be another's. */
+/** Largest seed: the PRNG keeps 32 bits, so a bigger one would be another's. */
 const MAX_NUMBER = 0xffffffff
 
-/** A rule or seed from the URL; ignored when it is not one. */
+/** A seed from the URL; ignored when it is not one. */
 function integer(text: string | undefined): number | undefined {
 	if (!text || !/^\d{1,10}$/.test(text)) return undefined
 	const value = Number.parseInt(text, 10)
@@ -291,7 +291,7 @@ function integer(text: string | undefined): number | undefined {
 /** True when both name the same rule. */
 export function sameWorld(a: World, b: World): boolean {
 	if (a.rule.engine === "flow" && b.rule.engine === "flow") {
-		return a.rule.rule === b.rule.rule && a.rule.channels === b.rule.channels
+		return a.rule.code === b.rule.code
 	}
 	return (
 		a.rule.engine === "classic" &&
@@ -329,6 +329,6 @@ export class WorldDeck {
 		this.last = index
 		this.dealt++
 		if (index === RANDOM) return randomWorld()
-		return WORLDS[index] ?? worldFromRule(1)
+		return WORLDS[index] ?? randomWorld()
 	}
 }

@@ -131,8 +131,8 @@ There is no stir any more: it moved matter without showing it.
 
 - The curated list, with names and texts in every language, is data:
   [src/worlds.json](src/worlds.json) (`languages`: the first is the fallback).
-  Each entry points to its rule: a Flow `rule` number (with `channels`, its
-  kinds of matter, when not 3: Pollen and Caravans have 4, Strangers 2), or a classic `creature`
+  Each entry points to its rule: a Flow `genome` code (see below; Pollen and
+  Caravans have 4 kinds of matter, Strangers 2), or a classic `creature`
   id registered in `CREATURES` ([src/sim/worlds.ts](src/sim/worlds.ts)). The
   interface's own words (settings, world panel, rule details) are there too, under `ui`
   (`uiText`); add a key to `UiKey` with each new one. Texts
@@ -145,32 +145,46 @@ There is no stir any more: it moved matter without showing it.
   palette shows it differently): they write `[matière 2]` / `[matter 2]`, which
   `appendMatterText` ([src/ui/matter.ts](src/ui/matter.ts)) shows after a dot,
   in that matter's palette color; the rule details name it the same way. Rewrite it if a world's rule changes.
-- Two numbers make a world: the **rule** (what the matter does) and the
-  **seed** (the matter it starts from). A Flow rule is one integer:
-  `generateWorld` ([src/sim/genome.ts](src/sim/genome.ts)) draws 15 kernels
-  from it with a mulberry32 PRNG, in the parameter ranges of the Flow Lenia
-  paper (`generateWorld(rule, channels)`: three self kernels per kind of
-  matter, one per ordered pair, so 8 with 2 kinds and 24 with 4, the most
-  `MAX_FLOW_KERNELS` allows; with 3 kinds a rule draws what it always drew). Changing the draw order or the ranges changes every rule, and the
-  curated list would then need a new survey.
+- Two things make a world: the **rule** (what the matter does) and the
+  **seed** (the matter it starts from). A Flow rule is its **genome**, every
+  kernel's numbers in the clear (`FlowWorld`,
+  [src/sim/genome.ts](src/sim/genome.ts)), written as a **code**
+  ([src/sim/genomeCode.ts](src/sim/genomeCode.ts)): a version byte, then
+  every number on 16 bits over a fixed range, in base64url (~300, ~550 and
+  ~870 characters with 2, 3 and 4 kinds of matter). Code and genome map one
+  to one: a genome is rounded onto the code's grid before it runs
+  (`worldFromGenome`), so a world runs exactly what its code says. The
+  cartel shows a 6-character print of the code (`genomePrint`, FNV-1a: a
+  label, never a key). The future optimizer (optim/) will read and write the
+  same code; change both together, and a new layout needs a new version.
+  `randomGenome(channels)` draws one in the parameter ranges of the Flow
+  Lenia paper: three self kernels per kind of matter, one per ordered pair,
+  so 8 with 2 kinds, 15 with 3 and 24 with 4, the most `MAX_FLOW_KERNELS`
+  allows. There are no rule numbers any more: until December 2026 a Flow
+  rule was an integer that seeded that draw (mulberry32); the curated
+  genomes are those draws, rounded onto the code, and the surveys below
+  still name them by their old numbers.
 - The seed only places the initial matter (`Simulation.seed(rng)`;
   [src/sim/seed.ts](src/sim/seed.ts) for Flow, the creature's place and
   facing for classic). It is drawn at random on each load unless the URL gives
   one. The same seed gives the same start, not the same history: frame
   timing, the visitor and GPU rounding make runs drift apart.
-- The URL: `#world=<id>` (curated) or `#rule=<n>` (random rule, with
-  `&matter=<n>` when it has 2 or 4 kinds of matter), then `&seed=<n>`, then
+- The URL: `#world=<id>` (curated) or `#genome=<code>`, then `&seed=<n>`, then
   `&colors=<palette>` (kebab case: `hot-spring`) and `&cells=<n>` (70000,
   120000 or 170000) when they are not the default (`settingsHash`,
   [src/params.ts](src/params.ts)), then `&lang=<code>` if the URL asked for one.
   A link pasted in an open tab applies its colors and definition too. Keys are English
   whatever the language shown, and so are world ids (the English name).
 - `WorldDeck` ([src/sim/worlds.ts](src/sim/worlds.ts)) deals the worlds (`N`, the
-  button) in shuffled rounds: the curated worlds plus one random rule, never
-  the first world of a visit. `randomWorld` gives that rule 4 kinds of matter
+  button) in shuffled rounds: the curated worlds plus one random genome, never
+  the first world of a visit. `randomWorld` gives that genome 4 kinds of matter
   one time in three, 2 one in six, else 3.
 - Curated rules were surveyed with one start each; with seeds 11, 22 and 33
   every curated world still moved after 4000 steps, a few of them slowly.
+  Checked again once rounded onto genome codes (~116 000 cells, share of
+  matter that moves in 100 steps after 4000): 3 to 8 % for Constellations,
+  the slowest, 5 to 11 % for Swarm, 25 to 39 % for Necklaces, Pollen and
+  Caravans, 52 to 57 % for Strangers.
 - A second survey (rules 41 to 400, seed 11) measured how far bodies travel:
   rules 1 to 40 mostly ripple in place, and no rule had true gliders (median
   speed at most ~0.01 cells per step; a glider would make 0.1 to 0.5).
@@ -180,8 +194,8 @@ There is no stir any more: it moved matter without showing it.
 ## World panel and rule details
 
 One panel ([src/ui/overlay.ts](src/ui/overlay.ts)), bottom left: the world's
-name, a line under it as on a museum label (`worldCartel`: "Flow Lenia, règle n° 236,
-graine 11", or "Flow Lenia, 4 matières, règle n° 103, graine 33", updated when the world is sown again), and its text, always
+name, a line under it as on a museum label (`worldCartel`: "Flow Lenia, génome 144618,
+graine 11", or "Flow Lenia, 4 matières, génome ccfffc, graine 33", updated when the world is sown again), and its text, always
 shown. The panel shows while the mouse moves and for 5 s after (`IDLE_MS`),
 while the mouse rests on it (`:hover`, to read), and while the details are
 open; nothing else times it. A link at the panel's foot, under the settings ("Comment ça
@@ -193,7 +207,8 @@ moment, they:" perceive, judge, choose their way, move; classic: perceives,
 judges, grows or fades), each with a sentence and its formula, then each
 kernel in a sentence ("matter 2 seeks a density of 0.14 of matter 1, within
 12 cells"; "of itself" when it looks at its own kind; its other numbers
-small) beside a drawing of its rings; the
+small) beside a drawing of its rings, then, for a Flow world, the
+genome's whole code, small, with a "copier" button; the
 words are `ui` keys in worlds.json. The panel then widens and stays until
 closed. The visitor's word
 for a kernel is **perception** (in the texts too): it looks at one kind of
@@ -256,15 +271,16 @@ status line, or delete the file, when one gets built.
 
 ## Dev hooks
 
-In dev only, `window.lenia` exposes `load(rule | id, seed?, channels?)` (a rule
-number or a curated world id, an optional seed, and 2 to 4 kinds of matter
-for a rule), `steps(n)`, `field()` (the field read back, RGBA floats) and
+In dev only, `window.lenia` exposes `load(id | code | genome, seed?)` (a
+curated world id, a genome code or a `FlowWorld`, and an optional seed), `steps(n)`, `field()` (the field read back, RGBA floats) and
 `mass()` (both return a promise: GPU readback is asynchronous),
 `timings()` (GPU ms per compute pass since the last call, from timestamp
 queries; the first call starts timing; render-pass timestamps are wrong
 under Metal, ignore them), `grid`, `preview(look)` (show another
 `Ambiance`, for tuning), `season(i)` (jump to a season), `cycle`, `params`,
 `gpu` and `sim` (the active engine), for scripted surveys of worlds.
+`dump(steps, seed?)` runs the loaded Flow world on its own 64 × 64 grid and returns its first and
+last fields (base64 rgba32float), for the optimizer's parity test.
 
 ## Survey of 2 and 4 kinds of matter
 

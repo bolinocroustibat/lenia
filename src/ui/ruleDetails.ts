@@ -1,6 +1,6 @@
 import { kernelRadius, kernelWeights } from "../sim/classicCreatures"
 import { FLOW_DT } from "../sim/flow"
-import { generateWorld } from "../sim/genome"
+import type { FlowWorld } from "../sim/genome"
 import { type UiKey, uiText, type World } from "../sim/worlds"
 import { appendMatterText, matterSpan } from "./matter"
 
@@ -82,10 +82,9 @@ const FLOW_INTROS: Record<number, UiKey> = {
 	4: "flowIntro4",
 }
 
-function flowDetails(rule: number, channels: number): Details {
-	const world = generateWorld(rule, channels)
+function flowDetails(world: FlowWorld): Details {
 	return {
-		intro: FLOW_INTROS[channels] ?? "flowIntro",
+		intro: FLOW_INTROS[world.channels] ?? "flowIntro",
 		steps: FLOW_STEPS,
 		globals: `θ = ${world.theta} · dt = ${FLOW_DT}`,
 		sentence: "flowSeeks",
@@ -205,7 +204,7 @@ function element<K extends keyof HTMLElementTagNameMap>(
 export function ruleDetails(world: World, language: string): HTMLElement {
 	const details =
 		world.rule.engine === "flow"
-			? flowDetails(world.rule.rule, world.rule.channels)
+			? flowDetails(world.rule.genome)
 			: classicDetails(world)
 	const root = element("div", "rule-details")
 
@@ -262,5 +261,25 @@ export function ruleDetails(world: World, language: string): HTMLElement {
 		list.append(item)
 	}
 	root.append(list)
+	if (world.rule.engine === "flow")
+		root.append(genomeCode(world.rule.code, language))
 	return root
+}
+
+/** The genome's whole code, small, with a button that copies it. */
+function genomeCode(code: string, language: string): HTMLElement {
+	const section = element("div", "rule-genome")
+	const heading = element("div", "rule-perceptions-heading")
+	const copy = element("button", "rule-copy", uiText("copy", language))
+	copy.addEventListener("click", () => {
+		navigator.clipboard.writeText(code).then(() => {
+			copy.textContent = uiText("copied", language)
+			window.setTimeout(() => {
+				copy.textContent = uiText("copy", language)
+			}, 1200)
+		})
+	})
+	heading.append(element("h3", "", uiText("genomeCode", language)), copy)
+	section.append(heading, element("p", "rule-code", code))
+	return section
 }
