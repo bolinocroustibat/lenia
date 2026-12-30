@@ -2,6 +2,19 @@ import { kernelRadius, kernelWeights } from "../sim/classicCreatures"
 import { FLOW_DT } from "../sim/flow"
 import type { FlowWorld } from "../sim/genome"
 import { type UiKey, uiText, type World } from "../sim/worlds"
+import {
+	BREAK,
+	dt,
+	fn,
+	formula,
+	frac,
+	paren,
+	row,
+	sub,
+	sum,
+	sup,
+	upright,
+} from "./math"
 import { appendMatterText, matterSpan } from "./matter"
 
 /**
@@ -11,7 +24,8 @@ import { appendMatterText, matterSpan } from "./matter"
 interface Step {
 	title: UiKey
 	text: UiKey
-	formula: string
+	/** Built when the details open (MathML, see math.ts). */
+	formula: () => MathMLElement[]
 }
 
 /** One perception: what it looks at, what it acts on, and its rings. */
@@ -42,36 +56,145 @@ const FLOW_STEPS: readonly Step[] = [
 	{
 		title: "flowPerceive",
 		text: "perceiveText",
-		formula: "K(D) = Σ_i b_i exp(−(D − a_i)² / w_i),  D = distance / R",
+		formula: () =>
+			formula(
+				"K",
+				paren("D"),
+				"=",
+				sum("i"),
+				sub("b", "i"),
+				fn("exp"),
+				paren(
+					"−",
+					frac(sup(paren("D", "−", sub("a", "i")), "2"), sub("w", "i")),
+				),
+				BREAK,
+				"D",
+				"=",
+				frac("distance", "R"),
+			),
 	},
 	{
 		title: "flowJudge",
 		text: "flowJudgeText",
-		formula: "U = Σ_k h_k · G(K_k ∗ A),  G(u) = 2 exp(−(u − μ)² / 2σ²) − 1",
+		formula: () =>
+			formula(
+				"U",
+				"=",
+				sum("k"),
+				sub("h", "k"),
+				"G",
+				paren(sub("K", "k"), "∗", "A"),
+				BREAK,
+				"G",
+				paren("u"),
+				"=",
+				"2",
+				fn("exp"),
+				paren(
+					"−",
+					frac(sup(paren("u", "−", "μ"), "2"), row("2", sup("σ", "2"))),
+				),
+				"−",
+				"1",
+			),
 	},
 	{
 		title: "flowSteer",
 		text: "flowSteerText",
-		formula: "F = (1 − α) ∇U − α ∇ΣA,  α = (A / θ)²",
+		formula: () =>
+			formula(
+				"F",
+				"=",
+				paren("1", "−", "α"),
+				"∇",
+				"U",
+				"−",
+				"α",
+				"∇",
+				upright("Σ"),
+				"A",
+				BREAK,
+				"α",
+				"=",
+				sup(paren(frac("A", "θ")), "2"),
+			),
 	},
-	{ title: "flowMove", text: "flowMoveText", formula: "A(x + dt · F) ← A(x)" },
+	{
+		title: "flowMove",
+		text: "flowMoveText",
+		formula: () =>
+			formula("A", paren("x", "+", dt(), "F"), "←", "A", paren("x")),
+	},
 ]
 
 const CLASSIC_STEPS: readonly Step[] = [
 	{
 		title: "classicPerceive",
 		text: "perceiveText",
-		formula: "K(D) = β_i (4f(1 − f))⁴,  i + f = B · distance / R",
+		formula: () =>
+			formula(
+				"K",
+				paren("D"),
+				"=",
+				sub("β", "i"),
+				sup(paren("4", "f", paren("1", "−", "f")), "4"),
+				BREAK,
+				"i",
+				"+",
+				"f",
+				"=",
+				"B",
+				"·",
+				frac("distance", "R"),
+			),
 	},
 	{
 		title: "classicJudge",
 		text: "classicJudgeText",
-		formula: "G(u) = 2 max(0, 1 − (u − μ)² / 9σ²)⁴ − 1",
+		formula: () =>
+			formula(
+				"G",
+				paren("u"),
+				"=",
+				"2",
+				fn("max"),
+				sup(
+					paren(
+						"0",
+						",",
+						"1",
+						"−",
+						frac(sup(paren("u", "−", "μ"), "2"), row("9", sup("σ", "2"))),
+					),
+					"4",
+				),
+				"−",
+				"1",
+			),
 	},
 	{
 		title: "classicGrow",
 		text: "classicGrowText",
-		formula: "A ← clip(A + dt · Σ_k w_k G(K_k ∗ A), 0, 1)",
+		formula: () =>
+			formula(
+				"A",
+				"←",
+				fn("clip"),
+				paren(
+					"A",
+					"+",
+					dt(),
+					sum("k"),
+					sub("w", "k"),
+					"G",
+					paren(sub("K", "k"), "∗", "A"),
+					",",
+					"0",
+					",",
+					"1",
+				),
+			),
 	},
 ]
 
@@ -215,10 +338,12 @@ export function ruleDetails(world: World, language: string): HTMLElement {
 	const steps = element("ol", "rule-steps")
 	for (const step of details.steps) {
 		const item = element("li", "rule-step")
+		const formula = element("p", "rule-formula")
+		formula.append(...step.formula())
 		item.append(
 			element("strong", "rule-step-title", uiText(step.title, language)),
 			element("p", "rule-step-text", uiText(step.text, language)),
-			element("p", "rule-formula", step.formula),
+			formula,
 		)
 		steps.append(item)
 	}

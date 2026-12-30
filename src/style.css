@@ -387,7 +387,6 @@ body.ui-hidden .world-panel:not(.open) {
 	text-wrap: pretty;
 }
 
-.rule-formula,
 .rule-numbers,
 .rule-code {
 	font:
@@ -398,9 +397,20 @@ body.ui-hidden .world-panel:not(.open) {
 	letter-spacing: 0;
 }
 
+/* The step's formula, in MathML (math.ts), set in the system's math font. */
 .rule-formula {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.15rem 1.5em;
 	margin: 0;
-	opacity: 0.7;
+	font-size: 15px;
+	line-height: 1.6;
+	opacity: 0.8;
+}
+
+.rule-formula math {
+	font-family: math, "STIX Two Math", "Cambria Math", serif;
 }
 
 .rule-numbers {

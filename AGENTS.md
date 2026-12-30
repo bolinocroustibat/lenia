@@ -213,8 +213,10 @@ words are `ui` keys in worlds.json. The panel then widens and stays until
 closed. The visitor's word
 for a kernel is **perception** (in the texts too): it looks at one kind of
 matter in rings around each point and acts on one kind. The equations are
-written by hand: rewrite them, and their sentences, if a shader's formula
-changes.
+written by hand, in MathML built with [src/ui/math.ts](src/ui/math.ts) (set
+in the system's math font: STIX Two Math on Apple systems, Cambria Math on
+Windows; each part of a formula wraps on its own line when the panel is
+narrow): rewrite them, and their sentences, if a shader's formula changes.
 
 ## Rendering
 
