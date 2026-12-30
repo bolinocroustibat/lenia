@@ -1,3 +1,4 @@
+import { Music } from "./audio/music"
 import { Cycle } from "./cycles"
 import {
 	type Gpu,
@@ -46,6 +47,7 @@ import { createControls } from "./ui/controls"
 import { Overlay } from "./ui/overlay"
 import { PointerInput } from "./ui/pointer"
 import { ruleDetails } from "./ui/ruleDetails"
+import { soundToggle } from "./ui/sound"
 import { versionLink } from "./ui/version"
 
 /** A drag moves matter by this share of the pointer's own motion. */
@@ -111,6 +113,7 @@ async function start(): Promise<void> {
 	const language = askedLanguage ?? pickLanguage(navigator.languages)
 	document.documentElement.lang = language
 	const params = createArtParams()
+	const music = new Music()
 	const flow = new FlowSimulation(gpu)
 	const classic = new ClassicSimulation(gpu)
 	/** The engine of the loaded world. */
@@ -172,7 +175,10 @@ async function start(): Promise<void> {
 		uiText("showRule", language),
 		uiText("closeRule", language),
 		controls.element,
-		versionLink(uiText("source", language)),
+		footEnd(
+			soundToggle(params, language, (on) => music.set(on)),
+			versionLink(uiText("source", language)),
+		),
 	)
 
 	/** Load a world: its rule, then fresh matter from `nextSeed`. */
@@ -492,6 +498,7 @@ async function start(): Promise<void> {
 			overlay.dispose()
 			flow.dispose()
 			classic.dispose()
+			music.dispose()
 			renderer.dispose()
 			disposed = true
 			gpu.device.destroy()
@@ -501,3 +508,11 @@ async function start(): Promise<void> {
 }
 
 start()
+
+/** The right of the panel's foot: the music's switch, then the version. */
+function footEnd(...parts: HTMLElement[]): HTMLElement {
+	const end = document.createElement("span")
+	end.className = "world-foot-end"
+	end.append(...parts)
+	return end
+}

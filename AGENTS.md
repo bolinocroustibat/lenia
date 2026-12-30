@@ -203,10 +203,23 @@ halo of matter 2, a nucleus of matter 3; `favicon.ico`,
 a band with the title). They were rendered once in a headless browser, with
 no script kept: redo them if the palette or the worlds change.
 
-The panel's foot ends with the version ([src/ui/version.ts](src/ui/version.ts)): `git
+The panel's foot ends with the speaker, then the version ([src/ui/version.ts](src/ui/version.ts)): `git
 describe --tags` at build time (`__VERSION__`, defined in `vite.config.ts`), "v0.5.0" on a tag, else
 only the commit ("00711cd"), linked to the GitHub repository. CI checks out with
 `fetch-depth: 0` for the tags; without git the link shows "Code source".
+
+## Music
+
+One track, looped for every world: "Dark Ambient Drone" by Tsorthan Grove
+(CC BY 4.0, https://opengameart.org/content/dark-ambient-drone), in
+`public/audio/dark-ambient-drone.m4a`: AAC at 96 kbit/s, made with
+`afconvert` from the author's 24-bit FLAC loop (32 MB, not kept here). The
+file records the encoder delay, and Chrome decodes it to the loop's exact
+length (14 745 577 samples), so Web Audio loops it without a seam
+([src/audio/music.ts](src/audio/music.ts), 2.5 s fades). It is off until the
+visitor taps the speaker at the panel's foot ([src/ui/sound.ts](src/ui/sound.ts)):
+browsers start sound only after a gesture. The credit shows beside the
+speaker while the music plays; CC BY asks for it, keep it.
 
 ## Seasons
 

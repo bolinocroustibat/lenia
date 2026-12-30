@@ -22,6 +22,12 @@
 		"agar": { "fr": "Gélose", "en": "Agar" },
 		"saltMarsh": { "fr": "Marais salant", "en": "Salt marsh" },
 		"definition": { "fr": "Définition", "en": "Definition" },
+		"soundOff": { "fr": "Couper la musique", "en": "Turn the music off" },
+		"soundOn": { "fr": "Mettre la musique", "en": "Turn the music on" },
+		"soundCredit": {
+			"fr": "Dark Ambient Drone, Tsorthan Grove, CC BY 4.0",
+			"en": "Dark Ambient Drone, Tsorthan Grove, CC BY 4.0"
+		},
 		"low": { "fr": "Basse", "en": "Low" },
 		"medium": { "fr": "Moyenne", "en": "Medium" },
 		"high": { "fr": "Haute", "en": "High" },

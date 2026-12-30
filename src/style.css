@@ -241,6 +241,37 @@ body.ui-hidden .world-panel:not(.open) {
 	gap: 1rem;
 }
 
+/* The foot's right end: the music's switch, its credit while it plays, the version. */
+.world-foot-end {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+}
+
+.world-sound {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+}
+
+.world-sound-toggle {
+	display: inline-flex;
+	padding: 0.1rem;
+	background: none;
+	border: none;
+	color: inherit;
+	cursor: pointer;
+	opacity: 0.8;
+}
+
+.world-sound-toggle:hover,
+.world-sound-toggle:focus-visible,
+.world-sound-toggle[aria-pressed="true"] {
+	opacity: 1;
+}
+
+/* The music's credit (CC BY), as quiet as the version. */
+.world-credit,
 /* The version, a quiet link to this build's source code. */
 .world-version {
 	color: inherit;
@@ -251,11 +282,20 @@ body.ui-hidden .world-panel:not(.open) {
 	opacity: 0.4;
 }
 
+.world-credit:hover,
+.world-credit:focus-visible,
 .world-version:hover,
 .world-version:focus-visible {
 	opacity: 0.85;
 	text-decoration: underline dotted;
 	text-underline-offset: 0.25em;
+}
+
+/* Smaller than the version: a credit, not a control. */
+.world-credit {
+	font-size: 0.65rem;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
 }
 
 /* The link that opens the rule's details, and folds them again. */

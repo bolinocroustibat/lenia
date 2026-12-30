@@ -29,7 +29,7 @@ export interface ControlActions {
 const SVG = "http://www.w3.org/2000/svg"
 
 /** A small line icon: `path` drawn in the text's color, on a 16 × 16 grid. */
-function icon(path: string, size: number): SVGSVGElement {
+export function icon(path: string, size: number): SVGSVGElement {
 	const svg = document.createElementNS(SVG, "svg")
 	svg.setAttribute("width", String(size))
 	svg.setAttribute("height", String(size))

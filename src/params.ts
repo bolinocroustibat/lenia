@@ -4,9 +4,11 @@ export interface ArtParams {
 	cells: number
 	/** Name of the palette (render/palettes.ts). */
 	palette: string
+	/** The ambient music (off until the visitor turns it on: browsers wait for a gesture). */
+	sound: boolean
 	paused: boolean
 }
 
 export function createArtParams(): ArtParams {
-	return { cells: 120_000, palette: "lagoon", paused: false }
+	return { cells: 120_000, palette: "lagoon", sound: false, paused: false }
 }
