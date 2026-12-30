@@ -130,8 +130,7 @@ when a world loads, and the renderer never knows which one runs.
   model, at the top of the rule's details (`flowIntro`, `classicIntro`). Texts never name the matter by a color (each
   palette shows it differently): they write `[matière 2]` / `[matter 2]`, which
   `appendMatterText` ([src/ui/matter.ts](src/ui/matter.ts)) shows after a dot,
-  in that matter's palette color; the rule details name it the same way. It stays on screen long enough to be read,
-  then folds away (`I` shows it again). Rewrite it if a world's rule changes.
+  in that matter's palette color; the rule details name it the same way. Rewrite it if a world's rule changes.
 - Two numbers make a world: the **rule** (what the matter does) and the
   **seed** (the matter it starts from). A Flow rule is one integer:
   `generateWorld` ([src/sim/genome.ts](src/sim/genome.ts)) draws 15 kernels
@@ -164,8 +163,10 @@ when a world loads, and the renderer never knows which one runs.
 
 One panel ([src/ui/overlay.ts](src/ui/overlay.ts)), bottom left: the world's
 name, a line under it as on a museum label (`worldCartel`: "Flow Lenia, règle n° 236,
-graine 11", or "Flow Lenia, 4 matières, règle n° 103, graine 33", updated when the world is sown again), and its text; the text
-folds once read. A link at the panel's foot, under the settings ("Comment ça
+graine 11", or "Flow Lenia, 4 matières, règle n° 103, graine 33", updated when the world is sown again), and its text, always
+shown. The panel shows while the mouse moves and for 5 s after (`IDLE_MS`),
+while the mouse rests on it (`:hover`, to read), and while the details are
+open; nothing else times it. A link at the panel's foot, under the settings ("Comment ça
 marche" / "How it works", the `showRule` word; the panel's bottom anchors it,
 so it never moves), or `P`, unfolds between the text and the settings, with a short animation, the rule's details
 ([src/ui/ruleDetails.ts](src/ui/ruleDetails.ts)): what the model does, then

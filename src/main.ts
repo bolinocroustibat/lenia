@@ -403,8 +403,6 @@ async function start(): Promise<void> {
 		} else if (key === "g") {
 			// Same world, other starting matter.
 			if (world) pendingWorld = world
-		} else if (key === "i") {
-			if (world) showWorldTitle(world)
 		} else if (key === "p") {
 			overlay.toggleDetails()
 		} else if (key === "h") {

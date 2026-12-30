@@ -1,11 +1,7 @@
 import { appendMatterText } from "./matter"
 
 /** Hide the cursor and the panel after this long without the mouse moving. */
-const IDLE_MS = 3000
-/** The name and text stay this long, plus the time to read the text… */
-const TITLE_MS = 5000
-/** …at about 17 characters a second (a slow, unhurried reading). */
-const MS_PER_CHARACTER = 60
+const IDLE_MS = 5000
 
 /** A small chevron, pointing down; CSS turns it up while the details are open. */
 function chevron(): SVGSVGElement {
@@ -36,12 +32,13 @@ export interface WorldPanel {
 
 /**
  * The quiet layer over the canvas: the world panel and the idle state.
- * The panel holds the world's name, its text (shown long enough to be read,
- * then folded away), the settings at its foot, and the rule's details,
+ * The panel holds the world's name, its text, the settings at its foot,
+ * and the rule's details,
  * opened from the "How it works" link or with P. The link ends the foot,
  * which the panel's bottom anchors: it stays put as the details open above
- * it and the panel grows. It shows while the mouse moves, while
- * the text is read and while the details are open; the cursor hides with it.
+ * it and the panel grows. It shows while the mouse moves (and for IDLE_MS
+ * after), while the mouse rests on it, to read, and while the details are
+ * open; the cursor hides with it.
  */
 export class Overlay {
 	private readonly panel: HTMLDivElement
@@ -52,7 +49,6 @@ export class Overlay {
 	private shown: WorldPanel | undefined
 	private open = false
 	private idleTimer = 0
-	private readTimer = 0
 	private hidden = false
 	private readonly abort = new AbortController()
 
@@ -92,18 +88,11 @@ export class Overlay {
 		this.wake()
 	}
 
-	/** Show a world, its text long enough to be read. */
+	/** Show a world: the panel appears, as if the mouse had moved. */
 	show(world: WorldPanel): void {
 		this.shown = world
 		this.render()
-		this.panel.classList.add("reading")
-		window.clearTimeout(this.readTimer)
-		this.readTimer = window.setTimeout(
-			() => {
-				this.panel.classList.remove("reading")
-			},
-			TITLE_MS + world.text.length * MS_PER_CHARACTER,
-		)
+		this.wake()
 	}
 
 	/** Show a new cartel line (the same world, sown again), the rest kept. */
@@ -130,7 +119,6 @@ export class Overlay {
 	dispose(): void {
 		this.abort.abort()
 		window.clearTimeout(this.idleTimer)
-		window.clearTimeout(this.readTimer)
 		this.panel.remove()
 		document.body.classList.remove("idle", "ui-hidden")
 	}

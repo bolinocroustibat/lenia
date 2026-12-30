@@ -33,8 +33,8 @@ body.idle canvas {
 }
 
 /* The world panel: name, label and text, then the settings at its foot. It
-   shows while the mouse moves, while the text is read (then the text folds
-   away) and while the rule's details are open (the label, or P). */
+   shows while the mouse moves (and 5 s after), while the mouse rests on it,
+   to read, and while the rule's details are open (the link, or P). */
 .world-panel {
 	position: fixed;
 	left: 2rem;
@@ -59,15 +59,15 @@ body.idle canvas {
 	opacity: 0;
 	transform: translateY(6px);
 	transition:
-		opacity 1.2s ease,
-		transform 1.2s ease,
+		opacity 0.6s ease,
+		transform 0.6s ease,
 		width 0.45s ease;
 	pointer-events: none;
 	z-index: 2;
 }
 
 body:not(.idle) .world-panel,
-.world-panel.reading,
+.world-panel:hover,
 .world-panel.open,
 .world-panel:focus-within {
 	opacity: 1;
@@ -210,11 +210,6 @@ body.ui-hidden .world-panel:not(.open) {
 
 .world-text p {
 	margin: 0 0 0.45rem;
-}
-
-/* Once read, the text folds away, leaving the name and the settings. */
-.world-panel:not(.reading):not(.open) .world-text {
-	display: none;
 }
 
 /* A matter's name in the texts, after a dot of its color. */
