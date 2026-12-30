@@ -1,4 +1,4 @@
-import type { ArtParams } from "../params"
+import { type ArtParams, CELL_CHOICES } from "../params"
 import { PALETTES } from "../render/palettes"
 import { type UiKey, uiText } from "../sim/worlds"
 
@@ -7,6 +7,8 @@ export interface ArtControls {
 	element: HTMLElement
 	/** Show the loaded world in the selector (no id: a random rule). */
 	showWorld: (id: string | undefined) => void
+	/** Show the palette and definition of `params` (a pasted link may change them). */
+	showSettings: () => void
 }
 
 /** One curated world in the selector. */
@@ -17,6 +19,9 @@ export interface WorldChoice {
 
 /** The selector's value for a random, never-seen rule. */
 const RANDOM_RULE = ""
+
+/** The words for CELL_CHOICES, in order. */
+const DEFINITIONS: readonly UiKey[] = ["low", "medium", "high"]
 
 export interface ControlActions {
 	onNewWorld: () => void
@@ -108,11 +113,10 @@ export function createControls(
 	)
 	const definition = choice(
 		t("definition"),
-		[
-			{ text: t("low"), value: "70000" },
-			{ text: t("medium"), value: "120000" },
-			{ text: t("high"), value: "170000" },
-		],
+		CELL_CHOICES.map((cells, index) => ({
+			text: t(DEFINITIONS[index] ?? "medium"),
+			value: String(cells),
+		})),
 		String(params.cells),
 		(value) => {
 			params.cells = Number(value)
@@ -129,6 +133,10 @@ export function createControls(
 		element,
 		showWorld: (id) => {
 			world.select.value = id ?? RANDOM_RULE
+		},
+		showSettings: () => {
+			palette.select.value = params.palette
+			definition.select.value = String(params.cells)
 		},
 	}
 }

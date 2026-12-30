@@ -8,7 +8,7 @@ import {
 	showError,
 } from "./gpu/context"
 import { downloadTexture } from "./gpu/field"
-import { createArtParams } from "./params"
+import { createArtParams, settingsFromHash, settingsHash } from "./params"
 import { Renderer } from "./render/display"
 import {
 	type Ambiance,
@@ -114,7 +114,11 @@ async function start(): Promise<void> {
 	const askedLanguage = languageFromHash(window.location.hash)
 	const language = askedLanguage ?? pickLanguage(navigator.languages)
 	document.documentElement.lang = language
-	const params = createArtParams()
+	// Colors and definition may come from the URL too.
+	const params = {
+		...createArtParams(),
+		...settingsFromHash(window.location.hash),
+	}
 	const music = new Music()
 	const flow = new FlowSimulation(gpu)
 	const classic = new ClassicSimulation(gpu)
@@ -223,6 +227,7 @@ async function start(): Promise<void> {
 		ambiance.colors.forEach((color, channel) => {
 			document.body.style.setProperty(`--channel-${channel}`, color)
 		})
+		writeHash()
 	}
 
 	/** The look, with the loaded creature's exposure. */
@@ -234,15 +239,22 @@ async function start(): Promise<void> {
 		}
 	}
 
+	/** The URL: this world, its seed, the settings that are not the default. */
+	function writeHash(): void {
+		if (!world) return
+		// Only a language the URL asked for stays in it: a shared link should
+		// not force the sharer's browser language on whoever opens it.
+		const lang = askedLanguage ? `&lang=${askedLanguage}` : ""
+		const hash = `${worldHash(world, seed)}${settingsHash(params)}${lang}`
+		history.replaceState(null, "", hash)
+	}
+
 	/** Fresh matter from `nextSeed`, kept in the URL so this start can be shared. */
 	function sowSeed(nextSeed: number): void {
 		seed = nextSeed
 		sim.seed(createRng(seed))
 		if (!world) return
-		// Only a language the URL asked for stays in it: a shared link should
-		// not force the sharer's browser language on whoever opens it.
-		const lang = askedLanguage ? `&lang=${askedLanguage}` : ""
-		history.replaceState(null, "", `${worldHash(world, seed)}${lang}`)
+		writeHash()
 		// A world sown again (after a flood or an extinction) shows its new seed.
 		overlay.setCartel(worldCartel(world, seed, language))
 	}
@@ -430,12 +442,23 @@ async function start(): Promise<void> {
 	}
 	window.addEventListener("keydown", onKey)
 
-	// A pasted link to another world or another start, in an open tab.
+	// A pasted link to another world, start, palette or definition, in an open tab.
 	function onHash(): void {
 		const next = worldFromHash(window.location.hash)
 		const nextSeed = seedFromHash(window.location.hash)
 		if (!next) return
-		if (world && sameWorld(next, world) && nextSeed === seed) return
+		const settings = {
+			...createArtParams(),
+			...settingsFromHash(window.location.hash),
+		}
+		const redefined = settings.cells !== params.cells
+		params.palette = settings.palette
+		params.cells = settings.cells
+		controls.showSettings()
+		if (!redefined && world && sameWorld(next, world) && nextSeed === seed) {
+			writeHash()
+			return
+		}
 		pendingWorld = next
 		pendingSeed = nextSeed
 	}

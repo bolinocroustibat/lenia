@@ -159,7 +159,11 @@ There is no stir any more: it moved matter without showing it.
   one. The same seed gives the same start, not the same history: frame
   timing, the visitor and GPU rounding make runs drift apart.
 - The URL: `#world=<id>` (curated) or `#rule=<n>` (random rule, with
-  `&matter=<n>` when it has 2 or 4 kinds of matter), then `&seed=<n>`, then `&lang=<code>` if the URL asked for one. Keys are English
+  `&matter=<n>` when it has 2 or 4 kinds of matter), then `&seed=<n>`, then
+  `&colors=<palette>` (kebab case: `hot-spring`) and `&cells=<n>` (70000,
+  120000 or 170000) when they are not the default (`settingsHash`,
+  [src/params.ts](src/params.ts)), then `&lang=<code>` if the URL asked for one.
+  A link pasted in an open tab applies its colors and definition too. Keys are English
   whatever the language shown, and so are world ids (the English name).
 - `WorldDeck` ([src/sim/worlds.ts](src/sim/worlds.ts)) deals the worlds (`N`, the
   button) in shuffled rounds: the curated worlds plus one random rule, never
