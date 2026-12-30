@@ -12,7 +12,7 @@ import {
 	type Ambiance,
 	type AmbianceUniforms,
 	ambianceUniforms,
-	LAGUNE,
+	LAGOON,
 	PALETTES,
 } from "./render/palettes"
 import { ClassicSimulation } from "./sim/classic"
@@ -34,15 +34,16 @@ import {
 	WORLDS,
 	type World,
 	WorldDeck,
+	worldCartel,
 	worldCode,
 	worldFromHash,
 	worldFromRule,
 	worldHash,
 } from "./sim/worlds"
-import { mountControls } from "./ui/controls"
+import { createControls } from "./ui/controls"
 import { Overlay } from "./ui/overlay"
 import { PointerInput } from "./ui/pointer"
-import { RuleSheet } from "./ui/ruleSheet"
+import { ruleDetails } from "./ui/ruleDetails"
 
 /** A drag moves matter by this share of the pointer's own motion. */
 const STIR_GAIN = 0.35
@@ -50,12 +51,14 @@ const STIR_GAIN = 0.35
 /** Seconds between checks that a world whose matter is not conserved still lives. */
 const HEALTH_CHECK_S = 5
 
-/** `speed` counts steps per frame at this many frames a second. */
+/** Simulation steps per frame at 60 frames a second: the pace is the same on any screen. */
+const SPEED = 3
+/** `SPEED` counts steps per frame at this many frames a second. */
 const PACE_FPS = 60
 
 /**
- * Most steps in one frame: the fastest pace (speed 4, tempo 1.35) on a
- * 30 Hz screen needs 11.
+ * Most steps in one frame: the fastest pace (tempo 1.35) on a 30 Hz screen
+ * needs 9.
  */
 const MAX_STEPS = 12
 
@@ -110,17 +113,12 @@ async function start(): Promise<void> {
 	/** The engine of the loaded world. */
 	let sim: Simulation = flow
 	const renderer = new Renderer(gpu)
-	let look = ambianceUniforms(LAGUNE)
+	let look = ambianceUniforms(LAGOON)
 	/** Name of the palette `look` was built from. */
 	let palette = ""
 	const cycle = new Cycle()
 	const deck = new WorldDeck()
 	const pointer = new PointerInput(canvas)
-	const ruleSheet = new RuleSheet(language)
-	const overlay = new Overlay(
-		() => ruleSheet.toggle(),
-		uiText("showRule", language),
-	)
 	let world: World | undefined
 	/** Seed of the matter the world started from. */
 	let seed = 0
@@ -146,7 +144,7 @@ async function start(): Promise<void> {
 	let loads = 0
 	let checking = false
 
-	const controls = mountControls(
+	const controls = createControls(
 		params,
 		WORLDS.map((entry) => ({
 			id: entry.id ?? "",
@@ -168,6 +166,11 @@ async function start(): Promise<void> {
 		},
 		language,
 	)
+	const overlay = new Overlay(
+		uiText("showRule", language),
+		uiText("closeRule", language),
+		controls.element,
+	)
 
 	/** Load a world: its rule, then fresh matter from `nextSeed`. */
 	function loadWorld(next: World, nextSeed: number): void {
@@ -186,25 +189,24 @@ async function start(): Promise<void> {
 		stepCredit = 0
 		showWorldTitle(next)
 		controls.showWorld(next.id)
-		ruleSheet.setWorld(next)
 	}
 
-	/** The world's name and text, fading out once read. */
+	/** The world's panel: its name and text, fading out once read. */
 	function showWorldTitle(shown: World): void {
-		overlay.showTitle(
-			localize(shown.name, language),
-			worldCode(shown, language),
-			localize(shown.text, language),
-		)
+		overlay.show({
+			name: localize(shown.name, language),
+			cartel: worldCartel(shown, seed, language),
+			text: localize(shown.text, language),
+			details: () => ruleDetails(shown, language),
+		})
 	}
 
-	/** Switch palette; on paper, the page's own text turns dark. */
+	/** Switch palette; the texts name the matter in its colors. */
 	function usePalette(name: string): void {
 		const ambiance =
-			PALETTES.find((candidate) => candidate.name === name) ?? LAGUNE
+			PALETTES.find((candidate) => candidate.name === name) ?? LAGOON
 		palette = name
 		look = ambianceUniforms(ambiance)
-		document.body.classList.toggle("paper", ambiance.ink > 0.5)
 		ambiance.colors.forEach((color, channel) => {
 			document.body.style.setProperty(`--channel-${channel}`, color)
 		})
@@ -228,6 +230,8 @@ async function start(): Promise<void> {
 		// not force the sharer's browser language on whoever opens it.
 		const lang = askedLanguage ? `&lang=${askedLanguage}` : ""
 		history.replaceState(null, "", `${worldHash(world, seed)}${lang}`)
+		// A world sown again (after a flood or an extinction) shows its new seed.
+		overlay.setCartel(worldCartel(world, seed, language))
 	}
 
 	function syncSizes(): boolean {
@@ -314,7 +318,7 @@ async function start(): Promise<void> {
 		}
 		if (!params.paused) {
 			// Steps per second, so the world lives as fast on any screen.
-			stepCredit += params.speed * season.tempo * budget * PACE_FPS * elapsed
+			stepCredit += SPEED * season.tempo * budget * PACE_FPS * elapsed
 			let steps = 0
 			while (stepCredit >= 1 && steps < MAX_STEPS) {
 				sim.step(stir)
@@ -372,7 +376,12 @@ async function start(): Promise<void> {
 
 	function onKey(event: KeyboardEvent): void {
 		if (event.metaKey || event.ctrlKey || event.altKey) return
-		if (event.target instanceof HTMLInputElement) return
+		if (
+			event.target instanceof HTMLInputElement ||
+			event.target instanceof HTMLSelectElement
+		) {
+			return
+		}
 		const key = event.key.toLowerCase()
 		if (key === " ") {
 			params.paused = !params.paused
@@ -387,7 +396,7 @@ async function start(): Promise<void> {
 		} else if (key === "i") {
 			if (world) showWorldTitle(world)
 		} else if (key === "p") {
-			ruleSheet.toggle()
+			overlay.toggleDetails()
 		} else if (key === "h") {
 			overlay.toggleHidden()
 		} else if (key === "s") {
@@ -405,7 +414,6 @@ async function start(): Promise<void> {
 		} else {
 			return
 		}
-		controls.refresh()
 	}
 	window.addEventListener("keydown", onKey)
 
@@ -467,10 +475,8 @@ async function start(): Promise<void> {
 			cancelAnimationFrame(frameId)
 			window.removeEventListener("keydown", onKey)
 			window.removeEventListener("hashchange", onHash)
-			controls.dispose()
 			pointer.dispose()
 			overlay.dispose()
-			ruleSheet.dispose()
 			flow.dispose()
 			classic.dispose()
 			renderer.dispose()

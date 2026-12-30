@@ -15,30 +15,93 @@
 		"en": "rule"
 	},
 	"ui": {
-		"speed": { "fr": "Vitesse", "en": "Speed" },
-		"palette": { "fr": "Palette", "en": "Palette" },
+		"palette": { "fr": "Couleurs", "en": "Colors" },
+		"lagoon": { "fr": "Lagune", "en": "Lagoon" },
+		"abyss": { "fr": "Abysses", "en": "Abyss" },
+		"hotSpring": { "fr": "Source chaude", "en": "Hot spring" },
+		"agar": { "fr": "Gélose", "en": "Agar" },
+		"saltMarsh": { "fr": "Marais salant", "en": "Salt marsh" },
 		"definition": { "fr": "Définition", "en": "Definition" },
 		"low": { "fr": "Basse", "en": "Low" },
 		"medium": { "fr": "Moyenne", "en": "Medium" },
 		"high": { "fr": "Haute", "en": "High" },
 		"world": { "fr": "Monde", "en": "World" },
-		"randomRule": { "fr": "Règle au hasard", "en": "Random rule" },
-		"newWorld": { "fr": "Nouveau monde", "en": "New world" },
-		"showRule": { "fr": "Voir la règle (P)", "en": "Show the rule (P)" },
-		"closeRule": { "fr": "Fermer (P)", "en": "Close (P)" },
-		"dark": { "fr": "sombre", "en": "dark" },
-		"bright": { "fr": "vif", "en": "bright" },
-		"pale": { "fr": "pâle", "en": "pale" },
-		"kernel": { "fr": "noyau", "en": "kernel" },
-		"kernels": { "fr": "noyaux", "en": "kernels" },
-		"rings": { "fr": "anneaux", "en": "rings" },
-		"flowMove": {
-			"fr": "A ← A déplacé de dt · F (la matière est conservée)",
-			"en": "A ← A moved by dt · F (matter is conserved)"
+		"randomRule": { "fr": "Monde inconnu", "en": "Unknown world" },
+		"newWorld": { "fr": "Suivant", "en": "Next" },
+		"showRule": { "fr": "Comment ça marche", "en": "How it works" },
+		"closeRule": { "fr": "Replier", "en": "Fold" },
+		"ruleNumber": { "fr": "règle n°", "en": "rule no." },
+		"seed": { "fr": "graine", "en": "seed" },
+		"matter": { "fr": "matière", "en": "matter" },
+		"flowIntro": {
+			"fr": "Les trois matières, [matière 1], [matière 2] et [matière 3], ne se créent ni ne se perdent, mais se déplacent. En chaque point et à chaque instant, elles :",
+			"en": "The three kinds of matter, [matter 1], [matter 2] and [matter 3], are never created or lost, but they move. At each point and each moment, they:"
 		},
-		"classicKernel": {
-			"fr": "K(D) : anneaux de hauteurs β_i, bosse (4f(1 − f))⁴ dans chacun",
-			"en": "K(D): rings of heights β_i, a bump (4f(1 − f))⁴ in each"
+		"classicIntro": {
+			"fr": "Ici, la matière n’est pas conservée : elle naît et s’efface. En chaque point et à chaque instant, elle :",
+			"en": "Here, matter is not conserved: it is born and fades. At each point and each moment, it:"
+		},
+		"flowPerceive": { "fr": "perçoivent", "en": "perceive" },
+		"classicPerceive": { "fr": "perçoit", "en": "perceives" },
+		"perceiveText": {
+			"fr": "Des perceptions mesurent chaque matière dans des anneaux autour du point, jusqu’à une distance R.",
+			"en": "Perceptions measure each kind of matter in rings around the point, out to a distance R."
+		},
+		"flowJudge": { "fr": "jugent", "en": "judge" },
+		"flowJudgeText": {
+			"fr": "Une densité perçue proche de μ, à σ près, leur plaît : c’est l’affinité U.",
+			"en": "A perceived density close to μ, within σ, pleases them: that is the affinity U."
+		},
+		"flowSteer": {
+			"fr": "choisissent leur direction",
+			"en": "choose their way"
+		},
+		"flowSteerText": {
+			"fr": "Vers une affinité plus forte, mais loin de la foule quand leur densité approche θ.",
+			"en": "Toward a higher affinity, but away from crowding as their density nears θ."
+		},
+		"flowMove": { "fr": "se déplacent", "en": "move" },
+		"flowMoveText": {
+			"fr": "D’un petit pas dt · F, en emportant toute leur matière.",
+			"en": "By a small step dt · F, carrying all their matter."
+		},
+		"classicJudge": { "fr": "juge", "en": "judges" },
+		"classicJudgeText": {
+			"fr": "Une densité perçue proche de μ, à 3σ près, lui plaît : G va de −1 à +1.",
+			"en": "A perceived density close to μ, within 3σ, pleases it: G goes from −1 to +1."
+		},
+		"classicGrow": { "fr": "grandit ou s’efface", "en": "grows or fades" },
+		"classicGrowText": {
+			"fr": "Selon G, pondéré par w, sans sortir de 0 à 1.",
+			"en": "By G, weighted by w, without leaving 0 to 1."
+		},
+		"perceptionsOf": {
+			"fr": "Les {n} perceptions de ce monde",
+			"en": "This world’s {n} perceptions"
+		},
+		"perceptionOf": {
+			"fr": "La perception de ce monde",
+			"en": "This world’s perception"
+		},
+		"flowSeeks": {
+			"fr": "{d} recherche une densité de {mu} de {s}, dans un rayon de {R} cellules",
+			"en": "{d} seeks a density of {mu} of {s}, within {R} cells"
+		},
+		"flowSeeksSelf": {
+			"fr": "{d} recherche une densité de {mu} d’elle-même, dans un rayon de {R} cellules",
+			"en": "{d} seeks a density of {mu} of itself, within {R} cells"
+		},
+		"classicGrows": {
+			"fr": "{d} grandit quand elle perçoit une densité de {mu} de {s}, dans un rayon de {R} cellules",
+			"en": "{d} grows when it senses a density of {mu} of {s}, within {R} cells"
+		},
+		"classicGrowsSelf": {
+			"fr": "{d} grandit quand elle perçoit une densité de {mu} d’elle-même, dans un rayon de {R} cellules",
+			"en": "{d} grows when it senses a density of {mu} of itself, within {R} cells"
+		},
+		"chanCreature": {
+			"fr": "créature de Bert Chan",
+			"en": "a creature by Bert Chan"
 		}
 	},
 	"unknown": {
@@ -47,8 +110,8 @@
 			"en": "Unknown world"
 		},
 		"text": {
-			"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nCe monde-ci a été tiré au hasard : toutes ses règles viennent de son seul numéro, et personne ne l’a encore regardé.\nÀ observer : s’il grouille de formes ou reste figé ; si des créatures stables apparaissent, vous êtes peut-être les premiers à les voir.",
-			"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nThis one was drawn at random: all its rules come from its number alone, and no one has watched it yet.\nWatch for: whether it teems with shapes or stays still; if stable creatures appear, you may be the first to see them."
+			"fr": "Tiré au hasard, il tient toutes ses règles de son seul numéro, et personne ne l’a encore regardé.\nTout y reste à découvrir : des formes grouilleront peut-être, ou rien ne bougera ; si des créatures stables apparaissent, vous êtes peut-être les premiers à les voir.",
+			"en": "Drawn at random, it takes all its rules from its number alone, and no one has watched it yet.\nEverything there is still to be found: shapes may teem, or nothing may move; if stable creatures appear, you may be the first to see them."
 		}
 	},
 	"worlds": [
@@ -61,8 +124,8 @@
 				"en": "Plankton"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLe vert pâle sert d’ancre : les deux autres matières sont attirées par lui. Le vert vif, très exigeant sur sa densité, trace des contours nets.\nÀ observer : la variété des formes, comme dans une goutte d’eau au microscope : cellules cerclées d’anneaux, sphères piquetées de points, têtards qui s’étirent et se détachent.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nPale green is the anchor: both other kinds are drawn to it. Bright green, very strict about its density, draws sharp outlines.\nWatch for: the variety of shapes, as in a drop of water under a microscope: ringed cells, dotted spheres, tadpoles that stretch and break away."
+				"fr": "La [matière 3] sert d’ancre : les deux autres matières sont attirées par elle. La [matière 2], très exigeante sur sa densité, trace des contours nets.\nLes formes varient comme dans une goutte d’eau au microscope : cellules de [matière 2] cerclées d’anneaux, sphères piquetées de points de [matière 3], têtards de [matière 1] qui s’étirent et se détachent.",
+				"en": "[Matter 3] is the anchor: both other kinds are drawn to it. [Matter 2], very strict about its density, draws sharp outlines.\nShapes vary as in a drop of water under a microscope: cells of [matter 2] ringed with circles, spheres dotted with [matter 3], tadpoles of [matter 1] that stretch and break away."
 			}
 		},
 		{
@@ -74,8 +137,8 @@
 				"en": "Jellyfish"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLe vert sombre perçoit loin et ne tolère qu’une densité très précise ; le vif le poursuit, et le pâle et le sombre s’attirent l’un l’autre.\nÀ observer : des corps translucides aux contours emboîtés, qui ondulent et se replient comme des ombrelles ; suivez une enveloppe pâle, elle garde ses couches en se déplaçant.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nDark green senses far and accepts only a very precise density; bright green chases it, and pale and dark attract each other.\nWatch for: translucent bodies with nested outlines, rippling and folding like umbrellas; follow a pale envelope, it keeps its layers as it moves."
+				"fr": "La [matière 1] perçoit loin et ne tolère qu’une densité très précise ; la [matière 2] la poursuit, et la [matière 3] et la [matière 1] s’attirent l’une l’autre.\nIl en naît des ombrelles de [matière 2] aux contours emboîtés, qui ondulent et se replient ; suivez une enveloppe de [matière 3] : elle garde ses couches en se déplaçant.",
+				"en": "[Matter 1] senses far and accepts only a very precise density; [matter 2] chases it, and [matter 3] and [matter 1] attract each other.\nFrom this come umbrellas of [matter 2] with nested outlines, rippling and folding; follow an envelope of [matter 3]: it keeps its layers as it moves."
 			}
 		},
 		{
@@ -87,8 +150,8 @@
 				"en": "Mitosis"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLe vert vif est la matière la plus attachée à elle-même, et il suit la moindre trace des deux autres : il forme les corps, et les autres s’y logent comme des noyaux.\nÀ observer : les grosses cellules remplies de points clairs, qui bourgeonnent puis se séparent, et les noyaux qui se répartissent entre les morceaux.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nBright green is the kind most attached to itself, and it follows the faintest trace of the other two: it makes the bodies, and the others settle inside like nuclei.\nWatch for: large cells full of light dots, budding and then splitting, and the nuclei sharing themselves out between the pieces."
+				"fr": "La [matière 2] est la plus attachée à elle-même, et elle suit la moindre trace des deux autres : elle forme les corps, et les autres s’y logent comme des noyaux.\nSuivez une grosse cellule remplie de points de [matière 2] : elle bourgeonne puis se sépare, en partageant ses noyaux de [matière 3] entre les morceaux.",
+				"en": "[Matter 2] is the kind most attached to itself, and it follows the faintest trace of the other two: it makes the bodies, and the others settle inside like nuclei.\nFollow a large cell full of [matter 2] dots: it buds and then splits, sharing its nuclei of [matter 3] between the pieces."
 			}
 		},
 		{
@@ -100,8 +163,8 @@
 				"en": "Seaweed"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLe vert vif est attiré par la moindre trace de vert sombre et s’étire le long de lui ; le pâle, lui, aime les fortes densités et se tasse en masses compactes.\nÀ observer : les filaments qui s’allongent et se tordent comme des algues dans le courant, et les corps ronds et pleins qui passent entre eux sans s’y mêler.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nBright green is drawn to the faintest trace of dark green and stretches along it; pale green likes high densities and packs into compact masses.\nWatch for: filaments that lengthen and twist like seaweed in a current, and the round, solid bodies passing between them without mixing in."
+				"fr": "La [matière 2] est attirée par la moindre trace de [matière 1] et s’étire le long d’elle ; la [matière 3], elle, aime les fortes densités et se tasse en masses compactes.\nDes filaments de [matière 1], frangés de [matière 2], s’allongent et se tordent comme des algues dans le courant ; entre eux passent, sans s’y mêler, des disques de [matière 2] et des masses de [matière 3].",
+				"en": "[Matter 2] is drawn to the faintest trace of [matter 1] and stretches along it; [matter 3] likes high densities and packs into compact masses.\nFilaments of [matter 1], fringed with [matter 2], lengthen and twist like seaweed in a current; between them, without mixing in, pass disks of [matter 2] and masses of [matter 3]."
 			}
 		},
 		{
@@ -113,8 +176,8 @@
 				"en": "Coral"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLes trois matières sont toutes fortement liées les unes aux autres, et le pâle, très exigeant, se plisse en textures serrées.\nÀ observer : les massifs blancs grumeleux, comme des coraux ou des cervelles, qui s’égrènent en perles sur leurs bords, et les anneaux verts qui dérivent entre eux.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nAll three kinds are tightly bound to one another, and pale green, very strict, folds into dense textures.\nWatch for: the lumpy white masses, like coral or brains, crumbling into beads at their edges, and the green rings drifting between them."
+				"fr": "Les trois matières sont toutes fortement liées les unes aux autres, et la [matière 3], très exigeante, se plisse en textures serrées.\nIl se forme des massifs grumeleux de [matière 3], comme des coraux ou des cervelles ; regardez leurs bords s’égrener en perles, tandis que des anneaux de [matière 2] dérivent entre eux.",
+				"en": "All three kinds are tightly bound to one another, and [matter 3], very strict, folds into dense textures.\nLumpy masses of [matter 3] form, like coral or brains; watch their edges crumble into beads, while rings of [matter 2] drift between them."
 			}
 		},
 		{
@@ -126,8 +189,8 @@
 				"en": "Swarm"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLe vert sombre ne voit qu’à très courte distance et préfère être presque seul : chaque grain repousse ses voisins les plus proches.\nÀ observer : les nuées de points réguliers, comme un banc de poissons, qui gardent leurs distances en se déplaçant, et les corps plus denses qui les traversent.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nDark green sees only close by and prefers to be almost alone: each grain pushes away its nearest neighbors.\nWatch for: the clouds of evenly spaced dots, like a school of fish, keeping their distances as they move, and the denser bodies passing through them."
+				"fr": "La [matière 1] ne voit qu’à très courte distance et préfère être presque seule : chaque grain repousse ses voisins les plus proches.\nCes grains forment des nuées de points qui gardent leurs distances en se déplaçant, comme un banc de poissons, et que traversent des corps plus denses de [matière 2] et de [matière 3].",
+				"en": "[Matter 1] sees only close by and prefers to be almost alone: each grain pushes away its nearest neighbors.\nThese grains make clouds of dots that keep their distances as they move, like a school of fish, crossed by denser bodies of [matter 2] and [matter 3]."
 			}
 		},
 		{
@@ -139,8 +202,8 @@
 				"en": "Amoebas"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLe vert sombre a peu de cohésion propre : il se laisse porter par le vert vif.\nÀ observer : les masses molles, piquetées de grains, qui rampent lentement, changent sans cesse de forme et englobent ce qu’elles touchent.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nDark green has little cohesion of its own: it lets bright green carry it.\nWatch for: the soft masses, speckled with grains, creeping slowly, forever changing shape and engulfing what they touch."
+				"fr": "La [matière 1] a peu de cohésion propre : elle se laisse porter par la [matière 2].\nIl en résulte des masses molles, piquetées de grains, qui rampent lentement, changent sans cesse de forme et englobent ce qu’elles touchent.",
+				"en": "[Matter 1] has little cohesion of its own: it lets [matter 2] carry it.\nThe result is soft masses speckled with grains, creeping slowly, forever changing shape and engulfing what they touch."
 			}
 		},
 		{
@@ -152,8 +215,8 @@
 				"en": "Caterpillars"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLes matières s’influencent peu : le vert pâle, qui domine, s’organise surtout seul, et le vif s’accroche à lui.\nÀ observer : les anneaux crénelés comme des engrenages, et ceux qui s’allongent en longs corps segmentés et se mettent à ramper.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nThe kinds barely affect each other: pale green, the strongest, mostly arranges itself, and bright green clings to it.\nWatch for: the notched rings like gears, and those that stretch into long segmented bodies and start to crawl."
+				"fr": "Les matières s’influencent peu : la [matière 3], qui domine, s’organise surtout seule, et la [matière 2] s’accroche à elle.\nLa [matière 3] dessine des anneaux crénelés comme des engrenages ; guettez ceux qui s’allongent en longs corps segmentés et se mettent à ramper.",
+				"en": "The kinds barely affect each other: [matter 3], the strongest, mostly arranges itself, and [matter 2] clings to it.\n[Matter 3] draws rings notched like gears; look out for those that stretch into long segmented bodies and start to crawl."
 			}
 		},
 		{
@@ -165,8 +228,8 @@
 				"en": "Crystals"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLe vert vif est très attaché à lui-même, mais il veut de l’espace autour de lui : il se range en grains également espacés.\nÀ observer : les losanges et les octogones remplis d’un réseau régulier de points, qui grandissent lentement, comme des cristaux en train de se former.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nBright green is strongly attached to itself, yet wants room around it: it lines up in evenly spaced grains.\nWatch for: the diamonds and octagons filled with a regular lattice of dots, growing slowly, like crystals forming."
+				"fr": "La [matière 2] est très attachée à elle-même, mais elle veut de l’espace autour d’elle : elle se range en grains également espacés.\nCes grains remplissent des losanges et des octogones d’un réseau régulier, qui grandissent lentement, comme des cristaux en train de se former.",
+				"en": "[Matter 2] is strongly attached to itself, yet wants room around it: it lines up in evenly spaced grains.\nThese grains fill diamonds and octagons with a regular lattice, which grow slowly, like crystals forming."
 			}
 		},
 		{
@@ -178,8 +241,8 @@
 				"en": "Constellations"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLe vert sombre, peu cohésif, se disperse en grains qui gardent leurs distances, et le vif colle à la moindre trace de pâle.\nÀ observer : les cercles de points isolés, comme des étoiles, autour de corps pâles, et les comètes à tête brillante qui filent en laissant une traîne.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nDark green, loosely held together, scatters into grains that keep their distance, and bright green sticks to the faintest trace of pale.\nWatch for: the circles of lone dots, like stars, around pale bodies, and the bright-headed comets trailing behind them as they go."
+				"fr": "La [matière 1], peu cohésive, se disperse en grains qui gardent leurs distances, et la [matière 2] colle à la moindre trace de [matière 3].\nLes grains de [matière 1] forment des cercles autour de corps de [matière 3], comme des étoiles ; guettez les comètes qui filent en laissant une traîne.",
+				"en": "[Matter 1], loosely held together, scatters into grains that keep their distance, and [matter 2] sticks to the faintest trace of [matter 3].\nThe grains of [matter 1] form circles around bodies of [matter 3], like stars; look out for comets streaking by, trailing a tail."
 			}
 		},
 		{
@@ -191,8 +254,8 @@
 				"en": "Necklaces"
 			},
 			"text": {
-				"fr": "Trois matières, vert sombre, vert vif et vert pâle, qui ne se créent ni ne se détruisent, elles se déplacent. Chacune sonde son voisinage à travers des anneaux de perception, et glisse vers les endroits dont la densité lui convient.\nLe vert pâle, très attaché à lui-même de près, s’enfile en perles ; le vif colle à la moindre trace de sombre et l’entoure d’un liseré.\nÀ observer : les colliers de perles pâles qui rampent, se courbent et se cassent, et les cellules sombres cerclées de vif qui se rassemblent en grappes.",
-				"en": "Three kinds of matter, dark, bright and pale green, which are never created or destroyed, only moved. Each one senses its surroundings through rings of perception, and slides toward the places whose density suits it.\nPale green holds tightly to itself up close and threads into beads; bright green sticks to the faintest trace of dark and rims it.\nWatch for: the necklaces of pale beads that crawl, bend and break, and the dark cells rimmed with bright green that gather in clusters."
+				"fr": "La [matière 3], très attachée à elle-même de près, s’enfile en perles ; la [matière 2] colle à la moindre trace de [matière 1] et l’entoure d’un liseré.\nDans ce monde, les colliers de perles rampent, se courbent et se cassent, et les cellules de [matière 1] cerclées de [matière 2] se rassemblent en grappes.",
+				"en": "[Matter 3] holds tightly to itself up close and threads into beads; [matter 2] sticks to the faintest trace of [matter 1] and rims it.\nIn this world, the necklaces of beads crawl, bend and break, and the cells of [matter 1] rimmed with [matter 2] gather in clusters."
 			}
 		},
 		{
@@ -200,12 +263,12 @@
 			"engine": "classic",
 			"creature": "hydrogeminium",
 			"name": {
-				"fr": "Nageuse",
-				"en": "Swimmer"
+				"fr": "Hydrogeminium natans",
+				"en": "Hydrogeminium natans"
 			},
 			"text": {
-				"fr": "La matière n’est pas conservée : chaque point grandit ou s’efface selon la densité qu’il sent autour de lui, à travers des anneaux de perception.\nUne seule matière et un seul anneau triple, en équilibre si fragile que la créature ne vit qu’à partir de son motif exact.\nÀ observer : elle ondule en avançant, comme si elle nageait. Si une seconde nageuse la percutait, la matière envahirait le monde, qui recommencerait.",
-				"en": "Matter is not conserved: each point grows or fades depending on the density it senses around it, through rings of perception.\nOne kind of matter and one triple ring, in a balance so fragile that the creature only lives from its exact pattern.\nWatch for: it wriggles as it moves, as if swimming. If a second swimmer hit it, matter would flood the world, which would start over."
+				"fr": "Une seule matière vit ici, guidée par une seule perception à trois anneaux. Son équilibre est si fragile que la créature, nommée Hydrogeminium natans, ne vit qu’à partir de son motif exact.\nL’Hydrogeminium natans ondule en avançant. Si une seconde créature le percutait, la matière envahirait le monde, qui recommencerait.",
+				"en": "A single kind of matter lives here, guided by a single perception of three rings. Its balance is so fragile that the creature, named Hydrogeminium natans, only lives from its exact pattern.\nHydrogeminium natans wriggles as it moves. If a second creature hit it, matter would flood the world, which would start over."
 			}
 		},
 		{
@@ -213,12 +276,12 @@
 			"engine": "classic",
 			"creature": "aquarium-replicator",
 			"name": {
-				"fr": "Lanternes",
-				"en": "Lanterns"
+				"fr": "Aquarium (réplicateur)",
+				"en": "Aquarium (replicator)"
 			},
 			"text": {
-				"fr": "La matière n’est pas conservée : chaque point grandit ou s’efface selon la densité qu’il sent autour de lui, à travers des anneaux de perception.\nTrois matières et quinze anneaux, comme dans Banc, mais réglés autrement : les créatures restent entières et stables.\nÀ observer : les anneaux pâles au cœur vert vif qui dérivent lentement, et la matière pâle qui s’y accumule peu à peu.",
-				"en": "Matter is not conserved: each point grows or fades depending on the density it senses around it, through rings of perception.\nThree kinds of matter and fifteen rings, as in School, but tuned differently: the creatures stay whole and steady.\nWatch for: the pale rings with bright green hearts drifting slowly, and the pale matter gathering in them little by little."
+				"fr": "Les trois matières, [matière 1], [matière 2] et [matière 3], sont reliées par quinze perceptions, comme dans Aquarium (essaim), mais réglées autrement : les créatures restent entières et stables.\nOn les voit dériver lentement, anneaux de [matière 3] au cœur de [matière 2] ; regardez la [matière 3] s’y accumuler peu à peu.",
+				"en": "The three kinds of matter, [matter 1], [matter 2] and [matter 3], are bound by fifteen perceptions, as in Aquarium (swarm), but tuned differently: the creatures stay whole and steady.\nThey drift slowly, rings of [matter 3] with hearts of [matter 2]; watch [matter 3] gather in them little by little."
 			}
 		},
 		{
@@ -226,12 +289,12 @@
 			"engine": "classic",
 			"creature": "aquarium-swarm",
 			"name": {
-				"fr": "Banc",
-				"en": "School"
+				"fr": "Aquarium (essaim)",
+				"en": "Aquarium (swarm)"
 			},
 			"text": {
-				"fr": "La matière n’est pas conservée : chaque point grandit ou s’efface selon la densité qu’il sent autour de lui, à travers des anneaux de perception.\nTrois matières et quinze anneaux : chaque matière sent les autres et les nourrit, si bien qu’une créature est un petit équilibre à trois.\nÀ observer : les petites créatures crantées qui filent en groupe ; quand deux se percutent, elles se défont souvent, et le banc s’éclaircit peu à peu.",
-				"en": "Matter is not conserved: each point grows or fades depending on the density it senses around it, through rings of perception.\nThree kinds of matter and fifteen rings: each kind senses the others and feeds them, so a creature is a small three-way balance.\nWatch for: the small notched creatures darting in a group; when two collide they often come apart, and the school slowly thins out."
+				"fr": "Quinze perceptions relient les trois matières, [matière 1], [matière 2] et [matière 3] : chacune sent les autres et les nourrit, si bien qu’une créature est un petit équilibre à trois.\nCes petites créatures crantées filent en groupe ; suivez-en deux qui se percutent : elles se défont souvent, et le banc s’éclaircit peu à peu.",
+				"en": "Fifteen perceptions bind the three kinds of matter, [matter 1], [matter 2] and [matter 3]: each senses the others and feeds them, so a creature is a small three-way balance.\nThese small notched creatures dart in a group; follow two that collide: they often come apart, and the school slowly thins out."
 			}
 		},
 		{
@@ -239,12 +302,12 @@
 			"engine": "classic",
 			"creature": "colony",
 			"name": {
-				"fr": "Colonie",
-				"en": "Colony"
+				"fr": "Puits de division",
+				"en": "Division well"
 			},
 			"text": {
-				"fr": "La matière n’est pas conservée : chaque point grandit ou s’efface selon la densité qu’il sent autour de lui, à travers des anneaux de perception.\nUne seule matière et trois anneaux de perception : une cellule au cœur dense, entourée d’une fine membrane de points, qui grandit puis se scinde en deux.\nÀ observer : la cellule s’étire, son cœur se dédouble, puis elle se coupe en deux. La colonie grandit ainsi jusqu’à une dizaine de cellules, qui se bousculent sans se fondre.",
-				"en": "Matter is not conserved: each point grows or fades depending on the density it senses around it, through rings of perception.\nOne kind of matter and three rings of perception: a cell with a dense heart, wrapped in a thin membrane of dots, that grows and then splits in two.\nWatch for: the cell stretches, its heart doubles, then it cuts itself in two. The colony grows this way to about ten cells, which jostle without merging."
+				"fr": "Il n’y a ici qu’une matière, qui juge son entourage par trois perceptions : elle forme une cellule au cœur dense, entourée d’une fine membrane de points.\nPuis la cellule s’étire, son cœur se dédouble, et elle se coupe en deux. La colonie grandit ainsi jusqu’à une dizaine de cellules, qui se bousculent sans se fondre.",
+				"en": "There is only one kind of matter here, judging its surroundings through three perceptions: it forms a cell with a dense heart, wrapped in a thin membrane of dots.\nThen the cell stretches, its heart doubles, and it cuts itself in two. The colony grows this way to about ten cells, which jostle without merging."
 			}
 		},
 		{
@@ -252,12 +315,12 @@
 			"engine": "classic",
 			"creature": "catenopteryx",
 			"name": {
-				"fr": "Chaîne",
-				"en": "Chain"
+				"fr": "Catenopteryx increscens",
+				"en": "Catenopteryx increscens"
 			},
 			"text": {
-				"fr": "La matière n’est pas conservée : chaque point grandit ou s’efface selon la densité qu’il sent autour de lui, à travers des anneaux de perception.\nUne seule matière et un seul anneau : une chaîne de maillons qui nage, et dont le bout fait naître sans cesse un nouveau maillon.\nÀ observer : la chaîne s’allonge maillon après maillon, puis se casse en deux chaînes qui repartent chacune. À la longue, elles remplissent le monde d’un labyrinthe d’empreinte digitale, et tout recommence.",
-				"en": "Matter is not conserved: each point grows or fades depending on the density it senses around it, through rings of perception.\nOne kind of matter and a single ring: a swimming chain of links, whose end keeps giving birth to a new link.\nWatch for: the chain grows link after link, then breaks into two chains that each swim off. In the long run they fill the world with a fingerprint maze, and everything starts over."
+				"fr": "Une matière unique ne perçoit qu’un seul anneau autour d’elle, et elle forme une chaîne de maillons qui nage, nommée Catenopteryx increscens.\nElle s’allonge maillon après maillon, puis se casse en deux chaînes qui repartent chacune. À la longue, elles remplissent le monde d’un labyrinthe d’empreinte digitale, et tout recommence.",
+				"en": "A single kind of matter senses only one ring around it, and it forms a swimming chain of links, named Catenopteryx increscens.\nIt grows link after link, then breaks into two chains that each swim off. In the long run they fill the world with a fingerprint maze, and everything starts over."
 			}
 		}
 	]

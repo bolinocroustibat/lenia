@@ -41,8 +41,12 @@ interface WorldData {
 
 /** Keys of the interface's words in src/worlds.json. */
 export type UiKey =
-	| "speed"
 	| "palette"
+	| "lagoon"
+	| "abyss"
+	| "hotSpring"
+	| "agar"
+	| "saltMarsh"
 	| "definition"
 	| "low"
 	| "medium"
@@ -52,14 +56,31 @@ export type UiKey =
 	| "newWorld"
 	| "showRule"
 	| "closeRule"
-	| "dark"
-	| "bright"
-	| "pale"
-	| "kernel"
-	| "kernels"
-	| "rings"
+	| "ruleNumber"
+	| "seed"
+	| "chanCreature"
+	| "matter"
+	| "flowIntro"
+	| "classicIntro"
+	| "flowPerceive"
+	| "classicPerceive"
+	| "perceiveText"
+	| "flowJudge"
+	| "flowJudgeText"
+	| "flowSteer"
+	| "flowSteerText"
 	| "flowMove"
-	| "classicKernel"
+	| "flowMoveText"
+	| "classicJudge"
+	| "classicJudgeText"
+	| "classicGrow"
+	| "classicGrowText"
+	| "perceptionsOf"
+	| "perceptionOf"
+	| "flowSeeks"
+	| "flowSeeksSelf"
+	| "classicGrows"
+	| "classicGrowsSelf"
 
 const DATA = data as WorldData
 
@@ -155,9 +176,24 @@ export function worldFromRule(rule: number): World {
 }
 
 /**
- * Label shown beside the name: the model, then the rule number or the
- * species (« Flow Lenia · règle 16 »).
+ * The line under a world's name, as on a museum label: its model, its rule
+ * and its seed ("Flow Lenia, règle n° 236, graine 11"). A classic world is
+ * named after its creature, so the line credits Bert Chan instead.
  */
+export function worldCartel(
+	world: World,
+	seed: number,
+	language: string,
+): string {
+	const model = localize(DATA.modelLabel[world.rule.engine], language)
+	const rule =
+		world.rule.engine === "flow"
+			? `${uiText("ruleNumber", language)} ${world.rule.rule}`
+			: uiText("chanCreature", language)
+	return `${model}, ${rule}, ${uiText("seed", language)} ${seed}`
+}
+
+/** Model and rule, for the console (« Flow Lenia · règle 16 »). */
 export function worldCode(world: World, language: string): string {
 	const model = localize(DATA.modelLabel[world.rule.engine], language)
 	const rule =

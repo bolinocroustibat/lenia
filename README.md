@@ -12,8 +12,8 @@ This page also runs **Flow Lenia**, by Erwan Plantec, Gautier Hamon, Mayalen Etc
 
 ## Experience
 
-- **Worlds**: fifteen hand-picked worlds. Ten are Flow Lenia worlds (Plankton, Jellyfish, Coral, Swarm, Crystals…), each fully defined by one integer, its rule number. Five run classic Lenia, with creatures from Bert Chan's catalog ([Chakazul/Lenia](https://github.com/Chakazul/Lenia), MIT): _Swimmer_, a single Hydrogeminium natans swimming alone; _School_ and _Lanterns_, two three-colored creatures from his “Aquarium”; _Colony_, a cell that divides into a colony; and _Chain_, a chain that grows as it swims, splits, and ends up filling the world. When a world appears, its name comes with a short text, in the browser's language (French or English; `&lang=en` in the URL forces one), on what forms and which rule makes it. Names and texts live in `src/worlds.json`. Each round through the worlds also deals one random, never-seen rule. Each world starts from matter scattered by a second number, the seed, drawn at random on each visit. The URL keeps both (`#world=coral&seed=48213`, or `#rule=123&seed=48213` for a random rule), so a world and its start can be shared.
-- **Look**: five palettes, chosen in the panel. _Lagune_ (the default), gold, coral and cream over deep teal water; _Phosphore_, the green glow and afterglow of an old cathode-ray screen; _Aurore_, sea green, violet and pink in the night. On paper, matter turns to ink: _Prusse_ (Prussian blue, ochre, black) and _Riso_ (risograph blue, pink and yellow).
+- **Worlds**: sixteen hand-picked worlds. Eleven are Flow Lenia worlds (Plankton, Jellyfish, Coral, Swarm, Crystals…), each fully defined by one integer, its rule number. Five run classic Lenia, with creatures from Bert Chan's catalog ([Chakazul/Lenia](https://github.com/Chakazul/Lenia), MIT), named after them: _Hydrogeminium natans_, a single swimmer; _Aquarium (swarm)_ and _Aquarium (replicator)_, two creatures made of three kinds of matter; _Division well_, a cell that divides into a colony; and _Catenopteryx increscens_, a chain that grows as it swims, splits, and ends up filling the world. When a world appears, its name comes with a short text, in the browser's language (French or English; `&lang=en` in the URL forces one), on what forms and which rule makes it. Names and texts live in `src/worlds.json`. Each round through the worlds also deals one random, never-seen rule. Each world starts from matter scattered by a second number, the seed, drawn at random on each visit. The URL keeps both (`#world=coral&seed=48213`, or `#rule=123&seed=48213` for a random rule), so a world and its start can be shared.
+- **Look**: five color sets, named after places where bacteria live, chosen in the panel. _Lagoon_ (the default), gold, coral and cream over deep teal water; _Abyss_, the green glow of light-making bacteria in the deep; _Hot spring_, sea green, violet and pink in the night. On paper, matter turns to ink: _Agar_ (Prussian blue, ochre, black on cream, like a Petri dish) and _Salt marsh_ (risograph blue, pink and yellow).
 - **Seasons**: over about seven minutes, the world goes through four moods in a loop: _Éveil_, _Fièvre_ (fast, spread out, burning), _Reflux_ (slower, matter gathers into tight bodies) and _Veille_ (almost still, dim, long afterglow). The light also breathes slowly. Seasons only move while the world runs.
 - **Touch**: click or tap to sow a blob of matter. Drag to stir; stirring moves matter without adding any.
 
@@ -26,11 +26,11 @@ This page also runs **Flow Lenia**, by Erwan Plantec, Gautier Hamon, Mayalen Etc
 | `R`     | a random, never-seen rule        |
 | `G`     | same world, new seed             |
 | `I`     | show the world's text again      |
-| `P`     | the rule's equations and numbers |
+| `P`     | how the rule works, step by step |
 | `H`     | hide the panel                   |
 | `S`     | save a PNG                       |
 
-The panel and the cursor fade out after three seconds without mouse movement.
+One panel, bottom left, shows the world's name and text, with the world, the colors and the definition at its foot. It and the cursor fade out after three seconds without mouse movement. A link under the text, "How it works" (or `P`), unfolds how the rule works: the model in a few steps, then each perception (a kernel) in a sentence beside a drawing of its rings.
 
 ## Run
 

@@ -1,14 +1,12 @@
-import { type ListBladeApi, Pane } from "tweakpane"
 import type { ArtParams } from "../params"
 import { PALETTES } from "../render/palettes"
 import { type UiKey, uiText } from "../sim/worlds"
 
+/** The settings, at the foot of the world panel. */
 export interface ArtControls {
-	/** Re-read params after a keyboard shortcut changed them. */
-	refresh: () => void
+	element: HTMLElement
 	/** Show the loaded world in the selector (no id: a random rule). */
 	showWorld: (id: string | undefined) => void
-	dispose: () => void
 }
 
 /** One curated world in the selector. */
@@ -28,59 +26,109 @@ export interface ControlActions {
 	onPickWorld: (id: string) => void
 }
 
-export function mountControls(
+const SVG = "http://www.w3.org/2000/svg"
+
+/** A small line icon: `path` drawn in the text's color, on a 16 × 16 grid. */
+function icon(path: string, size: number): SVGSVGElement {
+	const svg = document.createElementNS(SVG, "svg")
+	svg.setAttribute("width", String(size))
+	svg.setAttribute("height", String(size))
+	svg.setAttribute("viewBox", "0 0 16 16")
+	svg.setAttribute("aria-hidden", "true")
+	const line = document.createElementNS(SVG, "path")
+	line.setAttribute("d", path)
+	line.setAttribute("fill", "none")
+	line.setAttribute("stroke", "currentColor")
+	line.setAttribute("stroke-width", "1.6")
+	svg.append(line)
+	return svg
+}
+
+/** A labeled selector; it lets go of the focus once used, so keys work again. */
+function choice(
+	label: string,
+	options: readonly { text: string; value: string }[],
+	value: string,
+	onChange: (value: string) => void,
+): { field: HTMLLabelElement; select: HTMLSelectElement } {
+	const field = document.createElement("label")
+	field.className = "world-field"
+	const select = document.createElement("select")
+	for (const option of options) {
+		select.append(new Option(option.text, option.value))
+	}
+	select.value = value
+	select.addEventListener("change", () => {
+		onChange(select.value)
+		select.blur()
+	})
+	// A box and a chevron, so it reads as something to pick from.
+	const box = document.createElement("span")
+	box.className = "world-select"
+	box.append(select, icon("M3.5 6 L8 10.5 L12.5 6", 10))
+	const name = document.createElement("span")
+	name.textContent = label
+	field.append(name, box)
+	return { field, select }
+}
+
+export function createControls(
 	params: ArtParams,
 	worlds: readonly WorldChoice[],
 	actions: ControlActions,
 	language: string,
 ): ArtControls {
 	const t = (key: UiKey) => uiText(key, language)
-	const pane = new Pane({ title: "Lenia", expanded: false })
-	pane.element.classList.add("art-pane")
+	const element = document.createElement("div")
+	element.className = "world-controls"
 
-	pane.addBinding(params, "speed", {
-		label: t("speed"),
-		min: 0.25,
-		max: 4,
-		step: 0.25,
-	})
-	pane.addBinding(params, "palette", {
-		label: t("palette"),
-		options: Object.fromEntries(PALETTES.map((p) => [p.name, p.name])),
-	})
-	pane
-		.addBinding(params, "cells", {
-			label: t("definition"),
-			options: {
-				[t("low")]: 70_000,
-				[t("medium")]: 120_000,
-				[t("high")]: 170_000,
-			},
-		})
-		.on("change", actions.onDefinition)
-	const picker = pane.addBlade({
-		view: "list",
-		label: t("world"),
-		options: [
-			...worlds.map((world) => ({ text: world.name, value: world.id })),
+	const world = choice(
+		t("world"),
+		[
+			...worlds.map((entry) => ({ text: entry.name, value: entry.id })),
 			{ text: t("randomRule"), value: RANDOM_RULE },
 		],
-		value: worlds[0]?.id ?? RANDOM_RULE,
-	}) as ListBladeApi<string>
-	// Set when the selector follows a world loaded elsewhere (N, the URL…).
-	let following = false
-	picker.on("change", (event) => {
-		if (!following) actions.onPickWorld(event.value)
+		worlds[0]?.id ?? RANDOM_RULE,
+		actions.onPickWorld,
+	)
+	const next = document.createElement("button")
+	next.className = "world-next"
+	next.append(icon("M2.5 8 L13 8 M9 4 L13 8 L9 12", 13), t("newWorld"))
+	next.addEventListener("click", () => {
+		actions.onNewWorld()
+		next.blur()
 	})
-	pane.addButton({ title: t("newWorld") }).on("click", actions.onNewWorld)
+	const palette = choice(
+		t("palette"),
+		PALETTES.map((entry) => ({ text: t(entry.name), value: entry.name })),
+		params.palette,
+		(value) => {
+			params.palette = value
+		},
+	)
+	const definition = choice(
+		t("definition"),
+		[
+			{ text: t("low"), value: "70000" },
+			{ text: t("medium"), value: "120000" },
+			{ text: t("high"), value: "170000" },
+		],
+		String(params.cells),
+		(value) => {
+			params.cells = Number(value)
+			actions.onDefinition()
+		},
+	)
+	// One setting a line; the world's line ends with "Next".
+	const worldLine = document.createElement("div")
+	worldLine.className = "world-line"
+	worldLine.append(world.field, next)
+	element.append(worldLine, palette.field, definition.field)
 
 	return {
-		refresh: () => pane.refresh(),
+		element,
 		showWorld: (id) => {
-			following = true
-			picker.value = id ?? RANDOM_RULE
-			following = false
+			world.select.value = id ?? RANDOM_RULE
 		},
-		dispose: () => pane.dispose(),
 	}
 }

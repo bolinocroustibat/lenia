@@ -1,10 +1,16 @@
+import type { UiKey } from "../sim/worlds"
+
 /**
  * An ambiance is a full look: background, the color of each kind of matter,
  * and how light, glow and trails behave. Colors are written in sRGB hex and
  * blended in linear light.
  */
 export interface Ambiance {
-	name: string
+	/**
+	 * Its id, and the key of its name in the `ui` words of worlds.json: an
+	 * environment where bacteria live.
+	 */
+	name: UiKey
 	background: string
 	/** Color of each channel (red, green, blue matter). */
 	colors: readonly [string, string, string]
@@ -32,9 +38,9 @@ export interface Ambiance {
 	paper: number
 }
 
-/** The look: the green glow and afterglow of an old cathode-ray screen. */
-export const PHOSPHORE: Ambiance = {
-	name: "Phosphore",
+/** Abyss: the green glow of light-making bacteria in the deep, like an old cathode-ray screen. */
+export const ABYSS: Ambiance = {
+	name: "abyss",
 	background: "#010603",
 	colors: ["#0f8f3a", "#39ff6a", "#d8ffcf"],
 	ink: 0,
@@ -52,19 +58,19 @@ export const PHOSPHORE: Ambiance = {
 	paper: 0,
 }
 
-/** Aurora: sea green, violet and pink glowing in a violet night. */
-export const AURORE: Ambiance = {
-	...PHOSPHORE,
-	name: "Aurore",
+/** Hot spring: the sea green, violet and pink mats of bacteria around a hot spring, at night. */
+export const HOT_SPRING: Ambiance = {
+	...ABYSS,
+	name: "hotSpring",
 	background: "#03020c",
 	colors: ["#1ff2a6", "#7b2cff", "#ff5fb0"],
 	core: 0.3,
 }
 
-/** A lagoon: gold, coral and cream glowing over deep teal water. */
-export const LAGUNE: Ambiance = {
-	...PHOSPHORE,
-	name: "Lagune",
+/** Lagoon: gold, coral and cream glowing over deep teal water. */
+export const LAGOON: Ambiance = {
+	...ABYSS,
+	name: "lagoon",
 	background: "#0f4652",
 	colors: ["#ffb703", "#ff5d73", "#fbf3dc"],
 	exposure: 1.1,
@@ -76,7 +82,7 @@ export const LAGUNE: Ambiance = {
 
 /** Settings shared by the palettes where matter is ink on paper. */
 const INK: Omit<Ambiance, "name" | "background" | "colors"> = {
-	...PHOSPHORE,
+	...ABYSS,
 	ink: 1,
 	core: 0,
 	bloom: 0,
@@ -87,29 +93,29 @@ const INK: Omit<Ambiance, "name" | "background" | "colors"> = {
 	paper: 0.6,
 }
 
-/** Prussian blue, ochre and black ink on cream paper. */
-export const PRUSSE: Ambiance = {
+/** Agar: a culture in a Petri dish, Prussian blue, ochre and black ink on cream. */
+export const AGAR: Ambiance = {
 	...INK,
-	name: "Prusse",
+	name: "agar",
 	background: "#f0eadb",
 	colors: ["#1d4e7a", "#c98a2b", "#1a1a1a"],
 }
 
-/** Risograph: blue, fluorescent pink and yellow on off-white paper. */
-export const RISO: Ambiance = {
+/** Salt marsh: the pink basins of a saltern, risograph blue, pink and yellow on off-white. */
+export const SALT_MARSH: Ambiance = {
 	...INK,
-	name: "Riso",
+	name: "saltMarsh",
 	background: "#f5f1e8",
 	colors: ["#0078bf", "#ff48b0", "#ffd400"],
 }
 
 /** The palettes offered in the panel, the default first. */
 export const PALETTES: readonly Ambiance[] = [
-	LAGUNE,
-	PHOSPHORE,
-	AURORE,
-	PRUSSE,
-	RISO,
+	LAGOON,
+	ABYSS,
+	HOT_SPRING,
+	AGAR,
+	SALT_MARSH,
 ]
 
 /** Every number an ambiance hands the shaders, colors in linear light. */

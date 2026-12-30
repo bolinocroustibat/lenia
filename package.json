@@ -8,9 +8,6 @@
 		"preview": "bunx --bun vite preview",
 		"check": "biome check --write ."
 	},
-	"dependencies": {
-		"tweakpane": "^4.0.5"
-	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.2",
 		"@webgpu/types": "^0.1.74",

@@ -32,47 +32,152 @@ body.idle canvas {
 	cursor: none;
 }
 
-/* The panel: folded, translucent, gone when the visitor is still. */
-.art-pane {
-	opacity: 0.72;
-	transition: opacity 0.8s ease;
-}
-
-.art-pane:hover {
-	opacity: 1;
-}
-
-body.idle .art-pane,
-body.ui-hidden .art-pane {
-	opacity: 0;
-	pointer-events: none;
-}
-
-.world-title {
+/* The world panel: name, label and text, then the settings at its foot. It
+   shows while the mouse moves, while the text is read (then the text folds
+   away) and while the rule's details are open (the label, or P). */
+.world-panel {
 	position: fixed;
 	left: 2rem;
 	bottom: 1.6rem;
-	max-width: min(34rem, calc(100vw - 4rem));
-	color: rgba(236, 255, 236, 0.86);
-	/* A dark halo keeps the text legible over bright matter. */
-	text-shadow:
-		0 0 3px rgba(0, 0, 0, 0.9),
-		0 0 12px rgba(0, 0, 0, 0.7);
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	width: min(34rem, calc(100vw - 4rem));
+	max-height: calc(100vh - 3.2rem);
+	padding: 0.8rem 1.1rem 0.7rem;
+	/* One dark, translucent backdrop on every palette: the matter's colors
+	   read on it, and the text reads over moving matter. */
+	background: rgba(4, 10, 12, 0.62);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 6px;
+	color: rgba(240, 244, 240, 0.9);
 	font-family:
 		"Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 	letter-spacing: 0.08em;
 	opacity: 0;
 	transform: translateY(6px);
 	transition:
-		opacity 2.4s ease,
-		transform 2.4s ease;
+		opacity 1.2s ease,
+		transform 1.2s ease,
+		width 0.45s ease;
 	pointer-events: none;
-	user-select: none;
+	z-index: 2;
 }
 
-.world-title.visible {
+body:not(.idle) .world-panel,
+.world-panel.reading,
+.world-panel.open,
+.world-panel:focus-within {
 	opacity: 1;
 	transform: none;
+	pointer-events: auto;
+}
+
+/* H keeps it hidden, unless the details are open. */
+body.ui-hidden .world-panel:not(.open) {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Open, the panel widens, smoothly, for the steps and the perceptions. */
+.world-panel.open {
+	width: min(66rem, calc(100vw - 4rem));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.world-panel,
+	.world-more svg {
+		transition: none;
+	}
+
+	.rule-details.unfolding {
+		animation: none;
+	}
+}
+
+.world-scroll {
+	min-height: 0;
+	overflow: auto;
+	/* Room for a scrollbar drawn over the content. */
+	padding-right: 0.8rem;
+}
+
+/* The settings: discreet selectors in the text's own type. */
+.world-controls {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.4rem;
+	margin-top: 0.6rem;
+	padding-top: 0.5rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	font-size: 0.9rem;
+	letter-spacing: 0.02em;
+}
+
+.world-line,
+.world-field {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+/* The names line up, the selectors after them. */
+.world-field > span:first-child {
+	min-width: 6.2rem;
+	opacity: 0.7;
+}
+
+.world-select select {
+	min-width: 10rem;
+}
+
+/* Small bordered boxes, a chevron on the selectors: they read as controls. */
+.world-select {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+.world-select svg {
+	position: absolute;
+	right: 0.5rem;
+	pointer-events: none;
+}
+
+.world-select select,
+.world-next {
+	appearance: none;
+	padding: 0.05rem 1.5rem 0.1rem 0.55rem;
+	background: rgba(255, 255, 255, 0.07);
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	border-radius: 4px;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	cursor: pointer;
+}
+
+.world-next {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding-right: 0.6rem;
+}
+
+.world-select select:hover,
+.world-select select:focus-visible,
+.world-next:hover,
+.world-next:focus-visible {
+	background: rgba(255, 255, 255, 0.15);
+	border-color: rgba(255, 255, 255, 0.45);
+}
+
+.world-field select option {
+	background: #0b1416;
+	color: #eef2ee;
 }
 
 .world-name {
@@ -80,38 +185,26 @@ body.ui-hidden .art-pane {
 	font-style: italic;
 }
 
-.world-seed {
-	font-size: 0.8rem;
-	opacity: 0.55;
+/* The line under the name, as on a museum label. */
+.world-cartel {
+	font-size: 0.85rem;
+	opacity: 0.6;
 	font-variant-numeric: tabular-nums;
-	text-decoration: underline dotted;
-	text-underline-offset: 0.25em;
-	transition: opacity 0.3s ease;
-}
-
-/* Only the label takes clicks (it opens the rule sheet), and only while the
-   title shows: the rest of the title lets clicks through to sow matter. */
-.world-title.visible .world-seed {
-	pointer-events: auto;
-	cursor: pointer;
-}
-
-.world-title.visible .world-seed:hover {
-	opacity: 0.9;
 }
 
 .world-heading {
 	display: flex;
-	align-items: baseline;
-	gap: 0.8rem;
+	flex-direction: column;
+	gap: 0.05rem;
 }
 
 .world-text {
+	max-width: 32rem;
 	margin-top: 0.5rem;
 	font-size: 1rem;
 	line-height: 1.45;
 	letter-spacing: 0.02em;
-	opacity: 0.78;
+	opacity: 0.85;
 	text-wrap: pretty;
 }
 
@@ -119,106 +212,178 @@ body.ui-hidden .art-pane {
 	margin: 0 0 0.45rem;
 }
 
-.world-text:empty {
+/* Once read, the text folds away, leaving the name and the settings. */
+.world-panel:not(.reading):not(.open) .world-text {
 	display: none;
 }
 
-/* The rule's equations and parameters, opened from the title's label or with P. */
-.rule-sheet {
-	position: fixed;
-	top: 1rem;
-	left: 1rem;
-	max-width: calc(100vw - 2rem);
-	max-height: calc(100vh - 2rem);
-	overflow: auto;
-	padding: 0.9rem 1.1rem 1rem;
-	background: rgba(1, 8, 4, 0.86);
-	border: 1px solid rgba(120, 255, 150, 0.18);
-	border-radius: 6px;
-	color: rgba(226, 255, 226, 0.88);
-	font:
-		12px / 1.5 ui-monospace,
-		"SF Mono",
-		Menlo,
-		monospace;
-	z-index: 2;
-}
-
-.rule-sheet[hidden] {
-	display: none;
-}
-
-.rule-sheet h2 {
-	margin: 0 2rem 0.5rem 0;
-	font-size: 13px;
-	font-weight: 600;
-}
-
-.rule-equations p,
-.rule-globals {
-	margin: 0;
-}
-
-.rule-globals {
-	margin: 0.5rem 0 0.6rem;
-	opacity: 0.75;
-}
-
-.rule-sheet table {
-	border-collapse: collapse;
-	font-variant-numeric: tabular-nums;
-}
-
-.rule-sheet th,
-.rule-sheet td {
-	padding: 1px 0.7rem 1px 0;
-	text-align: right;
+/* A matter's name in the texts, after a dot of its color. */
+.matter {
 	white-space: nowrap;
 }
 
-.rule-sheet th {
-	font-weight: 400;
-	opacity: 0.55;
-	border-bottom: 1px solid rgba(120, 255, 150, 0.18);
+.matter::before {
+	content: "";
+	display: inline-block;
+	width: 0.55em;
+	height: 0.55em;
+	margin-right: 0.3em;
+	border-radius: 50%;
+	background: currentColor;
 }
 
-.rule-sheet th:nth-child(2),
-.rule-sheet td:nth-child(2),
-.rule-sheet th:last-child,
-.rule-sheet td:last-child {
-	text-align: left;
-}
-
-.rule-close {
-	position: absolute;
-	top: 0.4rem;
-	right: 0.6rem;
+/* The link that opens the rule's details, and folds them again. */
+.world-more {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin: 0.15rem 0 0;
+	padding: 0;
 	background: none;
 	border: none;
 	color: inherit;
-	font-size: 18px;
+	font: inherit;
+	font-size: 0.95rem;
+	font-style: italic;
+	letter-spacing: 0.04em;
+	text-decoration: underline dotted;
+	text-underline-offset: 0.25em;
+	opacity: 0.75;
 	cursor: pointer;
-	opacity: 0.6;
 }
 
-.rule-close:hover {
+.world-more:hover,
+.world-more:focus-visible {
 	opacity: 1;
 }
 
-/* On paper palettes, dark text with a pale halo, and a paper-colored sheet. */
-body.paper .world-title {
-	color: rgba(20, 18, 14, 0.88);
-	text-shadow:
-		0 0 3px rgba(250, 246, 236, 0.95),
-		0 0 12px rgba(250, 246, 236, 0.8);
+.world-more svg {
+	transition: transform 0.3s ease;
 }
 
-body.paper .rule-sheet {
-	background: rgba(250, 246, 236, 0.92);
-	border-color: rgba(40, 30, 20, 0.2);
-	color: rgba(20, 18, 14, 0.88);
+.world-panel.open .world-more svg {
+	transform: rotate(180deg);
 }
 
-body.paper .rule-sheet th {
-	border-bottom-color: rgba(40, 30, 20, 0.2);
+/* The rule's details: the model as steps, each in words with its formula,
+   then each perception in a sentence beside a drawing of its rings. */
+/* Just opened: the details unroll and fade in. */
+.rule-details.unfolding {
+	overflow: hidden;
+	animation: unfold 0.5s ease-out;
+}
+
+@keyframes unfold {
+	from {
+		max-height: 0;
+		opacity: 0;
+	}
+	to {
+		max-height: 100vh;
+		opacity: 1;
+	}
+}
+
+.rule-details {
+	margin: 0.4rem 0 0.6rem;
+	padding-top: 0.6rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	letter-spacing: 0.02em;
+}
+
+.rule-intro {
+	max-width: 46rem;
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+.rule-steps {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 0.8rem;
+	margin: 0.7rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rule-step {
+	padding: 0.55rem 0.7rem 0.6rem;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 5px;
+}
+
+.rule-step-title {
+	font-size: 1.1rem;
+	font-weight: 500;
+}
+
+.rule-step-text {
+	margin: 0.2rem 0 0.4rem;
+	font-size: 0.95rem;
+	line-height: 1.32;
+	opacity: 0.85;
+	text-wrap: pretty;
+}
+
+.rule-formula,
+.rule-numbers {
+	font:
+		11.5px / 1.45 ui-monospace,
+		"SF Mono",
+		Menlo,
+		monospace;
+	letter-spacing: 0;
+}
+
+.rule-formula {
+	margin: 0;
+	opacity: 0.7;
+}
+
+.rule-numbers {
+	opacity: 0.55;
+	white-space: nowrap;
+}
+
+.rule-perceptions-heading {
+	display: flex;
+	align-items: baseline;
+	gap: 0.8rem;
+	margin-top: 1rem;
+}
+
+.rule-perceptions-heading h3 {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 500;
+}
+
+.rule-perceptions {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+	gap: 0.3rem 1.8rem;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rule-perception {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-size: 0.95rem;
+	line-height: 1.3;
+}
+
+.rule-perception p {
+	margin: 0;
+}
+
+.perception-rings {
+	flex: none;
+}
+
+.perception-center {
+	fill: rgba(240, 244, 240, 0.9);
 }

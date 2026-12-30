@@ -5,7 +5,7 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 ## What this is
 
 An art piece: a standalone TypeScript / WebGPU **Flow Lenia** world that runs
-by itself, with a minimal UI (speed, definition, a world selector, new world; the title's label opens the rule's numbers; Space pauses). One curated world runs
+by itself, with a minimal UI: one panel, bottom left, with the world's name and text and, at its foot, one setting a line: the world (with "Next" beside it, the next of the shuffled deck), the colors and the definition (no UI library; the pace is fixed); a link under its text opens the rule's details; Space pauses. One curated world runs
 **classic Lenia** instead. The field lives in rgba32float textures: RGB = three
 kinds of matter. It advances with a ping-pong step, in compute shaders.
 There is no WebGL2 fallback: browsers without WebGPU get an error message.
@@ -20,13 +20,6 @@ This folder uses **Bun** and **Biome**, not the generic Python workflow.
 - `bun run check` (Biome format + lint, writes fixes)
 
 Do not use `uv` or `python` here.
-
-## Known noise
-
-`tsc --noEmit` reports errors like `addBinding` / `addButton` / `refresh`
-"does not exist on type 'Pane'". This is a `typescript@7.0.2` (native-port
-preview) type-resolution issue with tweakpane, not a real bug.
-Trust `bun run build`, which passes.
 
 ## The simulation (Flow Lenia)
 
@@ -74,7 +67,7 @@ world from the same seed) is the main lever. Tried and dropped: a tiled
 affinity (the texture cache already did its work; the FFT replaced it
 since), and 16 × 16 workgroups for the per-cell passes (no faster than
 8 × 8; 4 × 4 is twice as slow).
-`main.ts` runs `speed` steps per frame at 60 frames a second (so the pace
+`main.ts` runs `SPEED` (3) steps per frame at 60 frames a second (so the pace
 does not depend on the screen's rate); it lowers that, then coarsens cells (the world
 then starts over from its seed; cells stay coarse for the rest of the visit),
 when frames run long.
@@ -104,6 +97,9 @@ when a world loads, and the renderer never knows which one runs.
 - Aquarium swarm and replicator (three channels, 15 kernels, from main):
   several copies never flooded in 16 000 steps. Swarm copies die in
   collisions until a few are left.
+- Classic worlds are named after their creature (Hydrogeminium natans,
+  Catenopteryx increscens…; the cartel then credits Bert Chan); their ids
+  (`swimmer`, `school`, `lanterns`, `colony`, `chain`) stay as they were.
 - Colony ("division well", found #94 in Chan's 213.json) and Chain
   (Catenopteryx increscens, animals.json) came from a survey of 47 creatures
   of his catalogs whose kernels and growth match ours. Colony divides into
@@ -122,15 +118,18 @@ when a world loads, and the renderer never knows which one runs.
   [src/worlds.json](src/worlds.json) (`languages`: the first is the fallback).
   Each entry points to its rule: a Flow `rule` number, or a classic `creature`
   id registered in `CREATURES` ([src/sim/worlds.ts](src/sim/worlds.ts)). The
-  interface's own words (panel, title, rule sheet) are there too, under `ui`
+  interface's own words (settings, world panel, rule details) are there too, under `ui`
   (`uiText`); add a key to `UiKey` with each new one. Texts
   follow the browser's language (French when we lack it); `lang=en` in the
-  URL hash forces one, and only then is it kept in the URL. A text has three
-  lines, shown as paragraphs: what the model does (the same words for every
-  world of that model; the model's name is in the label beside the world's
-  name, not in the text), this world's rule in plain words, then
-  "À observer :" / "Watch for:". It stays on screen long enough to be read
-  (`I` shows it again). Rewrite it if a world's rule changes.
+  URL hash forces one, and only then is it kept in the URL. A text has two
+  lines, shown as paragraphs: this world's rule in plain words, then what
+  happens there, said as what follows from it (fluent and didactic; the
+  openings vary). What the model does is said once per
+  model, at the top of the rule's details (`flowIntro`, `classicIntro`). Texts never name the matter by a color (each
+  palette shows it differently): they write `[matière 2]` / `[matter 2]`, which
+  `appendMatterText` ([src/ui/matter.ts](src/ui/matter.ts)) shows after a dot,
+  in that matter's palette color; the rule details name it the same way. It stays on screen long enough to be read,
+  then folds away (`I` shows it again). Rewrite it if a world's rule changes.
 - Two numbers make a world: the **rule** (what the matter does) and the
   **seed** (the matter it starts from). A Flow rule is one integer:
   `generateWorld` ([src/sim/genome.ts](src/sim/genome.ts)) draws 15 kernels
@@ -156,18 +155,33 @@ when a world loads, and the renderer never knows which one runs.
   Rule 236, Necklaces, was the liveliest by eye: 30 to 43 % of its matter
   moves (seeds 11, 22, 33), against 7 to 31 % for Plankton.
 
-## Rule sheet
+## World panel and rule details
 
-[src/ui/ruleSheet.ts](src/ui/ruleSheet.ts) (click the model and rule label of the world's title, or `P`) shows the
-loaded rule's equations and one row per kernel. Its equations are written by
-hand: rewrite them if a shader's formula changes.
+One panel ([src/ui/overlay.ts](src/ui/overlay.ts)), bottom left: the world's
+name, a line under it as on a museum label (`worldCartel`: "Flow Lenia, règle n° 236,
+graine 11", updated when the world is sown again), and its text; the text
+folds once read. A link under the text ("Comment ça marche" / "How it
+works", the `showRule` word), or `P`, unfolds below it, with a short animation, the rule's details
+([src/ui/ruleDetails.ts](src/ui/ruleDetails.ts)): what the model does, then
+its steps, verbs that end the intro's sentence ("At each point and each
+moment, they:" perceive, judge, choose their way, move; classic: perceives,
+judges, grows or fades), each with a sentence and its formula, then each
+kernel in a sentence ("matter 2 seeks a density of 0.14 of matter 1, within
+12 cells"; "of itself" when it looks at its own kind; its other numbers
+small) beside a drawing of its rings; the
+words are `ui` keys in worlds.json. The panel then widens and stays until
+closed. The visitor's word
+for a kernel is **perception** (in the texts too): it looks at one kind of
+matter in rings around each point and acts on one kind. The equations are
+written by hand: rewrite them, and their sentences, if a shader's formula
+changes.
 
 ## Rendering
 
 [src/render/](src/render/): `display.ts` (a half-float copy of the field,
 which the sampler can filter without an optional feature, then scene +
 composite), `bloom.ts`,
-`palettes.ts` (`PALETTES`, offered in the panel: Lagune, the default, Phosphore and Aurore glow; Prusse and Riso are ink on paper, and turn the page's text dark through `body.paper`), and `renderWgsl.ts`. Colors are sRGB hex in the palette, converted to
+`palettes.ts` (`PALETTES`, offered in the panel as "Couleurs" / "Colors", named after places where bacteria live, their names `ui` words: Lagoon, the default, Abyss and Hot spring glow; Agar and Salt marsh are ink on paper; the texts keep their dark backdrop on every palette), and `renderWgsl.ts`. Colors are sRGB hex in the palette, converted to
 linear; the composite converts back. The `ink` value mixes the additive light
 mode (0) with the subtractive ink mode (1).
 

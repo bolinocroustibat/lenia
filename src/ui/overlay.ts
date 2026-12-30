@@ -1,3 +1,5 @@
+import { appendMatterText } from "./matter"
+
 /** Hide the cursor and the panel after this long without the mouse moving. */
 const IDLE_MS = 3000
 /** The name and text stay this long, plus the time to read the text… */
@@ -5,64 +7,100 @@ const TITLE_MS = 5000
 /** …at about 17 characters a second (a slow, unhurried reading). */
 const MS_PER_CHARACTER = 60
 
+/** A small chevron, pointing down; CSS turns it up while the details are open. */
+function chevron(): SVGSVGElement {
+	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg")
+	svg.setAttribute("width", "10")
+	svg.setAttribute("height", "10")
+	svg.setAttribute("viewBox", "0 0 16 16")
+	svg.setAttribute("aria-hidden", "true")
+	const path = document.createElementNS("http://www.w3.org/2000/svg", "path")
+	path.setAttribute("d", "M3.5 6 L8 10.5 L12.5 6")
+	path.setAttribute("fill", "none")
+	path.setAttribute("stroke", "currentColor")
+	path.setAttribute("stroke-width", "1.8")
+	svg.append(path)
+	return svg
+}
+
+/** What the world panel shows. */
+export interface WorldPanel {
+	name: string
+	/** The line under the name: model, rule and seed (worldCartel). */
+	cartel: string
+	/** Two lines: the rule, what to watch. */
+	text: string
+	/** The rule's equations and numbers, built when opened. */
+	details: () => HTMLElement
+}
+
 /**
- * The quiet layer over the canvas: the world's name and its short text, which
- * fade out, and the idle state that hides the panel and cursor.
+ * The quiet layer over the canvas: the world panel and the idle state.
+ * The panel holds the world's name, its text (shown long enough to be read,
+ * then folded away), the settings at its foot, and the rule's details,
+ * opened from the "How it works" link or with P. It shows while the mouse moves, while
+ * the text is read and while the details are open; the cursor hides with it.
  */
 export class Overlay {
-	private readonly title: HTMLDivElement
+	private readonly panel: HTMLDivElement
+	/** Name, text and details, which scroll above the settings. */
+	private readonly scroll: HTMLDivElement
+	private shown: WorldPanel | undefined
+	private open = false
 	private idleTimer = 0
-	private titleTimer = 0
+	private readTimer = 0
 	private hidden = false
 	private readonly abort = new AbortController()
 
 	/**
-	 * @param onCode Called when the model and rule label is clicked.
-	 * @param codeHint Tooltip of that label.
+	 * @param openHint Words of the link that opens the details ("How it works").
+	 * @param closeHint Its words while they are open ("Fold").
+	 * @param controls The settings, kept at the panel's foot.
 	 */
 	constructor(
-		private readonly onCode: () => void,
-		private readonly codeHint: string,
+		private readonly openHint: string,
+		private readonly closeHint: string,
+		controls: HTMLElement,
 	) {
-		this.title = document.createElement("div")
-		this.title.className = "world-title"
-		document.body.appendChild(this.title)
+		this.panel = document.createElement("div")
+		this.panel.className = "world-panel"
+		this.scroll = document.createElement("div")
+		this.scroll.className = "world-scroll"
+		this.panel.append(this.scroll, controls)
+		document.body.appendChild(this.panel)
 		const wake = () => this.wake()
 		window.addEventListener("pointermove", wake, { signal: this.abort.signal })
 		window.addEventListener("pointerdown", wake, { signal: this.abort.signal })
 		this.wake()
 	}
 
-	showTitle(name: string, code: string, text: string): void {
-		this.title.innerHTML = ""
-		const heading = document.createElement("div")
-		heading.className = "world-heading"
-		const label = document.createElement("span")
-		label.className = "world-name"
-		label.textContent = name
-		const tag = document.createElement("span")
-		tag.className = "world-seed"
-		tag.textContent = code
-		tag.title = this.codeHint
-		tag.addEventListener("click", () => this.onCode())
-		heading.append(label, tag)
-		// One paragraph per line of the text: the model, the rule, what to watch.
-		const body = document.createElement("div")
-		body.className = "world-text"
-		for (const line of text.split("\n")) {
-			const paragraph = document.createElement("p")
-			paragraph.textContent = line
-			body.append(paragraph)
-		}
-		this.title.append(heading, body)
-		this.title.classList.add("visible")
-		window.clearTimeout(this.titleTimer)
-		this.titleTimer = window.setTimeout(
+	/** Show a world, its text long enough to be read. */
+	show(world: WorldPanel): void {
+		this.shown = world
+		this.render()
+		this.panel.classList.add("reading")
+		window.clearTimeout(this.readTimer)
+		this.readTimer = window.setTimeout(
 			() => {
-				this.title.classList.remove("visible")
+				this.panel.classList.remove("reading")
 			},
-			TITLE_MS + text.length * MS_PER_CHARACTER,
+			TITLE_MS + world.text.length * MS_PER_CHARACTER,
 		)
+	}
+
+	/** Show a new cartel line (the same world, sown again), the rest kept. */
+	setCartel(cartel: string): void {
+		if (!this.shown) return
+		this.shown = { ...this.shown, cartel }
+		const line = this.scroll.querySelector(".world-cartel")
+		if (line) line.textContent = cartel
+	}
+
+	/** P, or the link: open or close the rule's details. */
+	toggleDetails(): void {
+		if (!this.shown) return
+		this.open = !this.open
+		this.render(true)
 	}
 
 	/** H: keep the panel hidden even when the mouse moves. */
@@ -74,9 +112,56 @@ export class Overlay {
 	dispose(): void {
 		this.abort.abort()
 		window.clearTimeout(this.idleTimer)
-		window.clearTimeout(this.titleTimer)
-		this.title.remove()
+		window.clearTimeout(this.readTimer)
+		this.panel.remove()
 		document.body.classList.remove("idle", "ui-hidden")
+	}
+
+	/** @param unfold Animate the details in: they were just opened. */
+	private render(unfold = false): void {
+		const world = this.shown
+		if (!world) return
+		this.scroll.replaceChildren()
+		this.panel.classList.toggle("open", this.open)
+
+		const heading = document.createElement("div")
+		heading.className = "world-heading"
+		const name = document.createElement("span")
+		name.className = "world-name"
+		name.textContent = world.name
+		const cartel = document.createElement("span")
+		cartel.className = "world-cartel"
+		cartel.textContent = world.cartel
+		heading.append(name, cartel)
+		this.scroll.append(heading)
+
+		// One paragraph per line of the text.
+		const text = document.createElement("div")
+		text.className = "world-text"
+		for (const line of world.text.split("\n")) {
+			const paragraph = document.createElement("p")
+			appendMatterText(paragraph, line)
+			text.append(paragraph)
+		}
+		this.scroll.append(text)
+
+		// Says that there is more, and stays when the text has folded away.
+		const more = document.createElement("button")
+		more.className = "world-more"
+		more.append(this.open ? this.closeHint : this.openHint, chevron())
+		more.title = "P"
+		more.setAttribute("aria-expanded", String(this.open))
+		more.addEventListener("click", () => {
+			this.toggleDetails()
+			more.blur()
+		})
+		this.scroll.append(more)
+
+		if (this.open) {
+			const details = world.details()
+			if (unfold) details.classList.add("unfolding")
+			this.scroll.append(details)
+		}
 	}
 
 	private wake(): void {
