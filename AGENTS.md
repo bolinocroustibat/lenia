@@ -185,6 +185,18 @@ composite), `bloom.ts`,
 linear; the composite converts back. The `ink` value mixes the additive light
 mode (0) with the subtractive ink mode (1).
 
+## Page and sharing
+
+`index.html` holds the title ("lenia · adrien carpentier", as on the
+author's other sites), description, canonical URL
+(https://lenia.adriencarpentier.com/) and Open Graph tags. [public/](public/):
+`favicon.svg` (a soft creature in the Lagoon colors: a body of matter 1, a
+halo of matter 2, a nucleus of matter 3; `favicon.ico`,
+48 px, and `apple-touch-icon.png`, 180 px, are renders of it) and
+`og-image.jpg` (1200 × 630: six Flow worlds, seed 11 after 3000 steps, over
+a band with the title). They were rendered once in a headless browser, with
+no script kept: redo them if the palette or the worlds change.
+
 ## Seasons
 
 [src/cycles.ts](src/cycles.ts): a loop of four seasons (hold 70 s, fade 30 s)

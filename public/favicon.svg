@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>Lenia</title>
+	<!-- A soft creature: a lopsided body of matter 1 with a glowing core, rimmed with matter 2, a nucleus of matter 3 -->
+	<defs>
+		<radialGradient id="body" cx="0.42" cy="0.4" r="0.65">
+			<stop offset="0" stop-color="#ffd25a"/>
+			<stop offset="0.6" stop-color="#ffb703"/>
+			<stop offset="1" stop-color="#e0890a"/>
+		</radialGradient>
+		<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+	</defs>
+	<rect width="64" height="64" rx="14" fill="#0f4652"/>
+	<path d="M33 8 C46 7 57 17 55 31 C54 41 50 46 44 51 C37 57 25 57 18 51 C10 45 7 35 10 25 C13 15 22 9 33 8 Z" fill="#ff5d73" filter="url(#soft)" opacity="0.9"/>
+	<path d="M33 12 C44 11 52 20 51 31 C50 40 46 45 40 48 C34 52 25 52 19 47 C13 42 11 34 13 26 C16 17 24 12 33 12 Z" fill="url(#body)"/>
+	<path d="M28 22 C33 19 39 23 38 29 C37 34 31 36 27 33 C23 30 24 24 28 22 Z" fill="#fbf3dc"/>
+	<circle cx="41" cy="38" r="2.6" fill="#ff5d73"/>
+	<circle cx="22" cy="38" r="1.8" fill="#fbf3dc" opacity="0.85"/>
+</svg>
