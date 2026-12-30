@@ -5,7 +5,8 @@
 			"!dist",
 			"!scripts/222.json",
 			"!culture/.venv",
-			"!culture/runs"
+			"!culture/runs",
+			"!culture/finds"
 		]
 	},
 	"javascript": {

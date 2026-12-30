@@ -168,8 +168,8 @@ There is no stir any more: it moved matter without showing it.
 - The curated list, with names and texts in every language, is data:
   [src/worlds.json](src/worlds.json) (`languages`: the first is the fallback).
   Each entry holds its rule as a `genome` code, Flow (see below; Pollen,
-  Caravans and Tandems have 4 kinds of matter, Strangers 2) or classic (see Classic
-  Lenia; its `engine` must match the code's). The
+  Caravans and Tandems have 4 kinds of matter, Strangers 2) or classic (see
+  Classic Lenia; its `engine` must match the code's). The
   interface's own words (settings, world panel, rule details) are there too, under `ui`
   (`uiText`); add a key to `UiKey` with each new one. Texts
   follow the browser's language (French when we lack it); `lang=en` in the
@@ -373,6 +373,11 @@ search finds/ already holds (`--again` overrides). Raise the objective's
 - [search.py](culture/lenia_culture/search.py): sep-CMA-ES, 24 candidates
   a generation (× 3 seeds = one batch), IPOP restarts from the best so far.
   A run searches with one number of kinds of matter, its start's.
+- First find: Tandems (291e5b), from a random 4-kind genome in 4
+  generations (`finds/random4-first.json`): bodies of matter 2 of mass
+  100 to 900 travel at 0.02 to 0.09 cells a step with matter 4 riding
+  them, and divide; its score is 1 to 8 times Necklaces' and Pollen's over
+  seeds 11 to 66. Kept after a look in the piece.
 - Every find must be checked in the piece (its link, seeds 11, 22, 33, 4000
   steps) before it gets a name: the two physics drift apart.
 
