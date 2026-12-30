@@ -38,13 +38,17 @@ export interface WorldPanel {
  * The quiet layer over the canvas: the world panel and the idle state.
  * The panel holds the world's name, its text (shown long enough to be read,
  * then folded away), the settings at its foot, and the rule's details,
- * opened from the "How it works" link or with P. It shows while the mouse moves, while
+ * opened from the "How it works" link or with P. The link ends the foot,
+ * which the panel's bottom anchors: it stays put as the details open above
+ * it and the panel grows. It shows while the mouse moves, while
  * the text is read and while the details are open; the cursor hides with it.
  */
 export class Overlay {
 	private readonly panel: HTMLDivElement
 	/** Name, text and details, which scroll above the settings. */
 	private readonly scroll: HTMLDivElement
+	/** The link that opens and folds the details, at the foot. */
+	private readonly more: HTMLButtonElement
 	private shown: WorldPanel | undefined
 	private open = false
 	private idleTimer = 0
@@ -66,6 +70,14 @@ export class Overlay {
 		this.panel.className = "world-panel"
 		this.scroll = document.createElement("div")
 		this.scroll.className = "world-scroll"
+		this.more = document.createElement("button")
+		this.more.className = "world-more"
+		this.more.title = "P"
+		this.more.addEventListener("click", () => {
+			this.toggleDetails()
+			this.more.blur()
+		})
+		controls.append(this.more)
 		this.panel.append(this.scroll, controls)
 		document.body.appendChild(this.panel)
 		const wake = () => this.wake()
@@ -145,17 +157,11 @@ export class Overlay {
 		}
 		this.scroll.append(text)
 
-		// Says that there is more, and stays when the text has folded away.
-		const more = document.createElement("button")
-		more.className = "world-more"
-		more.append(this.open ? this.closeHint : this.openHint, chevron())
-		more.title = "P"
-		more.setAttribute("aria-expanded", String(this.open))
-		more.addEventListener("click", () => {
-			this.toggleDetails()
-			more.blur()
-		})
-		this.scroll.append(more)
+		this.more.replaceChildren(
+			this.open ? this.closeHint : this.openHint,
+			chevron(),
+		)
+		this.more.setAttribute("aria-expanded", String(this.open))
 
 		if (this.open) {
 			const details = world.details()

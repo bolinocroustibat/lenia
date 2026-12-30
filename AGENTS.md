@@ -5,7 +5,7 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 ## What this is
 
 An art piece: a standalone TypeScript / WebGPU **Flow Lenia** world that runs
-by itself, with a minimal UI: one panel, bottom left, with the world's name and text and, at its foot, one setting a line: the world (with "Next" beside it, the next of the shuffled deck), the colors and the definition (no UI library; the pace is fixed); a link under its text opens the rule's details; Space pauses. One curated world runs
+by itself, with a minimal UI: one panel, bottom left, with the world's name and text and, at its foot, one setting a line: the world (with "Next" beside it, the next of the shuffled deck), the colors and the definition (no UI library; the pace is fixed); a link that ends the foot opens the rule's details above it; Space pauses. One curated world runs
 **classic Lenia** instead. The field lives in rgba32float textures: RGB = three
 kinds of matter. It advances with a ping-pong step, in compute shaders.
 There is no WebGL2 fallback: browsers without WebGPU get an error message.
@@ -160,8 +160,9 @@ when a world loads, and the renderer never knows which one runs.
 One panel ([src/ui/overlay.ts](src/ui/overlay.ts)), bottom left: the world's
 name, a line under it as on a museum label (`worldCartel`: "Flow Lenia, règle n° 236,
 graine 11", updated when the world is sown again), and its text; the text
-folds once read. A link under the text ("Comment ça marche" / "How it
-works", the `showRule` word), or `P`, unfolds below it, with a short animation, the rule's details
+folds once read. A link at the panel's foot, under the settings ("Comment ça
+marche" / "How it works", the `showRule` word; the panel's bottom anchors it,
+so it never moves), or `P`, unfolds between the text and the settings, with a short animation, the rule's details
 ([src/ui/ruleDetails.ts](src/ui/ruleDetails.ts)): what the model does, then
 its steps, verbs that end the intro's sentence ("At each point and each
 moment, they:" perceive, judge, choose their way, move; classic: perceives,

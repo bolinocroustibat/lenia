@@ -30,7 +30,7 @@ This page also runs **Flow Lenia**, by Erwan Plantec, Gautier Hamon, Mayalen Etc
 | `H`     | hide the panel                   |
 | `S`     | save a PNG                       |
 
-One panel, bottom left, shows the world's name and text, with the world, the colors and the definition at its foot. It and the cursor fade out after three seconds without mouse movement. A link under the text, "How it works" (or `P`), unfolds how the rule works: the model in a few steps, then each perception (a kernel) in a sentence beside a drawing of its rings.
+One panel, bottom left, shows the world's name and text, with the world, the colors and the definition at its foot. It and the cursor fade out after three seconds without mouse movement. A link at its foot, "How it works" (or `P`), unfolds above the settings how the rule works: the model in a few steps, then each perception (a kernel) in a sentence beside a drawing of its rings.
 
 ## Run
 
