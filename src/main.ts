@@ -25,7 +25,7 @@ import {
 	KERNEL_SCALE,
 	randomSeed,
 } from "./sim/genome"
-import type { Simulation, Stir } from "./sim/simulation"
+import type { Simulation } from "./sim/simulation"
 import {
 	languageFromHash,
 	localize,
@@ -50,8 +50,10 @@ import { ruleDetails } from "./ui/ruleDetails"
 import { soundToggle } from "./ui/sound"
 import { versionLink } from "./ui/version"
 
-/** A drag moves matter by this share of the pointer's own motion. */
-const STIR_GAIN = 0.35
+/** A tap sows a blob this wide, in KERNEL_SCALE units… */
+const TAP_RADIUS = 0.9
+/** …a stroke, a thin trace (the same density along it as a tap's blob). */
+const TRACE_RADIUS = 0.35
 
 /** Seconds between checks that a world whose matter is not conserved still lives. */
 const HEALTH_CHECK_S = 5
@@ -133,6 +135,8 @@ async function start(): Promise<void> {
 	/** Seed for the next load; a fresh one is drawn when unset. */
 	let pendingSeed = seedFromHash(window.location.hash)
 	let sown = 0
+	/** The kind of matter the stroke under way sows. */
+	let strokeKind = 0
 	let stepCredit = 0
 	let budget = 1
 	let frameMs = 16
@@ -288,26 +292,27 @@ async function start(): Promise<void> {
 		sim.densityScale = season.density
 
 		// Visitor.
-		const { taps, drag } = pointer.frame()
+		// Each tap and each stroke sows the next kind of matter in turn.
+		const { taps, traces } = pointer.frame()
+		const kinds = world?.rule.engine === "flow" ? world.rule.channels : 3
 		for (const tap of taps) {
 			const [x, y] = toCells(tap.x, tap.y)
-			const kinds = world?.rule.engine === "flow" ? world.rule.channels : 3
 			const amount = new Array<number>(kinds).fill(0)
 			amount[sown % kinds] = 1
 			sown++
-			sim.sow(x, y, KERNEL_SCALE * 0.9, amount)
+			sim.sow({ x, y }, { x, y }, KERNEL_SCALE * TAP_RADIUS, amount)
 		}
-		let stir: Stir | undefined
-		if (drag) {
-			const [x, y] = toCells(drag.x, drag.y)
-			const scale = sim.gridWidth / canvas.clientWidth
-			stir = {
-				x,
-				y,
-				vx: drag.dx * scale * STIR_GAIN,
-				vy: drag.dy * scale * STIR_GAIN,
-				radius: KERNEL_SCALE * 0.8,
-			}
+		for (const trace of traces) {
+			if (trace.start) strokeKind = sown++ % kinds
+			const [x0, y0] = toCells(trace.x0, trace.y0)
+			const [x1, y1] = toCells(trace.x1, trace.y1)
+			const radius = KERNEL_SCALE * TRACE_RADIUS
+			// A short piece adds less: overlapping pieces then lay down about
+			// as much as one long one, however slowly the pointer moves.
+			const length = Math.hypot(x1 - x0, y1 - y0)
+			const amount = new Array<number>(kinds).fill(0)
+			amount[strokeKind % kinds] = length / (length + 2 * radius)
+			sim.sow({ x: x0, y: y0 }, { x: x1, y: y1 }, radius, amount)
 		}
 
 		// Simulation, with fewer steps when frames run long.
@@ -331,7 +336,7 @@ async function start(): Promise<void> {
 			stepCredit += SPEED * season.tempo * budget * PACE_FPS * elapsed
 			let steps = 0
 			while (stepCredit >= 1 && steps < MAX_STEPS) {
-				sim.step(stir)
+				sim.step()
 				stepCredit -= 1
 				steps++
 			}
@@ -448,7 +453,7 @@ async function start(): Promise<void> {
 					pendingSeed = nextSeed
 				},
 				steps: async (count: number) => {
-					for (let i = 0; i < count; i++) sim.step(undefined)
+					for (let i = 0; i < count; i++) sim.step()
 					await gpu.device.queue.onSubmittedWorkDone()
 				},
 				mass: () => sim.mass(),

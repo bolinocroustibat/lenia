@@ -157,6 +157,19 @@ export function dispatchCells(
  * less than the integer modulo of `wrapCell`, which made the convolutions
  * about three times slower in WebGL2.
  */
+// Distance from a cell's center to the segment a-b (in cells), across the
+// torus's wrap: what the visitor sows, a tap (a = b) or a stroke.
+export const SEGMENT_WGSL = /* wgsl */ `
+fn segmentDistance(cell: vec2i, size: vec2i, a: vec2f, b: vec2f) -> f32 {
+	let sizeF = vec2f(size);
+	var p = vec2f(cell) + 0.5 - a;
+	p = p + sizeF * 0.5 - floor((p + sizeF * 0.5) / sizeF) * sizeF - sizeF * 0.5;
+	let ab = b - a;
+	let t = clamp(dot(p, ab) / max(dot(ab, ab), 1e-6), 0.0, 1.0);
+	return length(p - ab * t);
+}
+`
+
 export const WGSL_FIELD = /* wgsl */ `
 fn wrapNear(cell: vec2i, size: vec2i) -> vec2i {
 	let over = select(cell, cell - size, cell >= size);

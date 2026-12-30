@@ -20,8 +20,6 @@ import {
 	patternSize,
 } from "./classicCreatures"
 import {
-	ADVECT_BYTES,
-	ADVECT_WGSL,
 	CLASSIC_RULE_BYTES,
 	CLASSIC_STAMP_BYTES,
 	CLASSIC_STAMP_WGSL,
@@ -29,7 +27,7 @@ import {
 } from "./classicWgsl"
 import { stretchField } from "./flow"
 import { STRETCH_WGSL } from "./flowWgsl"
-import type { Simulation, Stir } from "./simulation"
+import type { Point, Simulation } from "./simulation"
 
 /**
  * Reseed when matter covers more than this share of the field's cells (a
@@ -56,10 +54,8 @@ export class ClassicSimulation implements Simulation {
 	private creature: ClassicCreature | undefined
 	private readonly convolution: FftConvolution
 	private readonly ruleBuffer: GPUBuffer
-	private readonly stirBuffer: GPUBuffer
 	private readonly stampBuffer: GPUBuffer
 	private readonly stepPipeline: GPUComputePipeline
-	private readonly advectPipeline: GPUComputePipeline
 	private readonly stampPipeline: GPUComputePipeline
 	private readonly stretchPipeline: GPUComputePipeline
 	/** Channels the rule writes: where a tap sows. */
@@ -67,14 +63,12 @@ export class ClassicSimulation implements Simulation {
 	/** Matter right after `seed`: the yardstick for extinctions. */
 	private sownMass = 0
 	/** Bind groups of the step's passes, by the field texture each reads. */
-	private advectGroups = new Map<GPUTexture, GPUBindGroup>()
 	private stepGroups = new Map<GPUTexture, GPUBindGroup>()
 
 	constructor(private readonly gpu: Gpu) {
 		const device = gpu.device
 		this.convolution = new FftConvolution(device, gpu.timer)
 		this.stepPipeline = computePipeline(device, CLASSIC_WGSL, "classic")
-		this.advectPipeline = computePipeline(device, ADVECT_WGSL, "advect")
 		this.stampPipeline = computePipeline(
 			device,
 			CLASSIC_STAMP_WGSL,
@@ -82,7 +76,6 @@ export class ClassicSimulation implements Simulation {
 		)
 		this.stretchPipeline = computePipeline(device, STRETCH_WGSL, "stretch")
 		this.ruleBuffer = storageBuffer(device, CLASSIC_RULE_BYTES, "classic rule")
-		this.stirBuffer = uniformBuffer(device, ADVECT_BYTES, "classic stir")
 		this.stampBuffer = uniformBuffer(
 			device,
 			CLASSIC_STAMP_BYTES,
@@ -111,7 +104,6 @@ export class ClassicSimulation implements Simulation {
 		}
 		this.field = next
 		this.convolution.resize(width, height)
-		this.advectGroups = new Map()
 		this.stepGroups = new Map()
 		this.width = width
 		this.height = height
@@ -193,14 +185,28 @@ export class ClassicSimulation implements Simulation {
 		this.sownMass = mass
 	}
 
-	/** Noise around (x, y): the rule decides whether it lives. */
-	sow(x: number, y: number, radius: number, _amount: readonly number[]): void {
+	/**
+	 * Noise around the segment from-to, in every channel the rule writes: the
+	 * rule decides whether it lives. `amount`'s largest value scales it.
+	 */
+	sow(from: Point, to: Point, radius: number, amount: readonly number[]): void {
 		const device = this.gpu.device
 		const field = this.requireField()
 		device.queue.writeBuffer(
 			this.stampBuffer,
 			0,
-			new Float32Array([...this.live, radius, x, y, Math.random() * 100, 0]),
+			new Float32Array([
+				...this.live,
+				radius,
+				from.x,
+				from.y,
+				to.x,
+				to.y,
+				Math.random() * 100,
+				Math.max(0, ...amount),
+				0,
+				0,
+			]),
 		)
 		const encoder = device.createCommandEncoder()
 		dispatchCells(
@@ -218,32 +224,10 @@ export class ClassicSimulation implements Simulation {
 		field.swap()
 	}
 
-	step(stir: Stir | undefined): void {
+	step(): void {
 		const { device, timer } = this.gpu
 		const field = this.requireField()
 		const encoder = device.createCommandEncoder()
-
-		if (stir) {
-			device.queue.writeBuffer(
-				this.stirBuffer,
-				0,
-				new Float32Array([stir.x, stir.y, stir.vx, stir.vy, stir.radius]),
-			)
-			dispatchCells(
-				encoder,
-				this.advectPipeline,
-				cached(this.advectGroups, field.read, () =>
-					bindGroup(device, this.advectPipeline, [
-						field.read.createView(),
-						{ buffer: this.stirBuffer },
-						field.write.createView(),
-					]),
-				),
-				this.width,
-				this.height,
-			)
-			field.swap()
-		}
 
 		this.convolution.run(encoder, field.read)
 		dispatchCells(
@@ -288,7 +272,6 @@ export class ClassicSimulation implements Simulation {
 		this.field?.dispose()
 		this.convolution.dispose()
 		this.ruleBuffer.destroy()
-		this.stirBuffer.destroy()
 		this.stampBuffer.destroy()
 	}
 

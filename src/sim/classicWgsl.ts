@@ -1,16 +1,13 @@
 import { FFT_GRID_WGSL, POTENTIAL_WGSL } from "../gpu/convolution"
-import { WGSL_FIELD, WORKGROUP } from "../gpu/pipelines"
+import { SEGMENT_WGSL, WORKGROUP } from "../gpu/pipelines"
 import { MAX_CLASSIC_KERNELS } from "./classicCreatures"
 
 /** Bytes of the `Rule` struct of CLASSIC_WGSL. */
 export const CLASSIC_RULE_BYTES =
 	16 + 3 * MAX_CLASSIC_KERNELS * 4 + MAX_CLASSIC_KERNELS * 16
 
-/** Bytes of the `Stir` uniform of ADVECT_WGSL. */
-export const ADVECT_BYTES = 32
-
 /** Bytes of the `Stamp` uniform of CLASSIC_STAMP_WGSL. */
-export const CLASSIC_STAMP_BYTES = 32
+export const CLASSIC_STAMP_BYTES = 48
 
 const INVOCATION = /* wgsl */ `
 @compute @workgroup_size(${WORKGROUP}, ${WORKGROUP})
@@ -65,36 +62,16 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 }
 `
 
-// The pointer drags matter along: each cell takes what was a little behind
-// it, up to the pointer's velocity at its center, fading with distance.
-export const ADVECT_WGSL = /* wgsl */ `
-struct Stir {
-	pointer: vec2f,
-	velocity: vec2f,
-	radius: f32,
-}
-@group(0) @binding(0) var state: texture_2d<f32>;
-@group(0) @binding(1) var<uniform> stir: Stir;
-@group(0) @binding(2) var next: texture_storage_2d<rgba32float, write>;
-${WGSL_FIELD}
-fn run(cell: vec2i, size: vec2i) {
-	let sizeF = vec2f(size);
-	let position = vec2f(cell) + 0.5;
-	var delta = position - stir.pointer;
-	delta = delta + sizeF * 0.5 - floor((delta + sizeF * 0.5) / sizeF) * sizeF - sizeF * 0.5;
-	let falloff = exp(-dot(delta, delta) / (stir.radius * stir.radius));
-	textureStore(next, cell, bilinear(state, position - stir.velocity * falloff));
-}
-${INVOCATION}
-`
-
-// Adds a soft, noisy blob of matter to the channels in stamp.channel, capped at 1.
+// Adds soft noise, times stamp.strength, to the channels in stamp.channel,
+// around the segment start-end (a tap: start = end), capped at 1.
 export const CLASSIC_STAMP_WGSL = /* wgsl */ `
 struct Stamp {
 	channel: vec3f,
 	radius: f32,
-	center: vec2f,
+	start: vec2f,
+	end: vec2f,
 	seed: f32,
+	strength: f32,
 }
 @group(0) @binding(0) var state: texture_2d<f32>;
 @group(0) @binding(1) var<uniform> stamp: Stamp;
@@ -104,14 +81,12 @@ fn hash(p: vec2f) -> f32 {
 	q += dot(q, q.yzx + 33.33);
 	return fract((q.x + q.y) * q.z);
 }
+${SEGMENT_WGSL}
 fn run(cell: vec2i, size: vec2i) {
 	let matter = textureLoad(state, cell, 0).rgb;
-	let halfSize = vec2f(size) * 0.5;
-	var delta = vec2f(cell) + 0.5 - stamp.center;
-	delta = delta + halfSize - floor((delta + halfSize) / vec2f(size)) * vec2f(size) - halfSize;
-	let d = length(delta) / stamp.radius;
+	let d = segmentDistance(cell, size, stamp.start, stamp.end) / stamp.radius;
 	let falloff = 1.0 - smoothstep(0.6, 1.0, d);
-	let added = hash(vec2f(cell)) * falloff;
+	let added = hash(vec2f(cell)) * falloff * stamp.strength;
 	textureStore(next, cell, vec4f(min(matter + stamp.channel * added, vec3f(1.0)), 0.0));
 }
 ${INVOCATION}

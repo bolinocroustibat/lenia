@@ -32,7 +32,7 @@ import {
 	MAX_FLOW_KERNELS,
 } from "./genome"
 import { seedWorld } from "./seed"
-import type { Simulation, Stir } from "./simulation"
+import type { Point, Simulation } from "./simulation"
 
 /** Flow Lenia time step (also shown in the rule sheet). */
 export const FLOW_DT = 0.2
@@ -235,8 +235,8 @@ export class FlowSimulation implements Simulation {
 		)
 	}
 
-	/** Add a blob of matter around (x, y), in cells. */
-	sow(x: number, y: number, radius: number, amount: readonly number[]): void {
+	/** Add matter within `radius` of the segment from-to, in cells. */
+	sow(from: Point, to: Point, radius: number, amount: readonly number[]): void {
 		const device = this.gpu.device
 		const field = this.requireGrid().field
 		device.queue.writeBuffer(
@@ -247,10 +247,14 @@ export class FlowSimulation implements Simulation {
 				amount[1] ?? 0,
 				amount[2] ?? 0,
 				amount[3] ?? 0,
-				x,
-				y,
+				from.x,
+				from.y,
+				to.x,
+				to.y,
 				radius,
 				Math.random() * 100,
+				0,
+				0,
 			]),
 		)
 		const encoder = device.createCommandEncoder()
@@ -269,7 +273,7 @@ export class FlowSimulation implements Simulation {
 		field.swap()
 	}
 
-	step(stir: Stir | undefined): void {
+	step(): void {
 		const { device, timer } = this.gpu
 		const grid = this.requireGrid()
 		const world = this.requireWorld()
@@ -280,11 +284,6 @@ export class FlowSimulation implements Simulation {
 		step[1] = FLOW_DT
 		step[2] = REINTEGRATION_RADIUS - SPREAD
 		step[3] = SPREAD
-		step[4] = stir?.x ?? 0
-		step[5] = stir?.y ?? 0
-		step[6] = stir?.vx ?? 0
-		step[7] = stir?.vy ?? 0
-		step[8] = stir?.radius ?? 0
 		device.queue.writeBuffer(this.stepBuffer, 0, step)
 
 		const state = grid.field.read

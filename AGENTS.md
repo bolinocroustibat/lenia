@@ -39,8 +39,7 @@ One step = three stages:
    them in half floats).
 2. `FLOW_WGSL`: unnormalized Sobel. `F_c = (1 - a_c) grad U_c - a_c grad A_sum`,
    `a_c = clip((A_c / theta)^2, 0, 1)`. Writes the displacement `dt * F` (clipped to
-   `REINTEGRATION_RADIUS - SPREAD`) to two rgba32float storage textures. The
-   pointer stir is added here.
+   `REINTEGRATION_RADIUS - SPREAD`) to two rgba32float storage textures.
 3. `REINTEGRATE_TILED_WGSL`: reintegration tracking, from a 16 × 16 tile and
    its halo in workgroup memory (about 27 KiB; `REINTEGRATE_WGSL`, direct,
    when the adapter offers less than that). Total matter per channel is
@@ -111,7 +110,22 @@ when a world loads, and the renderer never knows which one runs.
 - `needsReseed` (checked every 5 s) sows again, with a fresh seed, after a
   flood (matter over a quarter of the cells) or an extinction.
 - `densityScale` (the seasons' `density`) has no effect on classic worlds.
-- A drag drags matter along (advection pass); a tap sows noise, which dies out.
+- A tap or a stroke sows noise, in every channel the rule writes; it
+  mostly dies out.
+
+## The visitor's touch
+
+A tap sows a blob of one kind of matter; a drag sows it along its path, a
+thin trace ([src/ui/pointer.ts](src/ui/pointer.ts) gives each frame's piece
+of the stroke). Each tap and each stroke takes the next kind in turn. Both
+go through `Simulation.sow(start, end, radius, amount)`, one pass per tap or
+per frame of a stroke: the stamp shaders add matter around the segment
+(`SEGMENT_WGSL`, [src/gpu/pipelines.ts](src/gpu/pipelines.ts)). A short piece
+adds less (`length / (length + 2 radius)`), so a slow stroke lays down about
+as much as a fast one. Flow matter is conserved, so what the visitor sows
+stays: they can fill a world until it flattens into a spread-out layer (Next
+or `G` starts afresh); that is theirs to see. Classic noise mostly dies out.
+There is no stir any more: it moved matter without showing it.
 
 ## Worlds
 

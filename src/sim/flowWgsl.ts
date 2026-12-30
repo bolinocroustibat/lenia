@@ -1,5 +1,5 @@
 import { FFT_GRID_WGSL, POTENTIAL_WGSL } from "../gpu/convolution"
-import { WGSL_FIELD, WORKGROUP } from "../gpu/pipelines"
+import { SEGMENT_WGSL, WGSL_FIELD, WORKGROUP } from "../gpu/pipelines"
 import { MAX_FLOW_KERNELS } from "./genome"
 
 /** Reintegration window: matter moves at most this many cells per step. */
@@ -12,7 +12,7 @@ export const FLOW_WORLD_BYTES =
 	16 + 3 * KERNEL_LAYERS * 16 + 2 * MAX_FLOW_KERNELS * 16
 
 /** Bytes of the `Step` uniform of FLOW_WGSL and REINTEGRATE_WGSL. */
-export const FLOW_STEP_BYTES = 48
+export const FLOW_STEP_BYTES = 16
 
 const STEP = /* wgsl */ `
 struct Step {
@@ -20,9 +20,6 @@ struct Step {
 	dt: f32,
 	maxStep: f32,
 	spread: f32,
-	pointer: vec2f,
-	pointerVelocity: vec2f,
-	pointerRadius: f32,
 }
 `
 
@@ -101,7 +98,6 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 // alpha_c = clip((A_c / theta)^2, 0, 1). Gradients are unnormalized Sobel.
 // Writes the clipped displacement dt * F per channel:
 // flow0 = (red.xy, green.xy), flow1 = (blue.xy, alpha.xy).
-// The pointer adds its velocity around itself, which stirs without adding matter.
 export const FLOW_WGSL = /* wgsl */ `
 ${STEP}
 @group(0) @binding(0) var state: texture_2d<f32>;
@@ -144,24 +140,15 @@ fn run(c: vec2i, size: vec2i) {
 	let matter = textureLoad(state, c, 0);
 	let alpha = clamp((matter / params.theta) * (matter / params.theta), vec4f(0.0), vec4f(1.0));
 
-	var stir = vec2f(0.0);
-	if (params.pointerRadius > 0.0) {
-		let halfSize = vec2f(size) * 0.5;
-		var delta = vec2f(c) + 0.5 - params.pointer;
-		delta = delta + halfSize - floor((delta + halfSize) / vec2f(size)) * vec2f(size) - halfSize;
-		let falloff = exp(-dot(delta, delta) / (params.pointerRadius * params.pointerRadius));
-		stir = params.pointerVelocity * falloff;
-	}
-
 	let flowR = (1.0 - alpha.r) * vec2f(gradUx.r, gradUy.r) - alpha.r * gradA;
 	let flowG = (1.0 - alpha.g) * vec2f(gradUx.g, gradUy.g) - alpha.g * gradA;
 	let flowB = (1.0 - alpha.b) * vec2f(gradUx.b, gradUy.b) - alpha.b * gradA;
 	let flowA = (1.0 - alpha.a) * vec2f(gradUx.a, gradUy.a) - alpha.a * gradA;
 	let m = vec2f(params.maxStep);
-	let stepR = clamp(params.dt * flowR + stir, -m, m);
-	let stepG = clamp(params.dt * flowG + stir, -m, m);
-	let stepB = clamp(params.dt * flowB + stir, -m, m);
-	let stepA = clamp(params.dt * flowA + stir, -m, m);
+	let stepR = clamp(params.dt * flowR, -m, m);
+	let stepG = clamp(params.dt * flowG, -m, m);
+	let stepB = clamp(params.dt * flowB, -m, m);
+	let stepA = clamp(params.dt * flowA, -m, m);
 	textureStore(flow0, c, vec4f(stepR, stepG));
 	textureStore(flow1, c, vec4f(stepB, stepA));
 }
@@ -268,13 +255,15 @@ fn main(
 `
 
 /** Bytes of the `Stamp` uniform of STAMP_WGSL. */
-export const STAMP_BYTES = 32
+export const STAMP_BYTES = 48
 
-// Adds a soft, noisy blob of matter. Used when the visitor sows life.
+// Adds soft, noisy matter around the segment start-end: a tap's blob (start = end)
+// or a stroke's trace.
 export const STAMP_WGSL = /* wgsl */ `
 struct Stamp {
 	amount: vec4f,
-	center: vec2f,
+	start: vec2f,
+	end: vec2f,
 	radius: f32,
 	seed: f32,
 }
@@ -286,12 +275,10 @@ fn hash(p: vec2f) -> f32 {
 	q += dot(q, q.yzx + 33.33);
 	return fract((q.x + q.y) * q.z);
 }
+${SEGMENT_WGSL}
 fn run(cell: vec2i, size: vec2i) {
 	let matter = textureLoad(state, cell, 0);
-	let halfSize = vec2f(size) * 0.5;
-	var delta = vec2f(cell) + 0.5 - stamp.center;
-	delta = delta + halfSize - floor((delta + halfSize) / vec2f(size)) * vec2f(size) - halfSize;
-	let d = length(delta) / stamp.radius;
+	let d = segmentDistance(cell, size, stamp.start, stamp.end) / stamp.radius;
 	let falloff = 1.0 - smoothstep(0.6, 1.0, d);
 	let noise = vec4f(
 		hash(vec2f(cell) + 0.1),
