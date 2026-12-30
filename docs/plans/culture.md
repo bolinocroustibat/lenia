@@ -104,7 +104,11 @@ found nothing: best speed 0.0003 to 0.005 cells a step. Looking at why:
   cells a step. A genome's score is its worst of 3 seeds, so one unlucky
   seed sinks it; CMA-ES tolerates that, but the best of a run must be scored
   again (several times, more seeds) before it is believed, and `best`
-  could keep the few best rather than one.
+  could keep the few best rather than one. The run from Tandems showed it:
+  its best, 117998, scored 23e-4 on its worst seed in the search, and 0.1e-4
+  to 1e-4 on seeds 22 and 66 when scored again, while seeds 11, 33 and 55
+  gave the fastest bodies yet (0.13 to 0.14 cells a step). Searching with 5
+  seeds (5/3 the time) would make such luck rarer.
 - **Cost.** 192² holds 8 patches with room to travel, but a step of 72
   worlds takes 46 to 48 ms (12 to 22 ms at 128²): ~2.5 min a generation
   (from the bench, not yet timed in a run), ~200 generations a night. 160²

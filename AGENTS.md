@@ -380,6 +380,12 @@ search finds/ already holds (`--again` overrides). Raise the objective's
   matter 2 alone move at 0.02 to 0.04. Its score is 1 to 8 times
   Necklaces' and Pollen's over seeds 11 to 66. Kept after a look in the
   piece.
+- A run from Tandems (15 generations, sigma 0.05, `finds/tandems-1.json`)
+  found 117998, not curated: with seeds 11, 33 and 55 its bodies (about
+  55 % matter 2, 28 % matter 4, 17 % matter 3, mass 65 to 80) make 0.13 to
+  0.14 cells a step for 950 to 1200 steps, the first in a glider's range;
+  with seeds 22, 44 and 66 almost nothing moves. It won its search by luck
+  on its worst seed: scored again, its worst seed fell from 23e-4 to 0.1e-4.
 - Every find must be checked in the piece (its link, seeds 11, 22, 33, 4000
   steps) before it gets a name: the two physics drift apart.
 
