@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from cmaes import SepCMA
+from tqdm import tqdm
 
 from .flow import FlowBatch
 from .genome import Genome, decode, encode, from_vector, print_of, to_vector
@@ -41,7 +42,7 @@ def evaluate(
     samples: list[list] = [[] for _ in worlds]
     total = objective.warmup + objective.steps
     with torch.no_grad():
-        for step in range(total + 1):
+        for step in tqdm(range(total + 1), desc="steps", unit="step", leave=False, disable=None):
             if step >= objective.warmup and (step - objective.warmup) % objective.every == 0:
                 fields = state.cpu().numpy()
                 for index, world in enumerate(fields):
@@ -147,15 +148,25 @@ class Run:
         self.save()
         return line
 
-    def run(self, device: torch.device, report=print) -> None:
-        while self.state.generation < self.config.generations:
-            line = self.generation(device)
-            report(
-                f"gen {line['generation']:4d}  best {line['best']:.4f}  "
-                f"mean {line['mean']:.4f}  so far {line['best_so_far']:.4f} "
-                f"({print_of(self.state.best_code)})  {line['seconds']} s",
-                flush=True,
-            )
+    def run(self, device: torch.device) -> None:
+        """Generations until the configured count, with a progress bar (in a
+        terminal only) and a line per generation."""
+        with tqdm(
+            total=self.config.generations,
+            initial=self.state.generation,
+            desc="generations",
+            unit="gen",
+            disable=None,
+        ) as bar:
+            while self.state.generation < self.config.generations:
+                line = self.generation(device)
+                bar.update(1)
+                bar.set_postfix(best=f"{line['best_so_far']:.4f}")
+                tqdm.write(
+                    f"gen {line['generation']:4d}  best {line['best']:.4f}  "
+                    f"mean {line['mean']:.4f}  so far {line['best_so_far']:.4f} "
+                    f"({print_of(self.state.best_code)})  {line['seconds']} s"
+                )
 
 
 def _optimizer(mean: np.ndarray, sigma: float, population: int, seed: int) -> SepCMA:

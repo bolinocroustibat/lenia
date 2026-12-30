@@ -321,7 +321,7 @@ status line, or delete the file, when one gets built.
 
 [culture/](culture/) grows Flow creatures by searching genomes, in Python
 (plan and later steps: [docs/plans/culture.md](docs/plans/culture.md)).
-It is a uv project (Python 3.14, PyTorch, cmaes, numpy, scipy; Ruff's
+It is a uv project (Python 3.14, PyTorch, cmaes, numpy, scipy, tqdm; Ruff's
 default rules, 100-character lines): `cd culture`, then `uv sync`,
 `uv run ruff format . && uv run ruff check .`, and `uv run lenia-culture …`:
 `bench`, `run --from <world id | code | random --matter n>`, `resume
