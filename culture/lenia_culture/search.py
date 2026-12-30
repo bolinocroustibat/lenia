@@ -3,7 +3,10 @@
 A run lives in runs/<name>/: config.json (what it searches for and how),
 state.pkl (the optimizer and the best so far, rewritten each generation, so a
 run stopped by a sleep or a crash resumes where it was) and log.jsonl (one
-line per generation).
+line per generation). Its summary goes to finds/<name>.json, rewritten each
+generation and kept in git: what was searched, the best genome, its link and
+the curve of scores, so a run can be read, started again from its best code,
+and not run twice.
 """
 
 import json
@@ -11,6 +14,7 @@ import pickle
 import time
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -24,6 +28,8 @@ from .objectives import OBJECTIVES, Objective, Score
 from .seed import patches
 
 RUNS = Path(__file__).resolve().parents[1] / "runs"
+FINDS = Path(__file__).resolve().parents[1] / "finds"
+PIECE = "http://localhost:5173/"
 
 
 def evaluate(
@@ -146,7 +152,52 @@ class Run:
         with (self.folder / "log.jsonl").open("a") as log:
             log.write(json.dumps(line) + "\n")
         self.save()
+        self.write_find()
         return line
+
+    def search(self) -> dict:
+        """What makes two runs the same search."""
+        return search_key(self.config, self.objective)
+
+    def write_find(self) -> Path:
+        """Write finds/<name>.json: the run's summary, for git."""
+        state = self.state
+        log = self.folder / "log.jsonl"
+        lines = [json.loads(text) for text in log.read_text().splitlines()] if log.exists() else []
+        find = {
+            "name": self.folder.name,
+            "updated": datetime.now(UTC).isoformat(timespec="seconds"),
+            "search": self.search(),
+            "matter": self.template.channels,
+            "start_print": print_of(self.config.start),
+            "generations": state.generation,
+            "of": self.config.generations,
+            "restarts": state.restarts,
+            "best": {
+                "fitness": state.best_fitness,
+                "print": print_of(state.best_code) if state.best_code else "",
+                "descriptors": state.best_descriptors,
+                "code": state.best_code,
+                "link": f"{PIECE}#genome={state.best_code}&seed=11" if state.best_code else "",
+            },
+            "curve": [
+                {
+                    "generation": line["generation"],
+                    "best": line["best"],
+                    "mean": line["mean"],
+                    "speed": line["descriptors"].get("speed", 0.0),
+                    "size": line["descriptors"].get("size", 0.0),
+                    "seconds": line["seconds"],
+                }
+                for line in lines
+            ],
+        }
+        FINDS.mkdir(exist_ok=True)
+        path = FINDS / f"{self.folder.name}.json"
+        temporary = path.with_suffix(".json.tmp")
+        temporary.write_text(json.dumps(find, indent=2) + "\n")
+        temporary.replace(path)
+        return path
 
     def run(self, device: torch.device) -> None:
         """Generations until the configured count, with a progress bar (in a
@@ -167,6 +218,28 @@ class Run:
                     f"mean {line['mean']:.4f}  so far {line['best_so_far']:.4f} "
                     f"({print_of(self.state.best_code)})  {line['seconds']} s"
                 )
+
+
+def search_key(config: Config, objective: Objective) -> dict:
+    """The start, the objective (with its version and protocol) and the
+    search's settings; not the generation count, which resume can extend."""
+    return {
+        "start": config.start,
+        "objective": asdict(objective),
+        "seeds": list(config.seeds),
+        "population": config.population,
+        "sigma": config.sigma,
+    }
+
+
+def same_searches(key: dict) -> list[dict]:
+    """The finds in finds/ that ran this search."""
+    found = []
+    for path in sorted(FINDS.glob("*.json")):
+        find = json.loads(path.read_text())
+        if find.get("search") == key:
+            found.append(find)
+    return found
 
 
 def _optimizer(mean: np.ndarray, sigma: float, population: int, seed: int) -> SepCMA:

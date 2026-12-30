@@ -9,10 +9,9 @@ import torch
 
 from .flow import FlowBatch, pick_device
 from .genome import curated, decode, encode, print_of, random_genome
-from .search import RUNS, Config, Run
+from .objectives import OBJECTIVES
+from .search import PIECE, RUNS, Config, Run, same_searches, search_key
 from .seed import patches
-
-PIECE = "http://localhost:5173/"
 
 
 def start_code(start: str, matter: int | None, seed: int) -> str:
@@ -78,6 +77,19 @@ def run(args: argparse.Namespace) -> None:
         generations=args.gens,
         device=args.device,
     )
+    key = search_key(config, OBJECTIVES[config.objective]())
+    done = same_searches(key)
+    if done and not args.again:
+        lines = "\n".join(
+            f"  {find['name']}: {find['generations']} generations, "
+            f"best {find['best']['fitness']:.2e} ({find['best']['print']})"
+            for find in done
+        )
+        raise SystemExit(
+            f"This search was run already (finds/):\n{lines}\n"
+            "Resume it, or change the start, --seeds, --population or --sigma "
+            "(or pass --again to run it anew)."
+        )
     name = args.name or f"{args.start}-{time.strftime('%Y%m%d-%H%M%S')}"
     current = Run.create(name, config)
     matter = decode(config.start).channels
@@ -102,6 +114,7 @@ def best(args: argparse.Namespace) -> None:
     print(json.dumps(state.best_descriptors, indent=2))
     print(state.best_code)
     print(f"{PIECE}#genome={state.best_code}&seed=11")
+    print(f"written to {current.write_find()}")
 
 
 def main() -> None:
@@ -135,6 +148,9 @@ def main() -> None:
         default=[11, 22, 33],
     )
     command.add_argument("--seed", type=int, default=1, help="draws a random start")
+    command.add_argument(
+        "--again", action="store_true", help="run a search that finds/ already holds"
+    )
     command.add_argument("--device")
     command.set_defaults(handler=run)
 
@@ -143,7 +159,9 @@ def main() -> None:
     command.add_argument("--device")
     command.set_defaults(handler=resume)
 
-    command = commands.add_parser("best", help="the best genome of a run, and its link")
+    command = commands.add_parser(
+        "best", help="the best genome of a run and its link; (re)writes its finds/ file"
+    )
     command.add_argument("name", help="the run's name, or its folder")
     command.set_defaults(handler=best)
 

@@ -74,6 +74,9 @@ glider objective, sep-CMA-ES with resumable runs, and the CLI (`bench`,
 - the reintegration scatters to 3 × 3 cells instead of gathering with rolls
   over 11 × 11 (same sums, far faster), and the step is compiled with
   `torch.compile`;
+- every run writes its summary to `culture/finds/<name>.json`, kept in git
+  (search, best genome and link, curve), and `run` refuses a search
+  already there;
 - the start is the piece's (one patch per 4500 cells, on a 192² torus),
   and the objective follows every body and scores the best track (speed²,
   stabilities, visibility, duration): see "What the test run taught" below.

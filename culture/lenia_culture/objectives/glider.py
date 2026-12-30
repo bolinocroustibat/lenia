@@ -33,6 +33,9 @@ VISIBLE_MASS = 50.0
 @dataclass
 class Glider:
     name: str = "glider"
+    version: int = 2
+    """Raise it whenever the score changes: finds of other versions are
+    other searches."""
     size: int = 192
     warmup: int = 1000
     steps: int = 2000
