@@ -12,8 +12,8 @@ export interface Ambiance {
 	 */
 	name: UiKey
 	background: string
-	/** Color of each channel (red, green, blue matter). */
-	colors: readonly [string, string, string]
+	/** Color of each kind of matter (red, green, blue, alpha), the fourth only in worlds that have it. */
+	colors: readonly [string, string, string, string]
 	/** 0: matter emits light over the background. 1: matter is ink that absorbs it. */
 	ink: number
 	/** How fast density saturates into full color. */
@@ -38,11 +38,11 @@ export interface Ambiance {
 	paper: number
 }
 
-/** Abyss: the green glow of light-making bacteria in the deep, like an old cathode-ray screen. */
+/** Abyss: the green glow of light-making bacteria in the deep, like an old cathode-ray screen (the fourth kind glows sea green). */
 export const ABYSS: Ambiance = {
 	name: "abyss",
 	background: "#010603",
-	colors: ["#0f8f3a", "#39ff6a", "#d8ffcf"],
+	colors: ["#0f8f3a", "#39ff6a", "#d8ffcf", "#2fe0c0"],
 	ink: 0,
 	exposure: 1.4,
 	core: 0.5,
@@ -58,21 +58,21 @@ export const ABYSS: Ambiance = {
 	paper: 0,
 }
 
-/** Hot spring: the sea green, violet and pink mats of bacteria around a hot spring, at night. */
+/** Hot spring: the sea green, violet, pink and orange mats of bacteria around a hot spring, at night. */
 export const HOT_SPRING: Ambiance = {
 	...ABYSS,
 	name: "hotSpring",
 	background: "#03020c",
-	colors: ["#1ff2a6", "#7b2cff", "#ff5fb0"],
+	colors: ["#1ff2a6", "#7b2cff", "#ff5fb0", "#ffb02e"],
 	core: 0.3,
 }
 
-/** Lagoon: gold, coral and cream glowing over deep teal water. */
+/** Lagoon: gold, coral, cream and lilac glowing over deep teal water. */
 export const LAGOON: Ambiance = {
 	...ABYSS,
 	name: "lagoon",
 	background: "#0f4652",
-	colors: ["#ffb703", "#ff5d73", "#fbf3dc"],
+	colors: ["#ffb703", "#ff5d73", "#fbf3dc", "#b98cff"],
 	exposure: 1.1,
 	core: 0.3,
 	bloom: 0.5,
@@ -93,20 +93,20 @@ const INK: Omit<Ambiance, "name" | "background" | "colors"> = {
 	paper: 0.6,
 }
 
-/** Agar: a culture in a Petri dish, Prussian blue, ochre and black ink on cream. */
+/** Agar: a culture in a Petri dish, Prussian blue, ochre, black and madder ink on cream. */
 export const AGAR: Ambiance = {
 	...INK,
 	name: "agar",
 	background: "#f0eadb",
-	colors: ["#1d4e7a", "#c98a2b", "#1a1a1a"],
+	colors: ["#1d4e7a", "#c98a2b", "#1a1a1a", "#b3362b"],
 }
 
-/** Salt marsh: the pink basins of a saltern, risograph blue, pink and yellow on off-white. */
+/** Salt marsh: the pink basins of a saltern, risograph blue, pink, yellow and green on off-white. */
 export const SALT_MARSH: Ambiance = {
 	...INK,
 	name: "saltMarsh",
 	background: "#f5f1e8",
-	colors: ["#0078bf", "#ff48b0", "#ffd400"],
+	colors: ["#0078bf", "#ff48b0", "#ffd400", "#00a95c"],
 }
 
 /** The palettes offered in the panel, the default first. */

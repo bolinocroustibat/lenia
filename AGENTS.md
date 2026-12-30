@@ -7,7 +7,8 @@ Notes for working in this repo. Keep them accurate; delete anything that stops b
 An art piece: a standalone TypeScript / WebGPU **Flow Lenia** world that runs
 by itself, with a minimal UI: one panel, bottom left, with the world's name and text and, at its foot, one setting a line: the world (with "Next" beside it, the next of the shuffled deck), the colors and the definition (no UI library; the pace is fixed); a link that ends the foot opens the rule's details above it; Space pauses. One curated world runs
 **classic Lenia** instead. The field lives in rgba32float textures: RGB = three
-kinds of matter. It advances with a ping-pong step, in compute shaders.
+kinds of matter (a Flow world may hold 2 or 4: the fourth is alpha, which
+stays 0 otherwise, in classic worlds too). It advances with a ping-pong step, in compute shaders.
 There is no WebGL2 fallback: browsers without WebGPU get an error message.
 The last WebGL2 version is commit `d4713a4`.
 
@@ -29,7 +30,7 @@ One step = three stages:
    growth `2 exp(-((u - mu)/sigma)^2 / 2) - 1`. `FftConvolution`
    ([src/gpu/convolution.ts](src/gpu/convolution.ts), on the mixed-radix
    Stockham FFT of [src/gpu/fft.ts](src/gpu/fft.ts): one workgroup per row,
-   then per column) packs R + iG and B as two complex signals, multiplies
+   then per column) packs R + iG and B + iA as two complex signals, multiplies
    their spectra by the kernels', two real kernels per complex signal, and
    the inverse FFT gives every kernel's potential; `GROWTH_WGSL` applies G.
    The kernels' spectra (normalization folded in) are computed again
@@ -134,7 +135,9 @@ when a world loads, and the renderer never knows which one runs.
   **seed** (the matter it starts from). A Flow rule is one integer:
   `generateWorld` ([src/sim/genome.ts](src/sim/genome.ts)) draws 15 kernels
   from it with a mulberry32 PRNG, in the parameter ranges of the Flow Lenia
-  paper. Changing the draw order or the ranges changes every rule, and the
+  paper (`generateWorld(rule, channels)`: three self kernels per kind of
+  matter, one per ordered pair, so 8 with 2 kinds and 24 with 4, the most
+  `MAX_FLOW_KERNELS` allows; with 3 kinds a rule draws what it always drew). Changing the draw order or the ranges changes every rule, and the
   curated list would then need a new survey.
 - The seed only places the initial matter (`Simulation.seed(rng)`;
   [src/sim/seed.ts](src/sim/seed.ts) for Flow, the creature's place and
@@ -182,7 +185,7 @@ changes.
 [src/render/](src/render/): `display.ts` (a half-float copy of the field,
 which the sampler can filter without an optional feature, then scene +
 composite), `bloom.ts`,
-`palettes.ts` (`PALETTES`, offered in the panel as "Couleurs" / "Colors", named after places where bacteria live, their names `ui` words: Lagoon, the default, Abyss and Hot spring glow; Agar and Salt marsh are ink on paper; the texts keep their dark backdrop on every palette), and `renderWgsl.ts`. Colors are sRGB hex in the palette, converted to
+`palettes.ts` (`PALETTES`, offered in the panel as "Couleurs" / "Colors", named after places where bacteria live, their names `ui` words: Lagoon, the default, Abyss and Hot spring glow; Agar and Salt marsh are ink on paper; each has a fourth color, for worlds with a fourth kind of matter; the texts keep their dark backdrop on every palette), and `renderWgsl.ts`. Colors are sRGB hex in the palette, converted to
 linear; the composite converts back. The `ink` value mixes the additive light
 mode (0) with the subtractive ink mode (1).
 
@@ -219,11 +222,23 @@ status line, or delete the file, when one gets built.
 
 ## Dev hooks
 
-In dev only, `window.lenia` exposes `load(rule | id, seed?)` (a rule
-number or a curated world id, and an optional seed), `steps(n)` and
+In dev only, `window.lenia` exposes `load(rule | id, seed?, channels?)` (a rule
+number or a curated world id, an optional seed, and 2 to 4 kinds of matter
+for a rule), `steps(n)`, `field()` (the field read back, RGBA floats) and
 `mass()` (both return a promise: GPU readback is asynchronous),
 `timings()` (GPU ms per compute pass since the last call, from timestamp
 queries; the first call starts timing; render-pass timestamps are wrong
 under Metal, ignore them), `grid`, `preview(look)` (show another
 `Ambiance`, for tuning), `season(i)` (jump to a season), `cycle`, `params`,
 `gpu` and `sim` (the active engine), for scripted surveys of worlds.
+
+## Survey of 2 and 4 kinds of matter
+
+Rules 1 to 200, seed 11, 3000 steps, ~72 000 cells, then the best with seeds
+22 and 33 (4000 steps); measured with the dev hooks from a headless browser
+(no script kept). Share of matter that moves in 100 steps, median: 8 % with 2
+kinds, 17 % with 4, 13 % for the curated 3-kind worlds. With 4 kinds, rules
+103 and 21 have bodies that keep mass and heading while moving ~0.1 and ~0.085
+cells per step, with all three seeds (the first near-gliders found); 98 too,
+but not with seed 33. With 2 kinds, 59 (51 to 55 % moves) and 93 are the
+liveliest, 60 and 128 have a few slow movers. No curated world uses them yet.

@@ -11,13 +11,13 @@ import {
 import type { GpuTimer } from "./timer"
 
 /** Kernels one convolution handles at most. */
-export const MAX_KERNELS = 16
+export const MAX_KERNELS = 24
 
 /** One kernel: weights on a square of side 2 footprint + 1, centered, and the channel it reads. */
 export interface KernelImage {
 	footprint: number
 	weights: Float32Array
-	/** 0, 1 or 2: red, green or blue. */
+	/** 0 to 3: red, green, blue or alpha. */
 	source: number
 }
 
@@ -26,7 +26,7 @@ const GRID_BYTES = 16
 
 // The passes around the FFT. Signals are width × height complex numbers,
 // row by row, one after another in a buffer (see fft.ts). FFT_PACK writes
-// R + iG and B as two signals; after the forward FFT, FFT_MULTIPLY
+// R + iG and B + iA as two signals; after the forward FFT, FFT_MULTIPLY
 // multiplies them by the kernels' spectra, two real kernels per complex
 // signal (Ka Sa + i Kb Sb); the inverse FFT then gives the potentials K * A
 // (real part: kernel 2j, imaginary part: kernel 2j + 1). FFT_KERNELS
@@ -79,10 +79,10 @@ ${HEAD}
 @group(0) @binding(1) var state: texture_2d<f32>;
 @group(0) @binding(2) var<storage, read_write> spectrum: array<vec2f>;
 fn run(cell: vec2u, n: u32) {
-	let matter = textureLoad(state, cell, 0).rgb;
+	let matter = textureLoad(state, cell, 0);
 	let i = cellIndex(cell);
 	spectrum[i] = matter.rg;
-	spectrum[n + i] = vec2f(matter.b, 0.0);
+	spectrum[n + i] = matter.ba;
 }
 `
 
@@ -113,14 +113,16 @@ ${HEAD}
 @group(0) @binding(4) var<storage, read_write> potentials: array<vec2f>;
 fn run(k: vec2u, n: u32) {
 	let i = cellIndex(k);
-	let z = spectrum[i];
-	let zm = spectrum[mirrorIndex(k)];
-	let conjugate = vec2f(zm.x, -zm.y);
-	let d = z - conjugate;
-	var channels: array<vec2f, 3>;
-	channels[0] = (z + conjugate) * 0.5;
-	channels[1] = vec2f(d.y, -d.x) * 0.5;
-	channels[2] = spectrum[n + i];
+	let m = mirrorIndex(k);
+	var channels: array<vec2f, 4>;
+	for (var s = 0u; s < 2u; s++) {
+		let z = spectrum[s * n + i];
+		let zm = spectrum[s * n + m];
+		let conjugate = vec2f(zm.x, -zm.y);
+		let d = z - conjugate;
+		channels[2u * s] = (z + conjugate) * 0.5;
+		channels[2u * s + 1u] = vec2f(d.y, -d.x) * 0.5;
+	}
 	for (var j = 0u; j < grid.pairs; j++) {
 		let a = 2u * j;
 		let b = a + 1u;

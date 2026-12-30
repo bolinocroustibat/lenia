@@ -6,11 +6,14 @@ import type { KernelImage } from "../gpu/convolution"
  * world starts from comes from another number, its seed (see seed.ts).
  */
 
-/** Field channels (red, green, blue): three kinds of matter. */
+/** Kinds of matter of the curated worlds: red, green, blue. */
 export const CHANNELS = 3
 
+/** Most kinds of matter a Flow world holds: the field's four components. */
+export const MAX_CHANNELS = 4
+
 /** Kernels the affinity shader reads, packed four per RGBA layer. */
-export const MAX_FLOW_KERNELS = 16
+export const MAX_FLOW_KERNELS = 24
 
 /** Nominal radius, in cells, of a kernel with r = 1. */
 export const KERNEL_SCALE = 13
@@ -47,6 +50,8 @@ export interface FlowWorld {
 	/** Rule number the kernels were drawn from. */
 	rule: number
 	kernels: readonly FlowKernel[]
+	/** Kinds of matter: 3 in the curated worlds, else 2 or 4. */
+	channels: number
 	/** Density above which matter mostly spreads instead of climbing affinity. */
 	theta: number
 }
@@ -74,16 +79,20 @@ function uniform(rng: () => number, min: number, max: number): number {
 
 /**
  * Three self kernels per channel, then one kernel for each ordered pair of
- * different channels: 9 + 6 = 15 kernels.
+ * different channels: 9 + 6 = 15 kernels with three kinds of matter, 8 with
+ * two, 24 with four. One rule number draws other kernels for each count.
  */
-export function generateWorld(rule: number): FlowWorld {
+export function generateWorld(rule: number, channels = CHANNELS): FlowWorld {
+	if (!Number.isInteger(channels) || channels < 2 || channels > MAX_CHANNELS) {
+		throw new Error(`${channels} kinds of matter, from 2 to ${MAX_CHANNELS}`)
+	}
 	const rng = createRng(rule)
 	const links: [number, number][] = []
-	for (let channel = 0; channel < CHANNELS; channel++) {
+	for (let channel = 0; channel < channels; channel++) {
 		for (let copy = 0; copy < 3; copy++) links.push([channel, channel])
 	}
-	for (let source = 0; source < CHANNELS; source++) {
-		for (let dest = 0; dest < CHANNELS; dest++) {
+	for (let source = 0; source < channels; source++) {
+		for (let dest = 0; dest < channels; dest++) {
 			if (source !== dest) links.push([source, dest])
 		}
 	}
@@ -112,7 +121,7 @@ export function generateWorld(rule: number): FlowWorld {
 	// kept for the rule sheet's rows. It does not change the rule: affinity
 	// is a sum.
 	kernels.sort((a, b) => b.radius - a.radius)
-	return { rule, kernels, theta: 1 }
+	return { rule, kernels, channels, theta: 1 }
 }
 
 /** Cells from the center to the last nonzero weight. */

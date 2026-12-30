@@ -52,9 +52,9 @@ struct World {
 	dest: array<vec4f, ${MAX_FLOW_KERNELS}>,
 }
 
-fn spread(g: vec4f, k: i32) -> vec3f {
-	return g.x * world.dest[k].xyz + g.y * world.dest[k + 1].xyz
-		+ g.z * world.dest[k + 2].xyz + g.w * world.dest[k + 3].xyz;
+fn spread(g: vec4f, k: i32) -> vec4f {
+	return g.x * world.dest[k] + g.y * world.dest[k + 1]
+		+ g.z * world.dest[k + 2] + g.w * world.dest[k + 3];
 }
 
 fn growth(potential: vec4f, layer: i32) -> vec4f {
@@ -81,7 +81,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 	if (id.x >= grid.width || id.y >= grid.height) { return; }
 	let n = grid.width * grid.height;
 	let i = cellIndex(id.xy);
-	var result = vec3f(0.0);
+	var result = vec4f(0.0);
 	for (var layer = 0; layer < ${KERNEL_LAYERS}; layer++) {
 		if (world.reach[layer] < 0) { break; }
 		let k = u32(layer * 4);
@@ -93,14 +93,14 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 		);
 		result += spread(growth(potential, layer), layer * 4);
 	}
-	textureStore(affinity, id.xy, vec4f(result, 1.0));
+	textureStore(affinity, id.xy, result);
 }
 `
 
 // Flow: F_c = (1 - alpha_c) grad U_c - alpha_c grad A_sum,
 // alpha_c = clip((A_c / theta)^2, 0, 1). Gradients are unnormalized Sobel.
 // Writes the clipped displacement dt * F per channel:
-// flow0 = (red.xy, green.xy), flow1 = (blue.xy, 0, 0).
+// flow0 = (red.xy, green.xy), flow1 = (blue.xy, alpha.xy).
 // The pointer adds its velocity around itself, which stirs without adding matter.
 export const FLOW_WGSL = /* wgsl */ `
 ${STEP}
@@ -110,12 +110,11 @@ ${STEP}
 @group(0) @binding(3) var flow0: texture_storage_2d<rgba32float, write>;
 @group(0) @binding(4) var flow1: texture_storage_2d<rgba32float, write>;
 ${WGSL_FIELD}
-fn affinityAt(cell: vec2i, size: vec2i) -> vec3f {
-	return textureLoad(affinityField, wrapNear(cell, size), 0).rgb;
+fn affinityAt(cell: vec2i, size: vec2i) -> vec4f {
+	return textureLoad(affinityField, wrapNear(cell, size), 0);
 }
 fn massAt(cell: vec2i, size: vec2i) -> f32 {
-	let matter = textureLoad(state, wrapNear(cell, size), 0).rgb;
-	return matter.r + matter.g + matter.b;
+	return dot(textureLoad(state, wrapNear(cell, size), 0), vec4f(1.0));
 }
 fn run(c: vec2i, size: vec2i) {
 	let u00 = affinityAt(c + vec2i(-1, -1), size);
@@ -142,8 +141,8 @@ fn run(c: vec2i, size: vec2i) {
 		(a02 + 2.0 * a12 + a22) - (a00 + 2.0 * a10 + a20),
 	);
 
-	let matter = textureLoad(state, c, 0).rgb;
-	let alpha = clamp((matter / params.theta) * (matter / params.theta), vec3f(0.0), vec3f(1.0));
+	let matter = textureLoad(state, c, 0);
+	let alpha = clamp((matter / params.theta) * (matter / params.theta), vec4f(0.0), vec4f(1.0));
 
 	var stir = vec2f(0.0);
 	if (params.pointerRadius > 0.0) {
@@ -157,12 +156,14 @@ fn run(c: vec2i, size: vec2i) {
 	let flowR = (1.0 - alpha.r) * vec2f(gradUx.r, gradUy.r) - alpha.r * gradA;
 	let flowG = (1.0 - alpha.g) * vec2f(gradUx.g, gradUy.g) - alpha.g * gradA;
 	let flowB = (1.0 - alpha.b) * vec2f(gradUx.b, gradUy.b) - alpha.b * gradA;
+	let flowA = (1.0 - alpha.a) * vec2f(gradUx.a, gradUy.a) - alpha.a * gradA;
 	let m = vec2f(params.maxStep);
 	let stepR = clamp(params.dt * flowR + stir, -m, m);
 	let stepG = clamp(params.dt * flowG + stir, -m, m);
 	let stepB = clamp(params.dt * flowB + stir, -m, m);
+	let stepA = clamp(params.dt * flowA + stir, -m, m);
 	textureStore(flow0, c, vec4f(stepR, stepG));
-	textureStore(flow1, c, vec4f(stepB, 0.0, 0.0));
+	textureStore(flow1, c, vec4f(stepB, stepA));
 }
 ${INVOCATION}
 `
@@ -188,25 +189,26 @@ fn overlap(offset: vec2f, spread: f32) -> f32 {
 }
 `
 
-/** The gather, given WGSL that sets matter, f0 and fB for the source at (dx, dy). */
+/** The gather, given WGSL that sets matter, f0 and f1 for the source at (dx, dy). */
 function gather(load: string): string {
 	return /* wgsl */ `
 fn run(cell: vec2i, size: vec2i, local: vec2i) {
-	var gathered = vec3f(0.0);
+	var gathered = vec4f(0.0);
 	let s = params.spread;
 	for (var dy = -${REINTEGRATION_RADIUS}; dy <= ${REINTEGRATION_RADIUS}; dy++) {
 		for (var dx = -${REINTEGRATION_RADIUS}; dx <= ${REINTEGRATION_RADIUS}; dx++) {
 			${load}
-			if (matter.r + matter.g + matter.b <= 0.0) { continue; }
+			if (dot(matter, vec4f(1.0)) <= 0.0) { continue; }
 			let origin = vec2f(f32(dx), f32(dy));
-			gathered += matter * vec3f(
+			gathered += matter * vec4f(
 				overlap(origin + f0.xy, s),
 				overlap(origin + f0.zw, s),
-				overlap(origin + fB, s),
+				overlap(origin + f1.xy, s),
+				overlap(origin + f1.zw, s),
 			);
 		}
 	}
-	textureStore(next, cell, vec4f(gathered, 1.0));
+	textureStore(next, cell, gathered);
 }
 `
 }
@@ -214,9 +216,9 @@ fn run(cell: vec2i, size: vec2i, local: vec2i) {
 export const REINTEGRATE_WGSL = /* wgsl */ `
 ${REINTEGRATE_HEAD}
 ${gather(`let source = wrapNear(cell + vec2i(dx, dy), size);
-			let matter = textureLoad(state, source, 0).rgb;
+			let matter = textureLoad(state, source, 0);
 			let f0 = textureLoad(flow0, source, 0);
-			let fB = textureLoad(flow1, source, 0).xy;`)}
+			let f1 = textureLoad(flow1, source, 0);`)}
 @compute @workgroup_size(${WORKGROUP}, ${WORKGROUP})
 fn main(@builtin(global_invocation_id) id: vec3u) {
 	let size = vec2i(textureDimensions(state));
@@ -229,8 +231,8 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 /** Side of the tiled reintegration's tile, halo included. */
 const REINTEGRATE_SIDE = REINTEGRATE_TILE + 2 * REINTEGRATION_RADIUS
 
-/** Workgroup memory the tiled reintegration needs: matter, flow0 (vec4 each) and flowB (vec2) per cell. */
-export const REINTEGRATE_TILE_BYTES = REINTEGRATE_SIDE * REINTEGRATE_SIDE * 40
+/** Workgroup memory the tiled reintegration needs: matter, flow0 and flow1 (vec4 each) per cell. */
+export const REINTEGRATE_TILE_BYTES = REINTEGRATE_SIDE * REINTEGRATE_SIDE * 48
 
 export const REINTEGRATE_TILED_WGSL = /* wgsl */ `
 ${REINTEGRATE_HEAD}
@@ -239,11 +241,11 @@ const HALO: i32 = ${REINTEGRATION_RADIUS};
 const SIDE: i32 = ${REINTEGRATE_SIDE};
 var<workgroup> tileMatter: array<vec4f, ${REINTEGRATE_SIDE * REINTEGRATE_SIDE}>;
 var<workgroup> tileFlow0: array<vec4f, ${REINTEGRATE_SIDE * REINTEGRATE_SIDE}>;
-var<workgroup> tileFlowB: array<vec2f, ${REINTEGRATE_SIDE * REINTEGRATE_SIDE}>;
+var<workgroup> tileFlow1: array<vec4f, ${REINTEGRATE_SIDE * REINTEGRATE_SIDE}>;
 ${gather(`let j = (local.y + dy) * SIDE + local.x + dx;
-			let matter = tileMatter[j].rgb;
+			let matter = tileMatter[j];
 			let f0 = tileFlow0[j];
-			let fB = tileFlowB[j];`)}
+			let f1 = tileFlow1[j];`)}
 @compute @workgroup_size(${REINTEGRATE_TILE}, ${REINTEGRATE_TILE})
 fn main(
 	@builtin(workgroup_id) group: vec3u,
@@ -256,7 +258,7 @@ fn main(
 		let source = wrapCell(corner + vec2i(i % SIDE, i / SIDE), size);
 		tileMatter[i] = textureLoad(state, source, 0);
 		tileFlow0[i] = textureLoad(flow0, source, 0);
-		tileFlowB[i] = textureLoad(flow1, source, 0).xy;
+		tileFlow1[i] = textureLoad(flow1, source, 0);
 	}
 	workgroupBarrier();
 	let cell = vec2i(group.xy) * TILE + vec2i(local.xy);
@@ -271,9 +273,9 @@ export const STAMP_BYTES = 32
 // Adds a soft, noisy blob of matter. Used when the visitor sows life.
 export const STAMP_WGSL = /* wgsl */ `
 struct Stamp {
-	amount: vec3f,
-	radius: f32,
+	amount: vec4f,
 	center: vec2f,
+	radius: f32,
 	seed: f32,
 }
 @group(0) @binding(0) var state: texture_2d<f32>;
@@ -285,18 +287,19 @@ fn hash(p: vec2f) -> f32 {
 	return fract((q.x + q.y) * q.z);
 }
 fn run(cell: vec2i, size: vec2i) {
-	let matter = textureLoad(state, cell, 0).rgb;
+	let matter = textureLoad(state, cell, 0);
 	let halfSize = vec2f(size) * 0.5;
 	var delta = vec2f(cell) + 0.5 - stamp.center;
 	delta = delta + halfSize - floor((delta + halfSize) / vec2f(size)) * vec2f(size) - halfSize;
 	let d = length(delta) / stamp.radius;
 	let falloff = 1.0 - smoothstep(0.6, 1.0, d);
-	let noise = vec3f(
+	let noise = vec4f(
 		hash(vec2f(cell) + 0.1),
 		hash(vec2f(cell) + 17.3),
 		hash(vec2f(cell) + 41.7),
+		hash(vec2f(cell) + 63.9),
 	);
-	textureStore(next, cell, vec4f(matter + stamp.amount * noise * falloff, 1.0));
+	textureStore(next, cell, matter + stamp.amount * noise * falloff);
 }
 ${INVOCATION}
 `

@@ -168,7 +168,7 @@ export class FlowSimulation implements Simulation {
 		return this.height
 	}
 
-	/** The current matter, rgba32float with matter in RGB. */
+	/** The current matter, rgba32float: one kind of matter per component. */
 	get fieldTexture(): GPUTexture {
 		return this.requireGrid().field.read
 	}
@@ -229,7 +229,10 @@ export class FlowSimulation implements Simulation {
 
 	/** Scatter fresh matter, drawn from `rng` (the world's seed). */
 	seed(rng: () => number): void {
-		this.requireGrid().field.upload(seedWorld(this.width, this.height, rng))
+		const channels = this.requireWorld().channels
+		this.requireGrid().field.upload(
+			seedWorld(this.width, this.height, rng, channels),
+		)
 	}
 
 	/** Add a blob of matter around (x, y), in cells. */
@@ -243,11 +246,11 @@ export class FlowSimulation implements Simulation {
 				amount[0] ?? 0,
 				amount[1] ?? 0,
 				amount[2] ?? 0,
-				radius,
+				amount[3] ?? 0,
 				x,
 				y,
+				radius,
 				Math.random() * 100,
-				0,
 			]),
 		)
 		const encoder = device.createCommandEncoder()
@@ -324,7 +327,7 @@ export class FlowSimulation implements Simulation {
 	}
 
 	/** Total matter per channel. Reads the field back: debug only. */
-	mass(): Promise<[number, number, number]> {
+	mass(): Promise<number[]> {
 		return this.requireGrid().field.mass()
 	}
 

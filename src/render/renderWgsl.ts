@@ -38,7 +38,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 `
 
 /** Bytes of the `Scene` uniform of SCENE_WGSL. */
-export const SCENE_BYTES = 112
+export const SCENE_BYTES = 128
 
 // Scene: turns matter into color.
 // - Matter is read with a Catmull-Rom filter, so cells never show.
@@ -52,7 +52,7 @@ export const SCENE_WGSL = /* wgsl */ `
 struct Scene {
 	background: vec3f,
 	ink: f32,
-	colors: array<vec4f, 3>,
+	colors: array<vec4f, 4>,
 	fieldSize: vec2f,
 	exposure: f32,
 	core: f32,
@@ -71,13 +71,13 @@ struct Scene {
 @group(0) @binding(4) var<uniform> scene: Scene;
 ${FULLSCREEN}
 ${HASH}
-fn tap(uv: vec2f) -> vec3f {
-	return textureSampleLevel(field, fieldSampler, uv, 0.0).rgb;
+fn tap(uv: vec2f) -> vec4f {
+	return textureSampleLevel(field, fieldSampler, uv, 0.0);
 }
 
 // Catmull-Rom in 9 bilinear taps: interpolating, so it smooths cells without
 // blurring them (a B-spline here softened everything by about a cell).
-fn sampleSharp(uv: vec2f) -> vec3f {
+fn sampleSharp(uv: vec2f) -> vec4f {
 	let size = scene.fieldSize;
 	let position = uv * size;
 	let base = floor(position - 0.5) + 0.5;
@@ -90,7 +90,7 @@ fn sampleSharp(uv: vec2f) -> vec3f {
 	let p0 = (base - 1.0) / size;
 	let p12 = (base + w2 / w12) / size;
 	let p3 = (base + 2.0) / size;
-	var result = vec3f(0.0);
+	var result = vec4f(0.0);
 	result += tap(vec2f(p0.x, p0.y)) * w0.x * w0.y;
 	result += tap(vec2f(p12.x, p0.y)) * w12.x * w0.y;
 	result += tap(vec2f(p3.x, p0.y)) * w3.x * w0.y;
@@ -104,8 +104,8 @@ fn sampleSharp(uv: vec2f) -> vec3f {
 }
 
 fn heightAt(uv: vec2f) -> f32 {
-	let m = max(tap(uv), vec3f(0.0));
-	return 1.0 - exp(-scene.exposure * (m.r + m.g + m.b));
+	let m = max(tap(uv), vec4f(0.0));
+	return 1.0 - exp(-scene.exposure * dot(m, vec4f(1.0)));
 }
 
 fn noise(p: vec2f) -> f32 {
@@ -134,11 +134,11 @@ fn paperFibers(start: vec2f) -> f32 {
 @fragment
 fn fs(v: VertexOut) -> @location(0) vec4f {
 	let fieldUv = v.uv;
-	let matter = max(sampleSharp(fieldUv), vec3f(0.0));
+	let matter = max(sampleSharp(fieldUv), vec4f(0.0));
 	var density = 1.0 - exp(-scene.exposure * matter);
 	// Steeper edges: thin matter fades out, the body keeps full color.
 	density = mix(density, density * density * (3.0 - 2.0 * density), scene.crisp);
-	let height = 1.0 - exp(-scene.exposure * (matter.r + matter.g + matter.b));
+	let height = 1.0 - exp(-scene.exposure * dot(matter, vec4f(1.0)));
 	let coverage = smoothstep(0.02, 0.5, height);
 
 	// Screen-space slope: +y is up on screen, which is -y in the field.
@@ -161,7 +161,8 @@ fn fs(v: VertexOut) -> @location(0) vec4f {
 	let c0 = scene.colors[0].rgb;
 	let c1 = scene.colors[1].rgb;
 	let c2 = scene.colors[2].rgb;
-	var emit = density.r * c0 + density.g * c1 + density.b * c2;
+	let c3 = scene.colors[3].rgb;
+	var emit = density.r * c0 + density.g * c1 + density.b * c2 + density.a * c3;
 	let glow = dot(emit, vec3f(0.2126, 0.7152, 0.0722));
 	emit += scene.core * smoothstep(0.55, 1.0, height) * (emit + vec3f(0.25));
 	let iridMask = clamp(scene.iridescence * coverage * (0.35 + 0.65 * rim), 0.0, 1.0);
@@ -176,7 +177,8 @@ fn fs(v: VertexOut) -> @location(0) vec4f {
 	let paper = scene.background * (1.0 - scene.paper * 0.07 * fibers);
 	let absorb = -log(max(c0, vec3f(0.003))) * matter.r
 		- log(max(c1, vec3f(0.003))) * matter.g
-		- log(max(c2, vec3f(0.003))) * matter.b;
+		- log(max(c2, vec3f(0.003))) * matter.b
+		- log(max(c3, vec3f(0.003))) * matter.a;
 	var inked = paper * exp(-absorb * scene.exposure * 0.9);
 	inked *= mix(1.0, shade, coverage);
 	inked += spec * 0.6;

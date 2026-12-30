@@ -61,7 +61,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 		delta += rule.dest[k].xyz * rule.weight[k] * g;
 	}
 	let current = textureLoad(state, id.xy, 0).rgb;
-	textureStore(next, id.xy, vec4f(clamp(current + rule.dt * delta, vec3f(0.0), vec3f(1.0)), 1.0));
+	textureStore(next, id.xy, vec4f(clamp(current + rule.dt * delta, vec3f(0.0), vec3f(1.0)), 0.0));
 }
 `
 
@@ -112,7 +112,7 @@ fn run(cell: vec2i, size: vec2i) {
 	let d = length(delta) / stamp.radius;
 	let falloff = 1.0 - smoothstep(0.6, 1.0, d);
 	let added = hash(vec2f(cell)) * falloff;
-	textureStore(next, cell, vec4f(min(matter + stamp.channel * added, vec3f(1.0)), 1.0));
+	textureStore(next, cell, vec4f(min(matter + stamp.channel * added, vec3f(1.0)), 0.0));
 }
 ${INVOCATION}
 `

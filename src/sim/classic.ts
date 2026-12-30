@@ -279,8 +279,9 @@ export class ClassicSimulation implements Simulation {
 		)
 	}
 
-	mass(): Promise<[number, number, number]> {
-		return this.requireField().mass()
+	async mass(): Promise<number[]> {
+		// Three kinds of matter: alpha stays 0.
+		return (await this.requireField().mass()).slice(0, 3)
 	}
 
 	dispose(): void {

@@ -31,7 +31,7 @@ export interface Simulation {
 	 * flooded or died out and should be sown again. Reads the field back.
 	 */
 	needsReseed?(): Promise<boolean>
-	/** Total matter per channel. Reads the field back: debug only. */
-	mass(): Promise<[number, number, number]>
+	/** Total matter of each kind. Reads the field back: debug only. */
+	mass(): Promise<number[]>
 	dispose(): void
 }

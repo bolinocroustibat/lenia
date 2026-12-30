@@ -6,6 +6,7 @@ import {
 	resizeCanvasToDisplay,
 	showError,
 } from "./gpu/context"
+import { downloadTexture } from "./gpu/field"
 import { createArtParams } from "./params"
 import { Renderer } from "./render/display"
 import {
@@ -179,7 +180,7 @@ async function start(): Promise<void> {
 		world = next
 		loads++
 		if (next.rule.engine === "flow") {
-			flow.setWorld(generateWorld(next.rule.rule))
+			flow.setWorld(generateWorld(next.rule.rule, next.rule.channels))
 			sim = flow
 		} else {
 			classic.setCreature(next.rule.creature)
@@ -284,8 +285,10 @@ async function start(): Promise<void> {
 		const { taps, drag } = pointer.frame()
 		for (const tap of taps) {
 			const [x, y] = toCells(tap.x, tap.y)
-			const amount = [0, 0, 0]
-			amount[sown % 3] = 1
+			const kinds =
+				world?.rule.engine === "flow" ? (world.rule.channels ?? 3) : 3
+			const amount = new Array<number>(kinds).fill(0)
+			amount[sown % kinds] = 1
 			sown++
 			sim.sow(x, y, KERNEL_SCALE * 0.9, amount)
 		}
@@ -433,10 +436,14 @@ async function start(): Promise<void> {
 	if (import.meta.env.DEV) {
 		Object.assign(window, {
 			lenia: {
-				load: (next: number | string, nextSeed?: number) => {
+				/** A rule number (with 2 to 4 kinds of matter) or a curated world id. */
+				load: (next: number | string, nextSeed?: number, channels?: number) => {
 					pendingWorld =
 						typeof next === "number"
-							? worldFromRule(next)
+							? {
+									...worldFromRule(next),
+									rule: { engine: "flow", rule: next, channels },
+								}
 							: WORLDS.find((entry) => entry.id === next)
 					pendingSeed = nextSeed
 				},
@@ -445,6 +452,14 @@ async function start(): Promise<void> {
 					await gpu.device.queue.onSubmittedWorkDone()
 				},
 				mass: () => sim.mass(),
+				/** The field, RGBA floats row by row (row 0 at the top). */
+				field: () =>
+					downloadTexture(
+						gpu.device,
+						sim.fieldTexture,
+						sim.gridWidth,
+						sim.gridHeight,
+					),
 				/** GPU ms per pass since the last call; the first call starts timing. */
 				timings: () => {
 					gpu.timer.start()

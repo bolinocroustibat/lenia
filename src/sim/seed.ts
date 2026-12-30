@@ -12,6 +12,7 @@ export function seedWorld(
 	width: number,
 	height: number,
 	rng: () => number,
+	channels = CHANNELS,
 ): Float32Array<ArrayBuffer> {
 	const field = new Float32Array(fieldLength(width, height))
 	const count = Math.max(
@@ -22,9 +23,9 @@ export function seedWorld(
 		const centerX = rng() * width
 		const centerY = rng() * height
 		const radius = KERNEL_SCALE * (0.8 + 0.7 * rng())
-		const main = Math.floor(rng() * CHANNELS)
-		const amounts = [0, 0, 0]
-		for (let channel = 0; channel < CHANNELS; channel++) {
+		const main = Math.floor(rng() * channels)
+		const amounts = new Array<number>(channels).fill(0)
+		for (let channel = 0; channel < channels; channel++) {
 			amounts[channel] = channel === main ? 1 : rng() < 0.35 ? 0.5 * rng() : 0
 		}
 		addPatch(field, width, height, centerX, centerY, radius, amounts, rng)
@@ -51,7 +52,7 @@ function addPatch(
 			const x = (((Math.floor(centerX) + dx) % width) + width) % width
 			const y = (((Math.floor(centerY) + dy) % height) + height) % height
 			const index = (y * width + x) * FIELD_CHANNELS
-			for (let channel = 0; channel < CHANNELS; channel++) {
+			for (let channel = 0; channel < amounts.length; channel++) {
 				const amount = amounts[channel] ?? 0
 				if (amount > 0) field[index + channel] += amount * mask * rng()
 			}

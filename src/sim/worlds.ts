@@ -132,7 +132,12 @@ const CREATURES: Record<string, ClassicCreature> = {
 
 /** The rule a world runs: a Flow Lenia rule number, or a classic Lenia creature. */
 export type WorldRule =
-	| { engine: "flow"; rule: number }
+	| {
+			engine: "flow"
+			rule: number
+			/** Kinds of matter, 3 when unset. Only the dev hooks set it, for surveys. */
+			channels?: number
+	  }
 	| { engine: "classic"; creature: ClassicCreature }
 
 /** A world as the visitor meets it. */

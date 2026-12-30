@@ -128,17 +128,17 @@ export class Renderer {
 		look.colors.forEach((color, index) => {
 			scene.set(color, 4 + index * 4)
 		})
-		scene[16] = field.width
-		scene[17] = field.height
-		scene[18] = look.exposure
-		scene[19] = look.core
-		scene[20] = this.resetTrail ? 0 : look.trail
-		scene[21] = look.crisp
-		scene[22] = look.relief
-		scene[23] = look.specular
-		scene[24] = look.iridescence
-		scene[25] = look.paper
-		scene[26] = time
+		scene[20] = field.width
+		scene[21] = field.height
+		scene[22] = look.exposure
+		scene[23] = look.core
+		scene[24] = this.resetTrail ? 0 : look.trail
+		scene[25] = look.crisp
+		scene[26] = look.relief
+		scene[27] = look.specular
+		scene[28] = look.iridescence
+		scene[29] = look.paper
+		scene[30] = time
 		device.queue.writeBuffer(this.sceneBuffer, 0, scene)
 		drawFullscreen(
 			encoder,

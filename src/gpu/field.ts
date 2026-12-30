@@ -1,7 +1,7 @@
-/** Floats stored for each cell: red, green, blue, and an unused alpha. */
+/** Floats stored for each cell: red, green, blue and alpha. */
 export const FIELD_CHANNELS = 4
 
-/** Cells in an RGBA field, including the unused alpha. */
+/** Floats in an RGBA field. */
 export function fieldLength(width: number, height: number): number {
 	return width * height * FIELD_CHANNELS
 }
@@ -72,42 +72,19 @@ export class PingPong {
 	}
 
 	/** Copy the current field back to the CPU, in the uploaded layout. */
-	async download(): Promise<Float32Array> {
-		const rowBytes = this.width * FIELD_CHANNELS * 4
-		const paddedRow = Math.ceil(rowBytes / 256) * 256
-		const buffer = this.device.createBuffer({
-			size: paddedRow * this.height,
-			usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST,
-		})
-		const encoder = this.device.createCommandEncoder()
-		encoder.copyTextureToBuffer(
-			{ texture: this.read },
-			{ buffer, bytesPerRow: paddedRow },
-			{ width: this.width, height: this.height },
-		)
-		this.device.queue.submit([encoder.finish()])
-		await buffer.mapAsync(GPUMapMode.READ)
-		const padded = new Uint8Array(buffer.getMappedRange())
-		const bytes = new Uint8Array(rowBytes * this.height)
-		for (let row = 0; row < this.height; row++) {
-			bytes.set(
-				padded.subarray(row * paddedRow, row * paddedRow + rowBytes),
-				row * rowBytes,
-			)
-		}
-		buffer.unmap()
-		buffer.destroy()
-		return new Float32Array(bytes.buffer)
+	download(): Promise<Float32Array> {
+		return downloadTexture(this.device, this.read, this.width, this.height)
 	}
 
-	/** Total matter per channel. Reads the field back. */
-	async mass(): Promise<[number, number, number]> {
+	/** The sum of each component (red, green, blue, alpha). Reads the field back. */
+	async mass(): Promise<[number, number, number, number]> {
 		const pixels = await this.download()
-		const total: [number, number, number] = [0, 0, 0]
+		const total: [number, number, number, number] = [0, 0, 0, 0]
 		for (let index = 0; index < pixels.length; index += 4) {
 			total[0] += pixels[index] ?? 0
 			total[1] += pixels[index + 1] ?? 0
 			total[2] += pixels[index + 2] ?? 0
+			total[3] += pixels[index + 3] ?? 0
 		}
 		return total
 	}
@@ -115,4 +92,38 @@ export class PingPong {
 	dispose(): void {
 		for (const texture of this.textures) texture.destroy()
 	}
+}
+
+/** Copy an rgba32float texture back to the CPU, row by row. */
+export async function downloadTexture(
+	device: GPUDevice,
+	texture: GPUTexture,
+	width: number,
+	height: number,
+): Promise<Float32Array> {
+	const rowBytes = width * FIELD_CHANNELS * 4
+	const paddedRow = Math.ceil(rowBytes / 256) * 256
+	const buffer = device.createBuffer({
+		size: paddedRow * height,
+		usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST,
+	})
+	const encoder = device.createCommandEncoder()
+	encoder.copyTextureToBuffer(
+		{ texture },
+		{ buffer, bytesPerRow: paddedRow },
+		{ width, height },
+	)
+	device.queue.submit([encoder.finish()])
+	await buffer.mapAsync(GPUMapMode.READ)
+	const padded = new Uint8Array(buffer.getMappedRange())
+	const bytes = new Uint8Array(rowBytes * height)
+	for (let row = 0; row < height; row++) {
+		bytes.set(
+			padded.subarray(row * paddedRow, row * paddedRow + rowBytes),
+			row * rowBytes,
+		)
+	}
+	buffer.unmap()
+	buffer.destroy()
+	return new Float32Array(bytes.buffer)
 }
