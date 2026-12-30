@@ -150,7 +150,8 @@ when a world loads, and the renderer never knows which one runs.
   whatever the language shown, and so are world ids (the English name).
 - `WorldDeck` ([src/sim/worlds.ts](src/sim/worlds.ts)) deals the worlds (`N`, the
   button) in shuffled rounds: the curated worlds plus one random rule, never
-  the first world of a visit.
+  the first world of a visit. `randomWorld` gives that rule 4 kinds of matter
+  one time in three, 2 one in six, else 3.
 - Curated rules were surveyed with one start each; with seeds 11, 22 and 33
   every curated world still moved after 4000 steps, a few of them slowly.
 - A second survey (rules 41 to 400, seed 11) measured how far bodies travel:
@@ -243,5 +244,4 @@ kinds, 17 % with 4, 13 % for the curated 3-kind worlds. With 4 kinds, rules
 cells per step, with all three seeds (the first near-gliders found); 98 too,
 but not with seed 33. With 2 kinds, 59 (51 to 55 % moves) and 93 are the
 liveliest, 60 and 128 have a few slow movers. Curated from it: Pollen (103,
-4 kinds), Caravans (21, 4 kinds) and Strangers (59, 2 kinds). The deck's
-random rule still has 3 kinds.
+4 kinds), Caravans (21, 4 kinds) and Strangers (59, 2 kinds).

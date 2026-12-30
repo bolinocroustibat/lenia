@@ -29,6 +29,7 @@ import {
 	languageFromHash,
 	localize,
 	pickLanguage,
+	randomWorld,
 	sameWorld,
 	seedFromHash,
 	uiText,
@@ -162,8 +163,7 @@ async function start(): Promise<void> {
 				pendingSeed = seed
 			},
 			onPickWorld: (id) => {
-				pendingWorld =
-					WORLDS.find((entry) => entry.id === id) ?? worldFromRule(randomSeed())
+				pendingWorld = WORLDS.find((entry) => entry.id === id) ?? randomWorld()
 			},
 		},
 		language,
@@ -393,7 +393,7 @@ async function start(): Promise<void> {
 		} else if (key === "n") {
 			pendingWorld = deck.next()
 		} else if (key === "r") {
-			pendingWorld = worldFromRule(randomSeed())
+			pendingWorld = randomWorld()
 		} else if (key === "g") {
 			// Same world, other starting matter.
 			if (world) pendingWorld = world

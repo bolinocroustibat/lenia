@@ -197,6 +197,16 @@ export function worldFromRule(rule: number, channels = CHANNELS): World {
 }
 
 /**
+ * A never-seen Flow rule. One time in three it has 4 kinds of matter (livelier
+ * on average than the curated 3-kind worlds), one in six 2 (calmer), else 3.
+ */
+export function randomWorld(): World {
+	const draw = Math.random()
+	const channels = draw < 1 / 3 ? 4 : draw < 1 / 2 ? 2 : CHANNELS
+	return worldFromRule(randomSeed(), channels)
+}
+
+/**
  * The line under a world's name, as on a museum label: its model, its rule
  * and its seed ("Flow Lenia, règle n° 236, graine 11"), with its kinds of
  * matter when there are not three ("Flow Lenia, 4 matières, règle n° 103…").
@@ -290,7 +300,7 @@ export function sameWorld(a: World, b: World): boolean {
 
 /**
  * Endless shuffled walk through the curated worlds, never repeating back to
- * back. Each round also holds one never-seen rule, drawn at random, though
+ * back. Each round also holds one never-seen rule (randomWorld), though
  * never as the very first world of a visit.
  */
 export class WorldDeck {
@@ -316,7 +326,7 @@ export class WorldDeck {
 		const index = this.order.shift() ?? 0
 		this.last = index
 		this.dealt++
-		if (index === RANDOM) return worldFromRule(randomSeed())
+		if (index === RANDOM) return randomWorld()
 		return WORLDS[index] ?? worldFromRule(1)
 	}
 }
