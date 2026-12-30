@@ -1,8 +1,10 @@
 # Lenia
 
-A living painting in the browser: an endless Flow Lenia world, rendered on the GPU with WebGPU (a recent Chrome, Edge, Safari or Firefox).
+A browser art piece that makes [Lenia](https://chakazul.github.io/lenia.html), Bert Chan's family of continuous cellular automata, accessible to a general audience. It runs live at [lenia.adriencarpentier.com](https://lenia.adriencarpentier.com/).
 
-Open the page and it is already alive. Dozens of creatures form, glide, collide, merge and divide, and the world never dies out or floods the screen. Click to sow life, drag to stir the water.
+It plays sixteen curated worlds: eleven [Flow Lenia](https://arxiv.org/abs/2212.07906) rules (three mass-conserving channels, 15 kernels drawn from a single integer) and five classic Lenia creatures from Bert Chan's catalog. Each world comes with a short text that explains its rule in plain words, and an optional panel that breaks the model into its steps (convolution, growth, flow, reintegration), with their equations, and describes each kernel of the loaded rule.
+
+The simulation runs on the GPU in WebGPU compute shaders: FFT convolution, Sobel flow and reintegration tracking for Flow Lenia, polynomial kernels and growth for classic Lenia. It is written in TypeScript, with no framework or UI library, and needs a browser with WebGPU (a recent Chrome, Edge, Safari or Firefox).
 
 ## What is Lenia?
 
