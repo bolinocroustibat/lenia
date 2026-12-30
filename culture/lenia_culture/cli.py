@@ -10,7 +10,7 @@ import torch
 from .flow import FlowBatch, pick_device
 from .genome import curated, decode, encode, print_of, random_genome
 from .search import RUNS, Config, Run
-from .seed import patch
+from .seed import patches
 
 PIECE = "http://localhost:5173/"
 
@@ -41,7 +41,7 @@ def bench(args: argparse.Namespace) -> None:
     rng = np.random.default_rng(1)
     genomes = [random_genome(args.matter, rng) for _ in range(args.batch)]
     batch = FlowBatch(genomes, args.size, args.size, device, compile=not args.eager)
-    start = np.stack([patch(args.size, args.size, args.matter, i) for i in range(args.batch)])
+    start = np.stack([patches(args.size, args.size, args.matter, i) for i in range(args.batch)])
     state = torch.from_numpy(start[:, : batch.channels]).to(device)
     mass = float(state.sum())
 
@@ -110,7 +110,7 @@ def main() -> None:
 
     command = commands.add_parser("bench", help="time a batch of worlds")
     command.add_argument("--batch", type=int, default=72)
-    command.add_argument("--size", type=int, default=128)
+    command.add_argument("--size", type=int, default=192)
     command.add_argument("--matter", type=int, default=3, choices=(2, 3, 4))
     command.add_argument("--steps", type=int, default=200)
     command.add_argument("--eager", action="store_true", help="without torch.compile")

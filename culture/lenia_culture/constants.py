@@ -35,3 +35,5 @@ MIN_SIGMA = 1e-4
 # src/sim/seed.ts
 PATCH_RADIUS = (0.8, 1.5)
 """A seed patch's radius, in units of KERNEL_SCALE."""
+CELLS_PER_PATCH = 4500
+"""Cells of field per initial patch of matter."""

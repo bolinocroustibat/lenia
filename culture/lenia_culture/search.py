@@ -21,7 +21,7 @@ from tqdm import tqdm
 from .flow import FlowBatch
 from .genome import Genome, decode, encode, from_vector, print_of, to_vector
 from .objectives import OBJECTIVES, Objective, Score
-from .seed import patch
+from .seed import patches
 
 RUNS = Path(__file__).resolve().parents[1] / "runs"
 
@@ -36,7 +36,7 @@ def evaluate(
     size = objective.size
     worlds = [genome for genome in genomes for _ in seeds]
     batch = FlowBatch(worlds, size, size, device)
-    starts = [patch(size, size, genome.channels, seed) for genome in genomes for seed in seeds]
+    starts = [patches(size, size, genome.channels, seed) for genome in genomes for seed in seeds]
     # The batch holds as many components as its most kinds of matter.
     state = torch.from_numpy(np.stack(starts)[:, : batch.channels]).to(device)
     samples: list[list] = [[] for _ in worlds]

@@ -66,14 +66,21 @@ every find re-checked in WebGPU.
 
 ### 1. `culture/lenia_culture/` (Python): built
 
-Genome codes, kernels, the batched Flow step, the one-patch start, bodies,
-the glider objective, sep-CMA-ES with resumable runs, and the CLI
-(`bench`, `run`, `resume`, `best`): see the Culture section of
-[AGENTS.md](../../AGENTS.md). Departures from the design above: the
-reintegration scatters to 3 × 3 cells instead of gathering with rolls over
-11 × 11 (same sums, far faster), and the step is compiled with
-`torch.compile` (12 ms a step for 72 worlds of 128² with 3 kinds of matter
-on an M5 Pro, 22 ms with 4).
+Genome codes, kernels, the batched Flow step, the start, bodies, the
+glider objective, sep-CMA-ES with resumable runs, and the CLI (`bench`,
+`run`, `resume`, `best`): see the Culture section of
+[AGENTS.md](../../AGENTS.md). Departures from the design above:
+- the reintegration scatters to 3 × 3 cells instead of gathering with rolls
+  over 11 × 11 (same sums, far faster), and the step is compiled with
+  `torch.compile`;
+- a first short run (8 generations from Pollen) found nothing, and showed
+  why: one central patch only closes into a still ring, and Pollen's
+  near-gliders are specks of mass ~9 that following the heaviest body never
+  saw. The start is now the piece's (one patch per 4500 cells, on a 192²
+  torus, ~2.5 min a generation), and the objective follows every body and
+  scores the best track (speed², stabilities, visibility, duration);
+- scores are noisy: GPU sums in a varying order, amplified by the
+  dynamics, so a genome scores differently twice.
 
 ### 2. Parity, then the first run: not started
 

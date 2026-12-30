@@ -1,4 +1,4 @@
-"""Bodies in a field: connected matter on the torus, and the heaviest one's traits."""
+"""Bodies in a field: connected matter on the torus, each with its mass, place and shape."""
 
 from dataclasses import dataclass
 
@@ -9,8 +9,8 @@ THRESHOLD = 0.05
 """Summed matter above which a cell belongs to a body."""
 PROFILE_BINS = 12
 """Rings of the radial profile, one cell wide each from the centroid."""
-SIGNIFICANT = 0.1
-"""A body counts when it holds this share of the heaviest body's mass."""
+MIN_MASS = 3.0
+"""Smaller specks of matter are not bodies."""
 
 
 @dataclass(frozen=True)
@@ -29,10 +29,9 @@ class Sample:
     total: float
     """All the matter (conserved in Flow Lenia)."""
     covered: float
-    """Share of the cells that belong to a body."""
-    bodies: int
-    """Bodies with at least SIGNIFICANT of the heaviest one's mass."""
-    heaviest: Body | None
+    """Share of the cells above THRESHOLD."""
+    bodies: tuple[Body, ...]
+    """Every body of at least MIN_MASS, heaviest first."""
 
 
 def label_torus(mask: np.ndarray) -> tuple[np.ndarray, int]:
@@ -77,29 +76,33 @@ def wrapped(delta: float, size: int) -> float:
 
 
 def measure(field: np.ndarray) -> Sample:
-    """Read one world's field, (C, H, W)."""
+    """Read one world's field, (C, H, W): every body and its traits."""
     matter = field.sum(axis=0)
     height, width = matter.shape
     mask = matter > THRESHOLD
     labels, count = label_torus(mask)
     total = float(matter.sum())
+    covered = float(mask.mean())
     if count == 0:
-        return Sample(total, 0.0, 0, None)
-    masses = ndimage.sum(matter, labels, index=np.arange(1, count + 1))
-    biggest = int(np.argmax(masses)) + 1
-    ys, xs = np.nonzero(labels == biggest)
-    weights = matter[ys, xs]
-    cy = circular_mean(ys, weights, height)
-    cx = circular_mean(xs, weights, width)
-    dy = (ys - cy + height / 2) % height - height / 2
-    dx = (xs - cx + width / 2) % width - width / 2
-    rings = np.minimum(np.hypot(dy, dx).astype(int), PROFILE_BINS - 1)
-    profile = np.bincount(rings, weights=weights, minlength=PROFILE_BINS)
-    mass = float(masses[biggest - 1])
-    body = Body(mass, (cy, cx), profile / max(mass, 1e-12))
-    return Sample(
-        total=total,
-        covered=float(mask.mean()),
-        bodies=int((masses >= SIGNIFICANT * mass).sum()),
-        heaviest=body,
-    )
+        return Sample(total, covered, ())
+    # The cells of each body, by sorting them by label once.
+    flat = labels.ravel()
+    order = np.argsort(flat, kind="stable")
+    bounds = np.searchsorted(flat[order], np.arange(1, count + 2))
+    bodies = []
+    for k in range(count):
+        cells = order[bounds[k] : bounds[k + 1]]
+        ys, xs = np.divmod(cells, width)
+        weights = matter[ys, xs]
+        mass = float(weights.sum())
+        if mass < MIN_MASS:
+            continue
+        cy = circular_mean(ys, weights, height)
+        cx = circular_mean(xs, weights, width)
+        dy = (ys - cy + height / 2) % height - height / 2
+        dx = (xs - cx + width / 2) % width - width / 2
+        rings = np.minimum(np.hypot(dy, dx).astype(int), PROFILE_BINS - 1)
+        profile = np.bincount(rings, weights=weights, minlength=PROFILE_BINS)
+        bodies.append(Body(mass, (cy, cx), profile / mass))
+    bodies.sort(key=lambda body: -body.mass)
+    return Sample(total, covered, tuple(bodies))

@@ -341,15 +341,28 @@ overnight, `caffeinate -i uv run lenia-culture run …`) and log.jsonl.
   the 3 × 3 cells it can touch instead of gathering over 11 × 11: the same
   sums, in another order. The step is compiled with `torch.compile`: on
   an M5 Pro (MPS), 72 worlds of 128² take 12 ms a step with 3 kinds of
-  matter and 22 ms with 4 (33 ms and more without compiling); total matter
-  drifts ~1e-5 over 200 steps.
-- [objectives/glider.py](culture/lenia_culture/objectives/glider.py): one
-  patch at the center of a 128² torus, 1000 steps, then a reading every 50
-  steps for 2000 ([bodies.py](culture/lenia_culture/bodies.py): bodies
-  joined across the edges, the heaviest followed); fitness = speed × mass
-  stability × shape stability, less for extra bodies, 0 on extinction or
-  when bodies cover over a quarter of the grid; a genome scores its worst
-  of seeds 11, 22, 33. New goals are new objectives.
+  matter and 22 ms with 4 (33 ms and more without compiling), 72 worlds of
+  192² about 47 ms with either (~2.5 min a generation); total matter
+  drifts ~1e-5 over 200 steps. Runs are not reproducible: `scatter_add`
+  sums in a varying order on the GPU and the dynamics amplify it, so the
+  same genome scores differently twice (Pollen's slowest seed measured
+  0.036 then 0.091 cells a step); judge a find by scoring it again.
+- [objectives/glider.py](culture/lenia_culture/objectives/glider.py): a
+  192² torus sown as the piece sows ([seed.py](culture/lenia_culture/seed.py):
+  one patch per 4500 cells, each favoring one kind of matter), 1000 steps,
+  then a reading every 50 steps for 2000. Every body
+  ([bodies.py](culture/lenia_culture/bodies.py): joined across the edges,
+  mass 3 or more) is followed from reading to reading, making tracks; a
+  world scores its best track: speed² × mass stability × shape stability ×
+  visibility (mass / (mass + 50)) × the share of the time it lasts, 0 on
+  extinction or when over a quarter of the cells hold matter; a genome
+  scores its worst of seeds 11, 22, 33. Speed counts twice so that a big
+  drifting blob never beats a glider. Two traps found by the first run,
+  from Pollen with one central patch: a single patch only closes into a
+  still ring, and Pollen's near-gliders are specks of mass ~9 (0.09 to 0.14
+  cells a step) that following the heaviest body never saw. With this
+  objective, the curated worlds score 3 to 75 times the random genomes
+  tried (Necklaces and Pollen first). New goals are new objectives.
 - [search.py](culture/lenia_culture/search.py): sep-CMA-ES, 24 candidates
   a generation (× 3 seeds = one batch), IPOP restarts from the best so far.
   A run searches with one number of kinds of matter, its start's.
