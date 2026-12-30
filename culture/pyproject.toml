@@ -1,0 +1,27 @@
+[project]
+name = "lenia-culture"
+version = "0.1.0"
+description = "Grows Flow Lenia creatures for the lenia piece, by searching genomes."
+requires-python = ">=3.14"
+dependencies = [
+    "cmaes>=0.11",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "torch>=2.5",
+]
+
+[project.scripts]
+lenia-culture = "lenia_culture.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.16"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.ruff]
+line-length = 100

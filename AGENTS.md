@@ -20,7 +20,8 @@ This folder uses **Bun** and **Biome**, not the generic Python workflow.
 - `bun run build` (Vite production build; this is the source-of-truth gate)
 - `bun run check` (Biome format + lint, writes fixes)
 
-Do not use `uv` or `python` here.
+Do not use `uv` or `python` here, except in [culture/](culture/): a Python
+project of its own, run with uv (see Culture below).
 
 ## The simulation (Flow Lenia)
 
@@ -315,6 +316,45 @@ the curated worlds were surveyed at `theta = 1`.
 
 Ideas for later, not started, are in [docs/plans/](docs/plans/). Update their
 status line, or delete the file, when one gets built.
+
+## Culture
+
+[culture/](culture/) grows Flow creatures by searching genomes, in Python
+(plan and later steps: [docs/plans/culture.md](docs/plans/culture.md)).
+It is a uv project (Python 3.14, PyTorch, cmaes, numpy, scipy; Ruff's
+default rules, 100-character lines): `cd culture`, then `uv sync`,
+`uv run ruff format . && uv run ruff check .`, and `uv run lenia-culture …`:
+`bench`, `run --from <world id | code | random --matter n>`, `resume
+<name>`, `best <name>` (the best code and its `#genome=` link). Runs are
+written to `culture/runs/<name>/` (gitignored): config.json, state.pkl
+(rewritten each generation, so `resume` goes on after a sleep or a crash;
+overnight, `caffeinate -i uv run lenia-culture run …`) and log.jsonl.
+- [genome.py](culture/lenia_culture/genome.py) reads and writes the genome
+  code exactly as genomeCode.ts does (checked: the 14 curated codes decode
+  to the same numbers and the same prints). The search vector is each
+  number's 16-bit value over 65 536, so every candidate is a code.
+- [flow.py](culture/lenia_culture/flow.py) is the Flow step on a batch of
+  worlds `(B, C, H, W)`, one genome each, with the constants of
+  [constants.py](culture/lenia_culture/constants.py) (each names its TS
+  file: change them with the piece). Kernel weights match
+  `buildFlowKernel` to 3e-7. Reintegration scatters each cell's square to
+  the 3 × 3 cells it can touch instead of gathering over 11 × 11: the same
+  sums, in another order. The step is compiled with `torch.compile`: on
+  an M5 Pro (MPS), 72 worlds of 128² take 12 ms a step with 3 kinds of
+  matter and 22 ms with 4 (33 ms and more without compiling); total matter
+  drifts ~1e-5 over 200 steps.
+- [objectives/glider.py](culture/lenia_culture/objectives/glider.py): one
+  patch at the center of a 128² torus, 1000 steps, then a reading every 50
+  steps for 2000 ([bodies.py](culture/lenia_culture/bodies.py): bodies
+  joined across the edges, the heaviest followed); fitness = speed × mass
+  stability × shape stability, less for extra bodies, 0 on extinction or
+  when bodies cover over a quarter of the grid; a genome scores its worst
+  of seeds 11, 22, 33. New goals are new objectives.
+- [search.py](culture/lenia_culture/search.py): sep-CMA-ES, 24 candidates
+  a generation (× 3 seeds = one batch), IPOP restarts from the best so far.
+  A run searches with one number of kinds of matter, its start's.
+- Every find must be checked in the piece (its link, seeds 11, 22, 33, 4000
+  steps) before it gets a name: the two physics drift apart.
 
 ## Dev hooks
 

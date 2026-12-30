@@ -1,7 +1,9 @@
 # Plan: culture, a tool that grows creatures, starting with gliders
 
-Status: planned, not started. The piece's side is done: Flow rules are
-genome codes (see below).
+Status: part 1 built (`culture/`, untested against the piece beyond its
+genome codes and kernel weights); part 2, parity tests and the first
+campaign, not started. The piece's side is done: Flow rules are genome
+codes (see below).
 
 ## Intent
 
@@ -52,7 +54,7 @@ GPU, several times more on the M5 Pro, to be measured), has ready search
 libraries for later goals, and resumes easily after a sleep. Its cost: a
 second implementation of the physics to keep in step with the WGSL, and
 every find re-checked in WebGPU.
-- `culture/`, a uv project (Python 3.12+): **PyTorch** (MPS on the Mac, CUDA
+- `culture/`, a uv project (Python 3.14): **PyTorch** (MPS on the Mac, CUDA
   unchanged on a rented GPU), **cmaes** (sep-CMA-ES, ask/tell, picklable
   state), numpy, scipy (`ndimage.label`), pytest, ruff. PyTorch rather than
   JAX: jax-metal is unreliable on macOS. pyribs (MAP-Elites, CMA-ME) plugs
@@ -62,61 +64,18 @@ every find re-checked in WebGPU.
 
 ## Design
 
-### 1. `culture/lenia_culture/` (Python)
+### 1. `culture/lenia_culture/` (Python): built
 
-- `genome.py`: the code, read and written exactly as genomeCode.ts does
-  (same byte layout, ranges and rounding); a genome as a vector in
-  [0, 1]^n, which is simply each 16-bit number over 65 536, so the search
-  space is the code's own grid and whatever the search finds is a code;
-  `random_genome(channels, rng)` in the paper's ranges, as `randomGenome`.
-  Starting points are the curated codes, read from
-  [src/worlds.json](../../src/worlds.json). No port of the old
-  mulberry32 draw is needed.
-- `kernels.py`: `buildFlowKernel` ported (D = distance / radius, rings,
-  sigmoid edge `1 / (1 + exp(10 (D − 1)))`, cut at D = 1.25, normalized to
-  1), placed circularly at the origin; rfft2 gives spectra
-  `(B, K, H, W/2 + 1)`, one set per genome of the batch.
-- `flow.py`: batched state `(B, 4, H, W)`, float32, the three stages:
-  1. affinity: rfft2 of the field times each kernel's spectrum (its
-     source channel), irfft2 → potentials `(B, K, H, W)`; growth
-     `(2 exp(−½ ((u − μ) / σ)²) − 1) h`, σ ≥ 1e-4; summed into the dest
-     channels by a one-hot `(K, C)` matrix;
-  2. flow: unnormalized Sobel with `torch.roll`, `α = clip((A / θ)², 0, 1)`,
-     `F = (1 − α) ∇U − α ∇ΣA`, displacement `clip(0.2 F, ±(5 − 0.65))`;
-  3. reintegration: the 11 × 11 window, `overlap()` exactly as in the
-     WGSL, gathered with rolls; mass conserved.
+Genome codes, kernels, the batched Flow step, the one-patch start, bodies,
+the glider objective, sep-CMA-ES with resumable runs, and the CLI
+(`bench`, `run`, `resume`, `best`): see the Culture section of
+[AGENTS.md](../../AGENTS.md). Departures from the design above: the
+reintegration scatters to 3 × 3 cells instead of gathering with rolls over
+11 × 11 (same sums, far faster), and the step is compiled with
+`torch.compile` (12 ms a step for 72 worlds of 128² with 3 kinds of matter
+on an M5 Pro, 22 ms with 4).
 
-  The constants live in one `constants.py` that names the TS file each one
-  comes from. `torch.compile` only if the benchmark asks for it.
-- `seed.py`: one soft, noisy patch per world (as `addPatch` in
-  [src/sim/seed.ts](../../src/sim/seed.ts)), from a numpy seed.
-- `bodies.py`: threshold the summed matter, label it (merging labels
-  across the torus's edges), follow the heaviest body: mass, centroid with
-  unwrapped increments, a shape signature (normalized radial profile).
-- `objectives/base.py`: an `Objective` protocol,
-  `score(samples) -> (fitness, descriptors)`. `objectives/glider.py`:
-  128 × 128 torus, 1000 warm-up steps then 2000 measured, the field read
-  every 50 steps; fitness = speed × mass stability × shape stability, 0 on
-  extinction, flood or spreading (covered area over a bound), a penalty
-  per extra body; the score is the minimum over 3 seeds. Descriptors
-  (speed, size, body count, heading drift) are kept for a later
-  MAP-Elites.
-- `search.py`: sep-CMA-ES, population 24, σ0 = 0.1, bounds [0, 1], IPOP
-  restarts; candidates are rounded onto the code's grid before they are
-  scored; population × 3 seeds = one batch of 72 worlds. Each generation
-  appends to `runs/<name>/log.jsonl` (best code, scores, descriptors) and
-  pickles the optimizer's state: a run stopped by a sleep or a crash
-  resumes where it was. `runs/` is gitignored.
-- `cli.py` (`uv run lenia-culture …`): `bench` (steps per second for a batch
-  size), `run --from pollen --gens 200 --name …` (`--from` takes a
-  curated id, a code, or `random` with `--matter 2|3|4`; a run searches
-  with one number of kinds of matter, its start's, so `--matter` that
-  contradicts the start is refused), `resume runs/<name>`, `best runs/<name>` (prints the best
-  code and its link, `http://localhost:5173/#genome=<code>&seed=11`).
-  Overnight on the Mac: `caffeinate -i uv run lenia-culture run …` (blocks
-  idle sleep; a closed lid on battery still sleeps, then `resume`).
-
-### 2. Parity, then the first run
+### 2. Parity, then the first run: not started
 
 - `tests/test_genome.py`: every curated code decodes to the numbers TS
   decodes (a fixture written by `bun culture/tools/dump_genomes.ts`), and

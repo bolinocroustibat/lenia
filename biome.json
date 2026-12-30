@@ -1,6 +1,12 @@
 {
 	"files": {
-		"includes": ["**", "!dist", "!scripts/222.json"]
+		"includes": [
+			"**",
+			"!dist",
+			"!scripts/222.json",
+			"!culture/.venv",
+			"!culture/runs"
+		]
 	},
 	"javascript": {
 		"formatter": {
