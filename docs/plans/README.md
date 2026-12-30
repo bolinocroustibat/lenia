@@ -2,7 +2,7 @@
 
 Ideas kept for later: most make the piece more visually artistic, one is a
 tool to grow creatures. Each file says what it is for, what already exists in
-the code, a design, and the costs and risks. None of them is started.
+the code, a design, and the costs and risks. None of them is started, but for culture's first part.
 
 | Plan                                          | In short                                                        | Effort        |
 | --------------------------------------------- | --------------------------------------------------------------- | ------------- |
