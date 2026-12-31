@@ -237,9 +237,20 @@ def random_genome(channels: int, rng: np.random.Generator) -> Genome:
 
 
 def curated(engine: str = "flow") -> dict[str, str]:
-    """The curated worlds' codes of one model, by world id, from src/worlds.json."""
+    """The curated worlds' codes of one model, by world id, from src/worlds.json.
+
+    A world's cast (Menagerie's creatures, which share its rule) follows it,
+    as `<id>/1`, `<id>/2`… in the order worlds.json lists them.
+    """
     data = json.loads(WORLDS_JSON.read_text())
-    return {world["id"]: world["genome"] for world in data["worlds"] if world["engine"] == engine}
+    codes = {}
+    for world in data["worlds"]:
+        if world["engine"] != engine:
+            continue
+        codes[world["id"]] = world["genome"]
+        for index, member in enumerate(world.get("cast", []), 1):
+            codes[f"{world['id']}/{index}"] = member["genome"]
+    return codes
 
 
 def print_of(code: str) -> str:

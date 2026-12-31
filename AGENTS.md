@@ -324,7 +324,7 @@ status line, or delete the file, when one gets built.
 It is a uv project (Python 3.14, PyTorch, cmaes, numpy, scipy, tqdm; Ruff's
 default rules, 100-character lines): `cd culture`, then `uv sync`,
 `uv run ruff format . && uv run ruff check .`, and `uv run lenia-culture …`:
-`bench [--classic]`, `run --from <world id | code | random --matter n
+`bench [--classic]`, `run --from <world id | world id/n (its cast) | code | random --matter n
 [--classic]> [--sow pattern|noise]`, `resume
 <name>`, `best <name>` (the best code and its `#genome=` link). Runs are
 written to `culture/runs/<name>/` (gitignored): config.json, state.pkl

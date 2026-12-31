@@ -157,9 +157,17 @@ which needs no change. Two differences with Flow:
 
 Single-channel classic Lenia is well explored (Chan's hundreds of species,
 the Flowers team's automated searches). Multichannel rules, 2 or 3 kinds
-of matter with 8 to 15 kernels, are where a find would be new: a first
-campaign would start from Aquarium swarm and replicator (`--from school`,
-`--from lanterns`), then from random 2- and 3-kind rules sown with noise.
+of matter with 8 to 15 kernels, are where a find would be new. The
+Aquarium worlds this campaign was to start from left the piece for
+Menagerie (rule 5N7KKM: 3 channels, 15 kernels, R = 24). Its genome is
+the rule alone, and sown with noise (`--from menagerie`) it dies within 20
+steps (seeds 11, 22, 33, 192²): a search from there would score 0
+everywhere. A first campaign would start instead from its swimmers with
+their patterns (`--from menagerie/2`, a limus, and `menagerie/3`, a gyrans;
+`/1` is a lithos, `/4` a tardus, `/5` an egg: the cast's order in
+worlds.json; a limus keeps its mass over 300 steps), then from random 2-
+and 3-kind rules sown with noise. Its creatures run at zoom 0.7 in the
+piece and zoom 1 in culture, as a link opens them.
 
 ## Cost and risks
 

@@ -92,8 +92,8 @@ def run(args: argparse.Namespace) -> None:
         if sow == "pattern" and not has_pattern:
             raise SystemExit("--sow pattern needs a start with a pattern")
     # Classic creatures are fragile: around a living one, 33 to 42 % of
-    # candidates live at 0.01, 12 to 17 % at 0.03 (Aquarium swarm,
-    # Hydrogeminium natans).
+    # candidates live at 0.01, 12 to 17 % at 0.03 (Aquarium swarm, since
+    # dropped from the worlds, and Hydrogeminium natans).
     sigma = args.sigma if args.sigma is not None else 0.01 if model is CLASSIC else 0.1
     config = Config(
         start=code,
@@ -167,7 +167,8 @@ def main() -> None:
         "--from",
         dest="start",
         required=True,
-        help="a curated world id, a genome code (Flow or classic), or random (with --matter)",
+        help="a curated world id (menagerie/1 to /5: its cast), a genome code (Flow or "
+        "classic), or random (with --matter)",
     )
     command.add_argument("--matter", type=int, choices=(1, 2, 3, 4))
     command.add_argument(
