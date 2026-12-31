@@ -110,9 +110,9 @@ when a world loads, and the renderer never knows which one runs.
   several copies never flooded in 16 000 steps. Swarm copies die in
   collisions until a few are left.
 - Curated classic worlds are named after their creature (Hydrogeminium natans,
-  Catenopteryx increscens…, its `species` in worlds.json; the cartel then
-  credits Bert Chan, and shows "génome xxxxxx" for any other classic
-  genome, which gets the `unknownClassic` text); their ids
+  Catenopteryx increscens…, its `species` in worlds.json; the cartel shows
+  their genome's print, like any other, and ends with "d’après Bert Chan";
+  another classic genome gets the `unknownClassic` text); their ids
   (`swimmer`, `school`, `lanterns`, `colony`, `chain`) stay as they were.
 - Colony ("division well", found #94 in Chan's 213.json) and Chain
   (Catenopteryx increscens, animals.json) came from a survey of 47 creatures

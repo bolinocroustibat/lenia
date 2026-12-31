@@ -112,10 +112,7 @@
 			"fr": "{d} grandit quand elle perçoit une densité de {mu} d’elle-même, dans un rayon de {R} cellules",
 			"en": "{d} grows when it senses a density of {mu} of itself, within {R} cells"
 		},
-		"chanCreature": {
-			"fr": "créature de Bert Chan",
-			"en": "a creature by Bert Chan"
-		},
+		"afterChan": { "fr": "d’après Bert Chan", "en": "after Bert Chan" },
 		"kindsOfMatter": { "fr": "{n} matières", "en": "{n} kinds of matter" }
 	},
 	"unknown": {

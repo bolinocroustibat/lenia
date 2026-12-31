@@ -69,7 +69,7 @@ export type UiKey =
 	| "copy"
 	| "copied"
 	| "seed"
-	| "chanCreature"
+	| "afterChan"
 	| "kindsOfMatter"
 	| "matter"
 	| "flowIntro"
@@ -268,8 +268,8 @@ export function randomWorld(): World {
  * genome's print and its seed ("Flow Lenia, génome 144618, graine 11"), with
  * its kinds of matter when there are not three ("Flow Lenia, 4 matières,
  * génome ccfffc…").
- * A classic world is named after its creature, so the line credits Bert Chan
- * instead.
+ * A curated classic world holds Bert Chan's creatures: the line ends with
+ * "d’après Bert Chan", as a label credits the work one is after.
  */
 export function worldCartel(
 	world: World,
@@ -277,11 +277,10 @@ export function worldCartel(
 	language: string,
 ): string {
 	const model = localize(DATA.modelLabel[world.rule.engine], language)
-	const rule =
-		world.rule.engine === "classic" && world.rule.species
-			? uiText("chanCreature", language)
-			: genomeLabel(world, language)
-	return `${model}, ${rule}, ${uiText("seed", language)} ${seed}`
+	const line = `${model}, ${genomeLabel(world, language)}, ${uiText("seed", language)} ${seed}`
+	return world.rule.engine === "classic" && world.rule.species
+		? `${line}, ${uiText("afterChan", language)}`
+		: line
 }
 
 /** "4 matières, génome ccfffc": kinds of matter when not three, then the print. */
