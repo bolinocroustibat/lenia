@@ -16,8 +16,11 @@ def smoothstep(edge0: float, edge1: float, x: np.ndarray) -> np.ndarray:
     return t * t * (3 - 2 * t)
 
 
-def patches(height: int, width: int, channels: int, seed: int) -> np.ndarray:
-    """A (4, H, W) field of patches; components past `channels` stay 0."""
+def patches(
+    height: int, width: int, channels: int, seed: int, reach: float = KERNEL_SCALE
+) -> np.ndarray:
+    """A (4, H, W) field of patches about `reach` cells in radius; components
+    past `channels` stay 0."""
     rng = np.random.default_rng(seed)
     field = np.zeros((MAX_CHANNELS, height, width), np.float32)
     count = max(3, min(48, round(height * width / CELLS_PER_PATCH)))
@@ -25,7 +28,7 @@ def patches(height: int, width: int, channels: int, seed: int) -> np.ndarray:
     xs = np.arange(width)[None, :]
     for _ in range(count):
         cy, cx = rng.uniform(0, height), rng.uniform(0, width)
-        radius = KERNEL_SCALE * rng.uniform(*PATCH_RADIUS)
+        radius = reach * rng.uniform(*PATCH_RADIUS)
         main = rng.integers(channels)
         amounts = np.zeros(MAX_CHANNELS)
         for channel in range(channels):

@@ -3,9 +3,9 @@
 Status: part 1 built (`culture/`, untested against the piece beyond its
 genome codes and kernel weights) and corrected after a first test run (see
 "What the test run taught"); part 2, parity tests and the first campaign,
-not started; classic Lenia (below, "Classic creatures, later"), not
-started. The piece's side is done: Flow and classic rules are genome
-codes (see below).
+not started; classic Lenia (below, "Classic creatures") built
+(2026-12-31), no campaign yet. The piece's side is done: Flow and classic
+rules are genome codes (see below).
 
 ## Intent
 
@@ -139,22 +139,27 @@ found nothing: best speed 0.0003 to 0.005 cells a step. Looking at why:
   count. Each run logs its number of kinds of matter, so `best` can compare
   the best glider found with 2, 3 and 4.
 
-## Classic creatures, later
+## Classic creatures
 
 The piece writes classic Lenia rules as genome codes too
 (src/sim/classicCode.ts: version 64 and up, the rule, then optionally the
-pattern its creature starts from). Culture could grow classic creatures:
-the classic step in PyTorch (simpler than Flow's: convolution, growth,
-clip), the same code in `genome.py`, and objectives for classic creatures.
-Two differences with Flow:
+pattern its creature starts from). Culture grows classic creatures too
+(built 2026-12-31, see AGENTS.md): the classic step in PyTorch
+(classic.py), the code in classic_genome.py, and the glider objective,
+which needs no change. Two differences with Flow:
 - the search must find the rule **and** a pattern: start from noise and
-  keep what emerges (Chan's way), or evolve the pattern too;
+  keep what emerges (Chan's way: `--sow noise`), or keep the start's
+  pattern and evolve the rule around it (`--sow pattern`, the default
+  when the start has one). Evolving the pattern itself, or saving the
+  body that emerged from noise as the find's pattern, is not built;
 - no conserved mass to judge stability by: a creature is stable when its
   mass holds by itself.
 
 Single-channel classic Lenia is well explored (Chan's hundreds of species,
 the Flowers team's automated searches). Multichannel rules, 2 or 3 kinds
-of matter with 8 to 15 kernels, are where a find would be new.
+of matter with 8 to 15 kernels, are where a find would be new: a first
+campaign would start from Aquarium swarm and replicator (`--from school`,
+`--from lanterns`), then from random 2- and 3-kind rules sown with noise.
 
 ## Cost and risks
 

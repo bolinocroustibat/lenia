@@ -7,33 +7,36 @@ import time
 import numpy as np
 import torch
 
-from .flow import FlowBatch, pick_device
-from .genome import curated, decode, encode, print_of, random_genome
+from . import classic_genome, genome
+from .flow import pick_device
+from .genome import curated, print_of
+from .model import CLASSIC, FLOW, model_of
 from .objectives import OBJECTIVES
 from .search import RUNS, Config, Run, link, same_searches, search_key
-from .seed import patches
 
 
-def start_code(start: str, matter: int | None, seed: int) -> str:
-    """The code a run starts from: a curated id, a code, or `random`."""
+def start_code(start: str, matter: int | None, seed: int, classic: bool = False) -> str:
+    """The code a run starts from: a curated id (Flow or classic), a code, or
+    `random` (a classic rule with --classic)."""
+    rng = np.random.default_rng(seed)
     if start == "random":
-        if matter is None:
+        if classic:
+            if matter not in (1, 2, 3):
+                raise SystemExit("--from random --classic needs --matter 1, 2 or 3")
+            return classic_genome.encode(classic_genome.random_genome(matter, rng))
+        if matter not in (2, 3, 4):
             raise SystemExit("--from random needs --matter 2, 3 or 4")
-        return encode(random_genome(matter, np.random.default_rng(seed)))
-    worlds = curated()
-    if start in curated("classic"):
-        raise SystemExit(f"{start} is a classic Lenia world: culture searches Flow genomes only")
+        return genome.encode(genome.random_genome(matter, rng))
+    worlds = {**curated(), **curated("classic")}
     code = worlds.get(start, start)
     try:
-        genome = decode(code)
-    except ValueError as error:
-        if "classic" in str(error):
-            raise SystemExit(str(error)) from None
+        world = model_of(code).decode(code)
+    except ValueError:
         names = ", ".join(worlds)
         raise SystemExit(f"{start!r} is neither a code nor a curated world ({names})") from None
-    if matter is not None and matter != genome.channels:
+    if matter is not None and matter != world.channels:
         raise SystemExit(
-            f"{start} has {genome.channels} kinds of matter, not {matter}: "
+            f"{start} has {world.channels} kinds of matter, not {matter}: "
             "a run searches with its start's"
         )
     return code
@@ -42,10 +45,13 @@ def start_code(start: str, matter: int | None, seed: int) -> str:
 def bench(args: argparse.Namespace) -> None:
     device = pick_device(args.device)
     rng = np.random.default_rng(1)
-    genomes = [random_genome(args.matter, rng) for _ in range(args.batch)]
-    batch = FlowBatch(genomes, args.size, args.size, device, compile=not args.eager)
-    start = np.stack([patches(args.size, args.size, args.matter, i) for i in range(args.batch)])
-    state = torch.from_numpy(start[:, : batch.channels]).to(device)
+    model = CLASSIC if args.classic else FLOW
+    draw = classic_genome.random_genome if args.classic else genome.random_genome
+    genomes = [draw(args.matter, rng) for _ in range(args.batch)]
+    batch = model.batch(genomes, args.size, args.size, device, compile=not args.eager)
+    seeds = list(range(args.batch))
+    starts = [model.start(g, args.size, args.size, s, "noise") for g, s in zip(genomes, seeds)]
+    state = torch.from_numpy(np.stack(starts)[:, : batch.channels]).to(device)
     mass = float(state.sum())
 
     def sync() -> None:
@@ -65,21 +71,38 @@ def bench(args: argparse.Namespace) -> None:
     seconds = time.perf_counter() - began
     per_step = seconds / args.steps
     drift = abs(float(state.sum()) - mass) / mass
+    # Classic matter is not conserved: its drift says nothing of the step.
+    conserved = "" if args.classic else f"; mass drift {drift:.1e} after {args.steps + 20} steps"
     print(
-        f"{device}: {args.batch} worlds of {args.size}², {args.matter} kinds of matter: "
-        f"{per_step * 1000:.2f} ms a step, {args.batch / per_step:.0f} world-steps a second; "
-        f"mass drift {drift:.1e} after {args.steps + 20} steps"
+        f"{device}: {args.batch} {model.name} worlds of {args.size}², "
+        f"{args.matter} kinds of matter: {per_step * 1000:.2f} ms a step, "
+        f"{args.batch / per_step:.0f} world-steps a second{conserved}"
     )
 
 
 def run(args: argparse.Namespace) -> None:
+    code = start_code(args.start, args.matter, args.seed, args.classic)
+    model = model_of(code)
+    if model is FLOW and args.sow:
+        raise SystemExit("--sow is for classic searches: a Flow world is always sown with noise")
+    sow = None
+    if model is CLASSIC:
+        has_pattern = classic_genome.decode(code).pattern is not None
+        sow = args.sow or ("pattern" if has_pattern else "noise")
+        if sow == "pattern" and not has_pattern:
+            raise SystemExit("--sow pattern needs a start with a pattern")
+    # Classic creatures are fragile: around a living one, 33 to 42 % of
+    # candidates live at 0.01, 12 to 17 % at 0.03 (Aquarium swarm,
+    # Hydrogeminium natans).
+    sigma = args.sigma if args.sigma is not None else 0.01 if model is CLASSIC else 0.1
     config = Config(
-        start=start_code(args.start, args.matter, args.seed),
+        start=code,
         seeds=args.seeds,
         population=args.population,
-        sigma=args.sigma,
+        sigma=sigma,
         generations=args.gens,
         device=args.device,
+        sow=sow,
     )
     key = search_key(config, OBJECTIVES[config.objective]())
     done = same_searches(key)
@@ -96,8 +119,12 @@ def run(args: argparse.Namespace) -> None:
         )
     name = args.name or f"{args.start}-{time.strftime('%Y%m%d-%H%M%S')}"
     current = Run.create(name, config)
-    matter = decode(config.start).channels
-    print(f"{current.folder}: from {print_of(config.start)}, {matter} kinds of matter")
+    matter = current.template.channels
+    sown = {"pattern": ", sown with its pattern", "noise": ", sown with noise"}.get(sow or "", "")
+    print(
+        f"{current.folder}: {model.name}, from {print_of(config.start)}, "
+        f"{matter} kinds of matter{sown}"
+    )
     current.run(pick_device(config.device))
 
 
@@ -128,7 +155,8 @@ def main() -> None:
     command = commands.add_parser("bench", help="time a batch of worlds")
     command.add_argument("--batch", type=int, default=72)
     command.add_argument("--size", type=int, default=192)
-    command.add_argument("--matter", type=int, default=3, choices=(2, 3, 4))
+    command.add_argument("--matter", type=int, default=3, choices=(1, 2, 3, 4))
+    command.add_argument("--classic", action="store_true", help="random classic rules")
     command.add_argument("--steps", type=int, default=200)
     command.add_argument("--eager", action="store_true", help="without torch.compile")
     command.add_argument("--device")
@@ -139,13 +167,24 @@ def main() -> None:
         "--from",
         dest="start",
         required=True,
-        help="a curated world id, a genome code, or random (with --matter)",
+        help="a curated world id, a genome code (Flow or classic), or random (with --matter)",
     )
-    command.add_argument("--matter", type=int, choices=(2, 3, 4))
+    command.add_argument("--matter", type=int, choices=(1, 2, 3, 4))
+    command.add_argument(
+        "--classic", action="store_true", help="with --from random: a classic Lenia rule"
+    )
+    command.add_argument(
+        "--sow",
+        choices=("pattern", "noise"),
+        help="classic only: start from the genome's pattern (the default when it has one) "
+        "or from noise",
+    )
     command.add_argument("--gens", type=int, default=200)
     command.add_argument("--name")
     command.add_argument("--population", type=int, default=24)
-    command.add_argument("--sigma", type=float, default=0.1)
+    command.add_argument(
+        "--sigma", type=float, help="the search's step: 0.1 for Flow, 0.01 for classic"
+    )
     command.add_argument(
         "--seeds",
         type=lambda text: [int(s) for s in text.split(",")],

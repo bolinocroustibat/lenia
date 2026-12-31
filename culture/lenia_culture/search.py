@@ -22,10 +22,9 @@ import torch
 from cmaes import SepCMA
 from tqdm import tqdm
 
-from .flow import FlowBatch
-from .genome import Genome, decode, encode, from_vector, print_of, to_vector
+from .genome import print_of
+from .model import FLOW, Model, first_states, model_of
 from .objectives import OBJECTIVES, Objective, Score
-from .seed import patches
 
 RUNS = Path(__file__).resolve().parents[1] / "runs"
 FINDS = Path(__file__).resolve().parents[1] / "finds"
@@ -38,18 +37,19 @@ def link(code: str, seed: int = 11) -> str:
 
 
 def evaluate(
-    genomes: Sequence[Genome],
+    genomes: Sequence,
     objective: Objective,
     seeds: Sequence[int],
     device: torch.device,
+    model: Model = FLOW,
+    sow: str = "pattern",
 ) -> list[Score]:
     """Each genome's score: its worst over the seeds, all worlds in one batch."""
     size = objective.size
     worlds = [genome for genome in genomes for _ in seeds]
-    batch = FlowBatch(worlds, size, size, device)
-    starts = [patches(size, size, genome.channels, seed) for genome in genomes for seed in seeds]
+    batch = model.batch(worlds, size, size, device)
     # The batch holds as many components as its most kinds of matter.
-    state = torch.from_numpy(np.stack(starts)[:, : batch.channels]).to(device)
+    state = first_states(model, genomes, seeds, size, batch.channels, sow, device)
     samples: list[list] = [[] for _ in worlds]
     total = objective.warmup + objective.steps
     with torch.no_grad():
@@ -78,6 +78,8 @@ class Config:
     sigma: float = 0.1
     generations: int = 200
     device: str | None = None
+    sow: str | None = None
+    """Classic only: "pattern" (one copy of the start's pattern) or "noise"."""
 
 
 @dataclass
@@ -98,7 +100,8 @@ class Run:
         self.folder = folder
         self.config = Config(**json.loads((folder / "config.json").read_text()))
         self.state: State = pickle.loads((folder / "state.pkl").read_bytes())
-        self.template = decode(self.config.start)
+        self.model = model_of(self.config.start)
+        self.template = template(self.config)
         self.objective: Objective = OBJECTIVES[self.config.objective]()
 
     @staticmethod
@@ -108,8 +111,8 @@ class Run:
             raise FileExistsError(f"{folder} exists: resume it, or choose another name")
         folder.mkdir(parents=True)
         (folder / "config.json").write_text(json.dumps(asdict(config), indent=2))
-        template = decode(config.start)
-        optimizer = _optimizer(to_vector(template), config.sigma, config.population, 0)
+        vector = model_of(config.start).to_vector(template(config))
+        optimizer = _optimizer(vector, config.sigma, config.population, 0)
         state = State(optimizer=optimizer, population=config.population)
         (folder / "state.pkl").write_bytes(pickle.dumps(state))
         return Run(folder)
@@ -126,14 +129,17 @@ class Run:
         optimizer = state.optimizer
         vectors = [optimizer.ask() for _ in range(optimizer.population_size)]
         # Snap each candidate onto the code's grid: what is scored is a code.
-        genomes = [from_vector(v, self.template) for v in vectors]
-        snapped = [to_vector(g) for g in genomes]
-        scores = evaluate(genomes, self.objective, self.config.seeds, device)
+        model = self.model
+        genomes = [model.from_vector(v, self.template) for v in vectors]
+        snapped = [model.to_vector(g) for g in genomes]
+        scores = evaluate(
+            genomes, self.objective, self.config.seeds, device, model, self.config.sow or "pattern"
+        )
         optimizer.tell([(v, -s.fitness) for v, s in zip(snapped, scores, strict=True)])
         best = max(range(len(scores)), key=lambda i: scores[i].fitness)
         if scores[best].fitness > state.best_fitness:
             state.best_fitness = scores[best].fitness
-            state.best_code = encode(genomes[best])
+            state.best_code = model.encode(genomes[best])
             state.best_descriptors = scores[best].descriptors
         state.generation += 1
         line = {
@@ -142,7 +148,7 @@ class Run:
             "best": scores[best].fitness,
             "mean": float(np.mean([s.fitness for s in scores])),
             "descriptors": scores[best].descriptors,
-            "code": encode(genomes[best]),
+            "code": model.encode(genomes[best]),
             "best_so_far": state.best_fitness,
             "population": optimizer.population_size,
             "restarts": state.restarts,
@@ -152,7 +158,7 @@ class Run:
             # IPOP: start again, from the best so far, with twice the population.
             state.restarts += 1
             state.population *= 2
-            mean = to_vector(decode(state.best_code))
+            mean = model.to_vector(model.decode(state.best_code))
             state.optimizer = _optimizer(mean, self.config.sigma, state.population, state.restarts)
         with (self.folder / "log.jsonl").open("a") as log:
             log.write(json.dumps(line) + "\n")
@@ -173,6 +179,7 @@ class Run:
             "name": self.folder.name,
             "updated": datetime.now(UTC).isoformat(timespec="seconds"),
             "search": self.search(),
+            "model": self.model.name,
             "matter": self.template.channels,
             "start_print": print_of(self.config.start),
             "generations": state.generation,
@@ -225,16 +232,29 @@ class Run:
                 )
 
 
+def template(config: Config):
+    """The start's genome; without its pattern when a classic search sows noise,
+    so its finds are sown with noise in the piece too."""
+    genome = model_of(config.start).decode(config.start)
+    if config.sow == "noise":
+        genome = genome.without_pattern()
+    return genome
+
+
 def search_key(config: Config, objective: Objective) -> dict:
     """The start, the objective (with its version and protocol) and the
-    search's settings; not the generation count, which resume can extend."""
-    return {
+    search's settings (how a classic search sows, when it is one); not the
+    generation count, which resume can extend."""
+    key = {
         "start": config.start,
         "objective": asdict(objective),
         "seeds": list(config.seeds),
         "population": config.population,
         "sigma": config.sigma,
     }
+    if config.sow is not None:
+        key["sow"] = config.sow
+    return key
 
 
 def same_searches(key: dict) -> list[dict]:

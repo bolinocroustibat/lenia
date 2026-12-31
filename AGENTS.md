@@ -319,12 +319,13 @@ status line, or delete the file, when one gets built.
 
 ## Culture
 
-[culture/](culture/) grows Flow creatures by searching genomes, in Python
+[culture/](culture/) grows Flow and classic creatures by searching genomes, in Python
 (plan and later steps: [docs/plans/culture.md](docs/plans/culture.md)).
 It is a uv project (Python 3.14, PyTorch, cmaes, numpy, scipy, tqdm; Ruff's
 default rules, 100-character lines): `cd culture`, then `uv sync`,
 `uv run ruff format . && uv run ruff check .`, and `uv run lenia-culture …`:
-`bench`, `run --from <world id | code | random --matter n>`, `resume
+`bench [--classic]`, `run --from <world id | code | random --matter n
+[--classic]> [--sow pattern|noise]`, `resume
 <name>`, `best <name>` (the best code and its `#genome=` link). Runs are
 written to `culture/runs/<name>/` (gitignored): config.json, state.pkl
 (rewritten each generation, so `resume` goes on after a sleep or a crash;
@@ -340,10 +341,31 @@ search finds/ already holds (`--again` overrides). Raise the objective's
   code exactly as genomeCode.ts does (checked: the 14 curated codes decode
   to the same numbers and the same prints). The search vector is each
   number's 16-bit value over 65 536, so every candidate is a code.
-  It reads Flow codes only: a classic one (version 64 and up,
-  classicCode.ts) or a classic world given to `--from` is refused, until
-  culture's classic part ([docs/plans/culture.md](docs/plans/culture.md),
-  "Classic creatures, later") is built. Links put the code last, as the piece does (`link`).
+  Links put the code last, as the piece does (`search.link`).
+- Classic Lenia: [classic_genome.py](culture/lenia_culture/classic_genome.py)
+  reads and writes classic codes as classicCode.ts does (the 5 curated codes
+  decode to the TS numbers to 7e-8 and encode back to themselves; the
+  search vector is dt, then each kernel's size, mu, sigma, weight and
+  peaks; radius, links, ring counts and pattern stay the start's), and
+  [classic.py](culture/lenia_culture/classic.py) is the classic step on a
+  batch (kernel weights match `buildClassicKernel` to 7e-9): 72 worlds of
+  192² take 15 ms a step (~1 min a generation). [model.py](culture/lenia_culture/model.py)
+  picks Flow or classic by the start code's version byte. A classic world
+  starts from one copy of its pattern, placed and turned as the piece does
+  (as a link opens it: one copy, zoom 1), or, with `--sow noise` or no
+  pattern, from `patches` about the rule's radius in the channels it
+  writes; a search sown with noise drops the start's pattern, so its finds
+  are sown with noise in the piece too. The glider objective serves both
+  models: classic extinctions and floods score 0. Hydrogeminium natans
+  scores 0.16 (0.42 cells a step, mass 698 held to 1 %), Aquarium swarm
+  7e-4. Classic creatures are fragile: around a living one, 33 to 42 % of
+  candidates live at sigma 0.01 and 12 to 17 % at 0.03, so `run` defaults
+  to 0.01 for classic (0.1 for Flow). `random --classic --matter n` (1 to 3)
+  draws 3 self kernels per kind and one per ordered pair, sigma a share of
+  mu, as in Chan's catalogs; from noise (48 rules each, seed 11, 3000 steps)
+  6, 2 and 4 of 48 lived with 1, 2 and 3 kinds, the rest flooded or died;
+  one single-kind rule glided at 0.15 cells a step. A 3-generation test
+  from Aquarium swarm reached 0.033 in its first generation.
 - [flow.py](culture/lenia_culture/flow.py) is the Flow step on a batch of
   worlds `(B, C, H, W)`, one genome each, with the constants of
   [constants.py](culture/lenia_culture/constants.py) (each names its TS

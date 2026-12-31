@@ -37,3 +37,15 @@ PATCH_RADIUS = (0.8, 1.5)
 """A seed patch's radius, in units of KERNEL_SCALE."""
 CELLS_PER_PATCH = 4500
 """Cells of field per initial patch of matter."""
+
+# src/sim/classicRule.ts, classicCode.ts
+CLASSIC_CHANNELS = 3
+"""Classic Lenia works on the field's first three components."""
+MAX_CLASSIC_KERNELS = 16
+"""Kernels a classic rule may have."""
+MAX_RINGS = 4
+"""Polynomial rings a classic kernel may have."""
+
+# src/sim/classic.ts, setGenome
+CLASSIC_MIN_SIGMA = 1e-4
+"""Classic growth widths are clamped to this."""

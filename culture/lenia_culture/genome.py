@@ -23,8 +23,8 @@ import numpy as np
 from .constants import KERNEL_SCALE, MAX_CHANNELS, MAX_FLOW_KERNELS
 
 VERSION = 1
-# Classic Lenia codes (src/sim/classicCode.ts) start at this version byte;
-# culture does not read them yet.
+# Classic Lenia codes (src/sim/classicCode.ts, classic_genome.py) start at
+# this version byte.
 CLASSIC_VERSION = 64
 
 RANGES: dict[str, tuple[float, float]] = {
@@ -147,7 +147,7 @@ def decode(code: str) -> Genome:
         raise ValueError("Not a genome code")
     version, channels, count, theta = struct.unpack_from("<BBBH", data)
     if version >= CLASSIC_VERSION:
-        raise ValueError("A classic Lenia code: culture searches Flow genomes only")
+        raise ValueError("A classic Lenia code: read it with classic_genome.decode")
     if (
         version != VERSION
         or not 2 <= channels <= MAX_CHANNELS

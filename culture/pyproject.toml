@@ -1,7 +1,7 @@
 [project]
 name = "lenia-culture"
 version = "0.1.0"
-description = "Grows Flow Lenia creatures for the lenia piece, by searching genomes."
+description = "Grows Flow and classic Lenia creatures for the lenia piece, by searching genomes."
 requires-python = ">=3.14"
 dependencies = [
     "cmaes>=0.11",
