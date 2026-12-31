@@ -466,6 +466,17 @@ best genomes of its generations (5, each code once), for `rescore`.
   0.14 cells a step for 950 to 1200 steps, the first in a glider's range;
   with seeds 22, 44 and 66 almost nothing moves. It won its search by luck
   on its worst seed: scored again, its worst seed fell from 23e-4 to 0.1e-4.
+- First division run, from Colony (200 generations, 22 s each,
+  `finds/colony-division-1.json`): its best splits 53 times in 3000 steps
+  on its worst seed (score 25.5); its 5 leaders, scored again on seeds 11
+  to 66, keep 14.5 to 21.6 on their worst seed (0f0c24 the steadiest),
+  where Colony itself scores 0 to 1.5: its slow splits come and go with
+  rounding. Not yet looked at in the piece.
+- First pulsation run, from Menagerie's limus (`finds/limus-pulsation-1.json`,
+  stopped at generation 36 of 200; `resume limus-pulsation-1` on the
+  machine that holds runs/): by generation 17 a limus swings its mass by
+  14 % on a 200-step cycle, regular to 0.99 (score 0.63, the limus 0.002).
+  Not yet looked at in the piece.
 - Every find must be checked in the piece (its link, seeds 11, 22, 33, 4000
   steps) before it gets a name: the two physics drift apart.
 

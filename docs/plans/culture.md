@@ -6,7 +6,9 @@ codes, kernels and the step match the piece, see AGENTS.md), noise
 measured and `rescore` built; a generation timed (Flow 142 s, classic 48
 to 52 s); gliders dropped as the goal (2026-12-31: speed does not make a
 find interesting) for division and pulsation, both objectives built and
-calibrated (see AGENTS.md), their first campaigns not started; classic Lenia (below, "Classic creatures") built
+calibrated (see AGENTS.md), a first run of each (division done,
+pulsation stopped at generation 36), their finds not yet looked at in the
+piece; classic Lenia (below, "Classic creatures") built
 (2026-12-31), no campaign yet. The piece's side is done: Flow and classic
 rules are genome codes (see below).
 
