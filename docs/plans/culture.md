@@ -3,7 +3,8 @@
 Status: part 1 built (`culture/`, untested against the piece beyond its
 genome codes and kernel weights) and corrected after a first test run (see
 "What the test run taught"); part 2, parity tests and the first campaign,
-not started. The piece's side is done: Flow rules are genome
+not started; classic Lenia (below, "Classic creatures, later"), not
+started. The piece's side is done: Flow and classic rules are genome
 codes (see below).
 
 ## Intent
@@ -137,6 +138,23 @@ found nothing: best speed 0.0003 to 0.005 cells a step. Looking at why:
   liveliest 3-kind world) and Pollen (4), then from random genomes of each
   count. Each run logs its number of kinds of matter, so `best` can compare
   the best glider found with 2, 3 and 4.
+
+## Classic creatures, later
+
+The piece writes classic Lenia rules as genome codes too
+(src/sim/classicCode.ts: version 64 and up, the rule, then optionally the
+pattern its creature starts from). Culture could grow classic creatures:
+the classic step in PyTorch (simpler than Flow's: convolution, growth,
+clip), the same code in `genome.py`, and objectives for classic creatures.
+Two differences with Flow:
+- the search must find the rule **and** a pattern: start from noise and
+  keep what emerges (Chan's way), or evolve the pattern too;
+- no conserved mass to judge stability by: a creature is stable when its
+  mass holds by itself.
+
+Single-channel classic Lenia is well explored (Chan's hundreds of species,
+the Flowers team's automated searches). Multichannel rules, 2 or 3 kinds
+of matter with 8 to 15 kernels, are where a find would be new.
 
 ## Cost and risks
 

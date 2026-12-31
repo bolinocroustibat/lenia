@@ -342,8 +342,8 @@ search finds/ already holds (`--again` overrides). Raise the objective's
   number's 16-bit value over 65 536, so every candidate is a code.
   It reads Flow codes only: a classic one (version 64 and up,
   classicCode.ts) or a classic world given to `--from` is refused, until
-  culture's classic part ([docs/plans/classic-genome.md](docs/plans/classic-genome.md))
-  is built. Links put the code last, as the piece does (`link`).
+  culture's classic part ([docs/plans/culture.md](docs/plans/culture.md),
+  "Classic creatures, later") is built. Links put the code last, as the piece does (`link`).
 - [flow.py](culture/lenia_culture/flow.py) is the Flow step on a batch of
   worlds `(B, C, H, W)`, one genome each, with the constants of
   [constants.py](culture/lenia_culture/constants.py) (each names its TS
