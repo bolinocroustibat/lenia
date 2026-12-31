@@ -56,6 +56,7 @@ GPU, several times more on the M5 Pro, to be measured), has ready search
 libraries for later goals, and resumes easily after a sleep. Its cost: a
 second implementation of the physics to keep in step with the WGSL, and
 every find re-checked in WebGPU.
+
 - `culture/`, a uv project (Python 3.14): **PyTorch** (MPS on the Mac, CUDA
   unchanged on a rented GPU), **cmaes** (sep-CMA-ES, ask/tell, picklable
   state), numpy, scipy (`ndimage.label`), pytest, ruff. PyTorch rather than
@@ -72,6 +73,7 @@ Genome codes, kernels, the batched Flow step, the start, bodies, the
 glider objective, sep-CMA-ES with resumable runs, and the CLI (`bench`,
 `run`, `resume`, `best`): see the Culture section of
 [AGENTS.md](../../AGENTS.md). Departures from the design above:
+
 - the reintegration scatters to 3 × 3 cells instead of gathering with rolls
   over 11 × 11 (same sums, far faster), and the step is compiled with
   `torch.compile`;
@@ -87,6 +89,7 @@ glider objective, sep-CMA-ES with resumable runs, and the CLI (`bench`,
 A first short run (8 generations of 24 genomes × 3 seeds, from Pollen, on
 the first design: one central patch, 128², the heaviest body followed)
 found nothing: best speed 0.0003 to 0.005 cells a step. Looking at why:
+
 - **One patch is not the piece's start.** Alone, Pollen's patch closes into
   a still ring (3 cells in 2000 steps). Its movers are born where kinds of
   matter meet: with 15 patches on 256², they appear within 1000 steps.
@@ -147,6 +150,7 @@ pattern its creature starts from). Culture grows classic creatures too
 (built 2026-12-31, see AGENTS.md): the classic step in PyTorch
 (classic.py), the code in classic_genome.py, and the glider objective,
 which needs no change. Two differences with Flow:
+
 - the search must find the rule **and** a pattern: start from noise and
   keep what emerges (Chan's way: `--sow noise`), or keep the start's
   pattern and evolve the rule around it (`--sow pattern`, the default

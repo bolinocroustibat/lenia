@@ -337,6 +337,7 @@ scores. Commit it: it is how a run is read on another machine, started
 again (`run --from <its best code>`), and not run twice: `run` refuses a
 search finds/ already holds (`--again` overrides). Raise the objective's
 `version` whenever its score changes.
+
 - [genome.py](culture/lenia_culture/genome.py) reads and writes the genome
   code exactly as genomeCode.ts does (checked: the 14 curated codes decode
   to the same numbers and the same prints). The search vector is each
