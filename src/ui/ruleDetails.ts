@@ -1,4 +1,4 @@
-import { kernelRadius, kernelWeights } from "../sim/classicCreatures"
+import { kernelRadius, kernelWeights } from "../sim/classicRule"
 import { FLOW_DT } from "../sim/flow"
 import type { FlowWorld } from "../sim/genome"
 import { type UiKey, uiText, type World } from "../sim/worlds"
@@ -225,7 +225,7 @@ function flowDetails(world: FlowWorld): Details {
 
 function classicDetails(world: World): Details {
 	if (world.rule.engine !== "classic") throw new Error("not a classic world")
-	const rule = world.rule.creature.rule
+	const rule = world.rule.genome.rule
 	const weights = kernelWeights(rule)
 	return {
 		intro: "classicIntro",
@@ -386,8 +386,7 @@ export function ruleDetails(world: World, language: string): HTMLElement {
 		list.append(item)
 	}
 	root.append(list)
-	if (world.rule.engine === "flow")
-		root.append(genomeCode(world.rule.code, language))
+	root.append(genomeCode(world.rule.code, language))
 	return root
 }
 

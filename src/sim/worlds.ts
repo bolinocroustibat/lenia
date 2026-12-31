@@ -1,14 +1,13 @@
 import data from "../worlds.json"
-import {
-	AQUARIUM_REPLICATOR,
-	AQUARIUM_SWARM,
-	CATENOPTERYX,
-	type ClassicCreature,
-	COLONY,
-	HYDROGEMINIUM,
-} from "./classicCreatures"
+import { decodeClassic, encodeClassic } from "./classicCode"
+import type { ClassicGenome } from "./classicRule"
 import { CHANNELS, type FlowWorld, randomGenome } from "./genome"
-import { decodeGenome, encodeGenome, genomePrint } from "./genomeCode"
+import {
+	codeEngine,
+	decodeGenome,
+	encodeGenome,
+	genomePrint,
+} from "./genomeCode"
 
 /** The deck's card for a random, never-seen genome. */
 const RANDOM = -1
@@ -20,9 +19,13 @@ export type Localized = Readonly<Record<string, string>>
 interface WorldEntry {
 	id: string
 	engine: string
-	/** Flow genome, as its code (genomeCode.ts). */
-	genome?: string
-	creature?: string
+	/** Its genome's code (genomeCode.ts, classicCode.ts). */
+	genome: string
+	/** A classic creature's name in Bert Chan's catalogs. */
+	species?: string
+	copies?: number
+	zoom?: number
+	exposure?: number
 	name: Localized
 	text: Localized
 }
@@ -30,7 +33,10 @@ interface WorldEntry {
 interface WorldData {
 	/** Language codes; the first is the fallback. */
 	languages: string[]
+	/** A Flow genome that no curated world has. */
 	unknown: { name: Localized; text: Localized }
+	/** A classic genome that no curated world has. */
+	unknownClassic: { name: Localized; text: Localized }
 	/** Name of each model, shown in the label beside the world's name. */
 	modelLabel: { flow: Localized; classic: Localized }
 	/** The interface's own words: panel, title, rule sheet. */
@@ -128,22 +134,42 @@ export function uiText(key: UiKey, language: string): string {
 	return localize(DATA.ui[key], language)
 }
 
-/** Classic creatures a world entry may name. */
-const CREATURES: Record<string, ClassicCreature> = {
-	hydrogeminium: HYDROGEMINIUM,
-	"aquarium-replicator": AQUARIUM_REPLICATOR,
-	"aquarium-swarm": AQUARIUM_SWARM,
-	colony: COLONY,
-	catenopteryx: CATENOPTERYX,
+/**
+ * How a classic world is shown, beside its rule: not part of the genome.
+ * Defaults (for a code from a link) are 1.
+ */
+export interface ClassicStaging {
+	/** Copies of the pattern sown at the start, kept apart. */
+	copies: number
+	/**
+	 * How many times its native size the creature shows: its rule's radius
+	 * and its pattern are scaled by it, on cells of the usual size. (Bigger
+	 * cells did the same for less, but looked coarse.)
+	 */
+	zoom: number
+	/**
+	 * Multiplies the ambiance's exposure. Below 1 for creatures whose matter
+	 * runs dense in every channel, which would burn to white.
+	 */
+	exposure: number
 }
 
+const DEFAULT_STAGING: ClassicStaging = { copies: 1, zoom: 1, exposure: 1 }
+
 /**
- * The rule a world runs: a Flow Lenia genome (with its code, which names it
- * in URLs), or a classic Lenia creature.
+ * The rule a world runs: a Flow Lenia genome or a classic Lenia one, with
+ * its code, which names it in URLs. A curated classic world also names its
+ * creature, from Bert Chan's catalogs.
  */
 export type WorldRule =
 	| { engine: "flow"; genome: FlowWorld; code: string }
-	| { engine: "classic"; creature: ClassicCreature }
+	| {
+			engine: "classic"
+			genome: ClassicGenome
+			code: string
+			staging: ClassicStaging
+			species?: string
+	  }
 
 /** A world as the visitor meets it. */
 export interface World {
@@ -161,36 +187,68 @@ export interface World {
  * AGENTS.md): each stays in motion after 4000 steps.
  */
 export const WORLDS: readonly World[] = DATA.worlds.map((entry): World => {
-	const { id, name, text } = entry
-	if (entry.engine === "flow" && typeof entry.genome === "string") {
-		const genome = decodeGenome(entry.genome)
+	const { id, name, text, genome: code } = entry
+	if (entry.engine !== codeEngine(code)) {
+		throw new Error(`World "${id}" has a genome of another model`)
+	}
+	if (entry.engine === "flow") {
 		return {
 			id,
 			name,
 			text,
-			rule: { engine: "flow", genome, code: entry.genome },
+			rule: { engine: "flow", genome: decodeGenome(code), code },
 		}
 	}
-	const creature =
-		entry.engine === "classic" && typeof entry.creature === "string"
-			? CREATURES[entry.creature]
-			: undefined
-	if (!creature) throw new Error(`World "${id}" has no valid rule`)
-	return { id, name, text, rule: { engine: "classic", creature } }
+	const staging = {
+		copies: entry.copies ?? DEFAULT_STAGING.copies,
+		zoom: entry.zoom ?? DEFAULT_STAGING.zoom,
+		exposure: entry.exposure ?? DEFAULT_STAGING.exposure,
+	}
+	return {
+		id,
+		name,
+		text,
+		rule: {
+			engine: "classic",
+			genome: decodeClassic(code),
+			code,
+			staging,
+			species: entry.species,
+		},
+	}
 })
 
 /**
- * The curated world with this genome, or an unnamed one. The genome is
+ * The curated world with this Flow genome, or an unnamed one. The genome is
  * rounded onto its code's grid first, so the world runs what its URL names.
  */
 export function worldFromGenome(genome: FlowWorld): World {
-	const code = encodeGenome(genome)
+	return worldFromCode(encodeGenome(genome))
+}
+
+/**
+ * The curated world a genome code names, or an unnamed one, Flow or
+ * classic by the code's version; throws when it is not a code.
+ */
+export function worldFromCode(code: string): World {
+	const curated = WORLDS.find((world) => world.rule.code === code)
+	if (curated) return curated
+	if (codeEngine(code) === "flow") {
+		const genome = decodeGenome(code)
+		return { ...DATA.unknown, rule: { engine: "flow", genome, code } }
+	}
+	// Decoded and written again, so the URL holds the code it runs.
+	const genome = decodeClassic(code)
+	const exact = encodeClassic(genome)
 	return (
-		WORLDS.find(
-			(world) => world.rule.engine === "flow" && world.rule.code === code,
-		) ?? {
-			...DATA.unknown,
-			rule: { engine: "flow", genome: decodeGenome(code), code },
+		WORLDS.find((world) => world.rule.code === exact) ?? {
+			...DATA.unknownClassic,
+			rule: {
+				engine: "classic",
+				genome,
+				code: exact,
+				staging: DEFAULT_STAGING,
+			},
 		}
 	)
 }
@@ -220,7 +278,7 @@ export function worldCartel(
 ): string {
 	const model = localize(DATA.modelLabel[world.rule.engine], language)
 	const rule =
-		world.rule.engine === "classic"
+		world.rule.engine === "classic" && world.rule.species
 			? uiText("chanCreature", language)
 			: genomeLabel(world, language)
 	return `${model}, ${rule}, ${uiText("seed", language)} ${seed}`
@@ -228,8 +286,8 @@ export function worldCartel(
 
 /** "4 matières, génome ccfffc": kinds of matter when not three, then the print. */
 function genomeLabel(world: World, language: string): string {
-	if (world.rule.engine !== "flow") return ""
-	const channels = world.rule.genome.channels
+	const channels =
+		world.rule.engine === "flow" ? world.rule.genome.channels : CHANNELS
 	const kinds =
 		channels === CHANNELS
 			? ""
@@ -241,8 +299,8 @@ function genomeLabel(world: World, language: string): string {
 export function worldCode(world: World, language: string): string {
 	const model = localize(DATA.modelLabel[world.rule.engine], language)
 	const rule =
-		world.rule.engine === "classic"
-			? world.rule.creature.species
+		world.rule.engine === "classic" && world.rule.species
+			? world.rule.species
 			: genomeLabel(world, language)
 	return `${model} · ${rule}`
 }
@@ -252,11 +310,7 @@ export function worldCode(world: World, language: string): string {
  * `genome=<code>`, then `seed=<n>`.
  */
 export function worldHash(world: World, seed: number): string {
-	const rule = world.id
-		? `world=${world.id}`
-		: world.rule.engine === "flow"
-			? `genome=${world.rule.code}`
-			: ""
+	const rule = world.id ? `world=${world.id}` : `genome=${world.rule.code}`
 	return `#${rule}&seed=${seed}`
 }
 
@@ -267,7 +321,7 @@ export function worldFromHash(hash: string): World | undefined {
 	const code = hashParam(hash, "genome")
 	if (!code) return undefined
 	try {
-		return worldFromGenome(decodeGenome(code))
+		return worldFromCode(code)
 	} catch {
 		return undefined
 	}
@@ -290,14 +344,7 @@ function integer(text: string | undefined): number | undefined {
 
 /** True when both name the same rule. */
 export function sameWorld(a: World, b: World): boolean {
-	if (a.rule.engine === "flow" && b.rule.engine === "flow") {
-		return a.rule.code === b.rule.code
-	}
-	return (
-		a.rule.engine === "classic" &&
-		b.rule.engine === "classic" &&
-		a.rule.creature === b.rule.creature
-	)
+	return a.rule.code === b.rule.code
 }
 
 /**

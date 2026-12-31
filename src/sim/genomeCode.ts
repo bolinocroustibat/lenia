@@ -22,19 +22,43 @@ const RANGES = {
 	mu: [0, 1],
 	sigma: [0.0001, 0.3001],
 	h: [0, 1],
-} as const
+} as const satisfies Record<string, Range>
 
 type Field = keyof typeof RANGES
 
-function quantize(field: Field, value: number): number {
-	const [min, max] = RANGES[field]
+/** A number's range in a code: [min, max). */
+export type Range = readonly [number, number]
+
+/** `value` on 16 bits over `range`, clamped to it. */
+export function quantize([min, max]: Range, value: number): number {
 	const q = Math.round(((value - min) / (max - min)) * 65536)
 	return Math.min(65535, Math.max(0, q))
 }
 
-function dequantize(field: Field, q: number): number {
-	const [min, max] = RANGES[field]
+/** The value a 16-bit `q` stands for over `range`. */
+export function dequantize([min, max]: Range, q: number): number {
 	return min + (q * (max - min)) / 65536
+}
+
+/** Bytes as base64url, unpadded. */
+export function toBase64Url(bytes: Uint8Array): string {
+	let text = ""
+	for (const byte of bytes) text += String.fromCharCode(byte)
+	return btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")
+}
+
+/** The bytes of a base64url text; throws when it is not one. */
+export function fromBase64Url(code: string): Uint8Array<ArrayBuffer> {
+	const text = atob(code.replace(/-/g, "+").replace(/_/g, "/"))
+	return Uint8Array.from(text, (char) => char.charCodeAt(0))
+}
+
+/**
+ * The model a code is written for, from its first byte: Flow versions stay
+ * below 64, classic ones start there (classicCode.ts).
+ */
+export function codeEngine(code: string): "flow" | "classic" {
+	return (fromBase64Url(code.slice(0, 4))[0] ?? 0) >= 64 ? "classic" : "flow"
 }
 
 const HEADER = 5
@@ -47,10 +71,10 @@ export function encodeGenome(world: FlowWorld): string {
 	bytes[0] = VERSION
 	bytes[1] = world.channels
 	bytes[2] = world.kernels.length
-	view.setUint16(3, quantize("theta", world.theta), true)
+	view.setUint16(3, quantize(RANGES.theta, world.theta), true)
 	let at = HEADER
 	const put = (field: Field, value: number) => {
-		view.setUint16(at, quantize(field, value), true)
+		view.setUint16(at, quantize(RANGES[field], value), true)
 		at += 2
 	}
 	for (const kernel of world.kernels) {
@@ -65,15 +89,12 @@ export function encodeGenome(world: FlowWorld): string {
 		put("sigma", kernel.sigma)
 		put("h", kernel.h)
 	}
-	let text = ""
-	for (const byte of bytes) text += String.fromCharCode(byte)
-	return btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")
+	return toBase64Url(bytes)
 }
 
 /** The genome a code names; throws when it is not one. */
 export function decodeGenome(code: string): FlowWorld {
-	const text = atob(code.replace(/-/g, "+").replace(/_/g, "/"))
-	const bytes = Uint8Array.from(text, (char) => char.charCodeAt(0))
+	const bytes = fromBase64Url(code)
 	const view = new DataView(bytes.buffer)
 	const channels = bytes[1] ?? 0
 	const count = bytes[2] ?? 0
@@ -89,7 +110,7 @@ export function decodeGenome(code: string): FlowWorld {
 	}
 	let at = HEADER
 	const take = (field: Field) => {
-		const value = dequantize(field, view.getUint16(at, true))
+		const value = dequantize(RANGES[field], view.getUint16(at, true))
 		at += 2
 		return value
 	}
@@ -120,7 +141,7 @@ export function decodeGenome(code: string): FlowWorld {
 	return {
 		kernels,
 		channels,
-		theta: dequantize("theta", view.getUint16(3, true)),
+		theta: dequantize(RANGES.theta, view.getUint16(3, true)),
 	}
 }
 

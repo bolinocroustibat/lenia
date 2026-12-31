@@ -11,14 +11,13 @@ import {
 } from "../gpu/pipelines"
 import {
 	buildClassicKernel,
-	type ClassicCreature,
+	type ClassicGenome,
+	type ClassicPattern,
 	kernelFootprint,
 	kernelRadius,
 	kernelWeights,
 	MAX_CLASSIC_KERNELS,
-	patternCell,
-	patternSize,
-} from "./classicCreatures"
+} from "./classicRule"
 import {
 	CLASSIC_RULE_BYTES,
 	CLASSIC_STAMP_BYTES,
@@ -27,6 +26,7 @@ import {
 } from "./classicWgsl"
 import { stretchField } from "./flow"
 import { STRETCH_WGSL } from "./flowWgsl"
+import { seedWorld } from "./seed"
 import type { Point, Simulation } from "./simulation"
 
 /**
@@ -39,11 +39,17 @@ const EXTINCT_RATIO = 0.15
 /** Copies of a creature start at least this many creature sizes apart. */
 const SPACING = 1.6
 
+/** How a rule is shown: copies of its pattern, and their size. */
+export interface ClassicSowing {
+	copies: number
+	zoom: number
+}
+
 /**
- * Classic Lenia on the GPU: matter that grows and dies under one creature's
- * rule, one kernel or many (each reads one channel and feeds one). Matter is
- * not conserved, so a world can die out or flood the field: `seed` then
- * stamps fresh creatures.
+ * Classic Lenia on the GPU: matter that grows and dies under one rule, one
+ * kernel or many (each reads one channel and feeds one). Matter is not
+ * conserved, so a world can die out or flood the field: `seed` then stamps
+ * fresh creatures, or fresh noise when the genome holds no pattern.
  */
 export class ClassicSimulation implements Simulation {
 	/** Classic Lenia has no density threshold: seasons change only tempo here. */
@@ -51,7 +57,8 @@ export class ClassicSimulation implements Simulation {
 	private field: PingPong | undefined
 	private width = 0
 	private height = 0
-	private creature: ClassicCreature | undefined
+	private genome: ClassicGenome | undefined
+	private sowing: ClassicSowing = { copies: 1, zoom: 1 }
 	private readonly convolution: FftConvolution
 	private readonly ruleBuffer: GPUBuffer
 	private readonly stampBuffer: GPUBuffer
@@ -109,19 +116,22 @@ export class ClassicSimulation implements Simulation {
 		this.height = height
 	}
 
-	/** Load a creature's rule: its kernels and their parameters. */
-	setCreature(creature: ClassicCreature): void {
+	/**
+	 * Load a genome's rule, its kernels scaled by `sowing.zoom`, and the
+	 * pattern `seed` will sow.
+	 */
+	setGenome(genome: ClassicGenome, sowing: ClassicSowing): void {
 		const device = this.gpu.device
-		const rule = creature.rule
+		const rule = genome.rule
 		if (rule.kernels.length === 0) throw new Error("Rule has no kernel")
 		if (rule.kernels.length > MAX_CLASSIC_KERNELS) {
 			throw new Error(
-				`${creature.species} has ${rule.kernels.length} kernels, limit is ${MAX_CLASSIC_KERNELS}`,
+				`Rule has ${rule.kernels.length} kernels, limit is ${MAX_CLASSIC_KERNELS}`,
 			)
 		}
 		this.convolution.setKernels(
 			rule.kernels.map((kernel) => {
-				const radius = kernelRadius(rule, kernel) * creature.zoom
+				const radius = kernelRadius(rule, kernel) * sowing.zoom
 				return {
 					footprint: kernelFootprint(radius),
 					weights: buildClassicKernel(radius, kernel.peaks),
@@ -151,31 +161,22 @@ export class ClassicSimulation implements Simulation {
 			this.live[kernel.dest] = 1
 		})
 		device.queue.writeBuffer(this.ruleBuffer, 0, buffer)
-		this.creature = creature
+		this.genome = genome
+		this.sowing = sowing
 	}
 
 	/**
-	 * A blank field with the creature's copies, each placed and turned by
-	 * `rng`, kept apart so they do not start inside one another.
+	 * A blank field with the pattern's copies, each placed and turned by
+	 * `rng`, kept apart so they do not start inside one another. Without a
+	 * pattern, noisy patches in the channels the rule writes, as a Flow world
+	 * is sown, each about as wide as the rule's reach.
 	 */
 	seed(rng: () => number): void {
-		const creature = this.requireCreature()
-		const field = new Float32Array(fieldLength(this.width, this.height))
-		const gap = Math.max(...patternSize(creature)) * creature.zoom * SPACING
-		const placed: [number, number][] = []
-		for (
-			let attempt = 0;
-			attempt < creature.copies * 30 && placed.length < creature.copies;
-			attempt++
-		) {
-			const x = Math.floor(rng() * this.width)
-			const y = Math.floor(rng() * this.height)
-			if (placed.some(([px, py]) => torusDistance(x, y, px, py, this) < gap)) {
-				continue
-			}
-			placed.push([x, y])
-			stamp(field, this.width, this.height, creature, x, y, rng)
-		}
+		const genome = this.requireGenome()
+		const { pattern } = genome
+		const field = pattern
+			? this.patternField(pattern, rng)
+			: this.noiseField(genome.rule.radius * this.sowing.zoom, rng)
 		this.requireField().upload(field)
 		let mass = 0
 		for (let index = 0; index < field.length; index += 4) {
@@ -280,9 +281,49 @@ export class ClassicSimulation implements Simulation {
 		return this.field
 	}
 
-	private requireCreature(): ClassicCreature {
-		if (!this.creature) throw new Error("No creature is loaded")
-		return this.creature
+	private requireGenome(): ClassicGenome {
+		if (!this.genome) throw new Error("No genome is loaded")
+		return this.genome
+	}
+
+	private patternField(
+		pattern: ClassicPattern,
+		rng: () => number,
+	): Float32Array<ArrayBuffer> {
+		const { copies, zoom } = this.sowing
+		const field = new Float32Array(fieldLength(this.width, this.height))
+		const gap = Math.max(pattern.width, pattern.height) * zoom * SPACING
+		const placed: [number, number][] = []
+		for (
+			let attempt = 0;
+			attempt < copies * 30 && placed.length < copies;
+			attempt++
+		) {
+			const x = Math.floor(rng() * this.width)
+			const y = Math.floor(rng() * this.height)
+			if (placed.some(([px, py]) => torusDistance(x, y, px, py, this) < gap)) {
+				continue
+			}
+			placed.push([x, y])
+			stamp(field, this.width, this.height, pattern, zoom, x, y, rng)
+		}
+		return field
+	}
+
+	/** Noise in the channels the rule writes, clipped to 1 as the step clips. */
+	private noiseField(
+		reach: number,
+		rng: () => number,
+	): Float32Array<ArrayBuffer> {
+		const live = [0, 1, 2].filter((channel) => this.live[channel])
+		const noise = seedWorld(this.width, this.height, rng, live.length, reach)
+		const field = new Float32Array(noise.length)
+		for (let cell = 0; cell < noise.length; cell += 4) {
+			live.forEach((channel, kind) => {
+				field[cell + channel] = Math.min(1, noise[cell + kind] ?? 0)
+			})
+		}
+		return field
 	}
 }
 
@@ -304,12 +345,13 @@ function torusDistance(
 
 /** A layer's value at (x, y), in pattern cells, read bilinearly; 0 outside. */
 function patternSample(
-	creature: ClassicCreature,
-	layer: ClassicCreature["pattern"]["layers"][number],
+	pattern: ClassicPattern,
+	cells: Float32Array,
 	x: number,
 	y: number,
 ): number {
-	const [columns, rows] = patternSize(creature)
+	const columns = pattern.width
+	const rows = pattern.height
 	const x0 = Math.floor(x)
 	const y0 = Math.floor(y)
 	const fx = x - x0
@@ -317,39 +359,38 @@ function patternSample(
 	const at = (cx: number, cy: number) =>
 		cx < 0 || cy < 0 || cx >= columns || cy >= rows
 			? 0
-			: patternCell(creature, layer, cx, cy)
+			: (cells[cy * columns + cx] ?? 0)
 	const top = at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx
 	const bottom = at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx
 	return top * (1 - fy) + bottom * fy
 }
 
 /**
- * Write one copy of a creature centered on (centerX, centerY), in one of the
- * eight orientations (quarter turns, mirrored or not) drawn from `rng`, its
- * pattern scaled by the creature's zoom. The kernels are round, so every
- * orientation lives the same way.
+ * Write one copy of a pattern centered on (centerX, centerY), in one of the
+ * eight orientations (quarter turns, mirrored or not) drawn from `rng`,
+ * scaled by `zoom`. The kernels are round, so every orientation lives the
+ * same way.
  */
 function stamp(
 	field: Float32Array,
 	width: number,
 	height: number,
-	creature: ClassicCreature,
+	pattern: ClassicPattern,
+	zoom: number,
 	centerX: number,
 	centerY: number,
 	rng: () => number,
 ): void {
-	const zoom = creature.zoom
-	const [patternColumns, patternRows] = patternSize(creature)
-	const columns = Math.round(patternColumns * zoom)
-	const rows = Math.round(patternRows * zoom)
+	const columns = Math.round(pattern.width * zoom)
+	const rows = Math.round(pattern.height * zoom)
 	const turns = Math.floor(rng() * 4)
 	const mirror = rng() < 0.5
-	for (const layer of creature.pattern.layers) {
+	for (const layer of pattern.layers) {
 		for (let y = 0; y < rows; y++) {
 			for (let x = 0; x < columns; x++) {
 				const value = patternSample(
-					creature,
-					layer,
+					pattern,
+					layer.cells,
 					(x + 0.5) / zoom - 0.5,
 					(y + 0.5) / zoom - 0.5,
 				)

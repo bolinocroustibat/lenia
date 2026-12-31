@@ -128,6 +128,14 @@
 			"en": "Drawn at random, it takes all its rules from its number alone, and no one has watched it yet.\nEverything there is still to be found: shapes may teem, or nothing may move; if stable creatures appear, you may be the first to see them."
 		}
 	},
+	"unknownClassic": {
+		"name": { "fr": "Monde inconnu", "en": "Unknown world" },
+		"text": {
+			"fr": "Toutes ses règles tiennent dans son génome, venu d’un lien, et personne ne l’a encore regardé ici.\nComme la matière naît et s’efface, la plupart des règles ne gardent rien des taches semées, ou en couvrent tout le champ ; le monde est alors semé de nouveau, et une créature n’y vit souvent que si son génome porte sa forme de départ.",
+			"en": "All its rules fit in its genome, which came from a link, and no one has watched it here yet.\nSince matter is born and fades, most rules keep nothing of the patches sown, or cover the whole field with them; the world is then sown again, and a creature often lives there only if its genome carries its starting shape."
+		}
+	},
+
 	"worlds": [
 		{
 			"id": "plankton",
@@ -314,7 +322,8 @@
 		{
 			"id": "swimmer",
 			"engine": "classic",
-			"creature": "hydrogeminium",
+			"genome": "QAEBmhkASAUDAICPQm8SACAAgP__q6o3MwEBACUCBQcKCgoHBQAtChkoMzo_PTUtIxkRBwAoAhYzVHCEjpOMgnBeTDooFAIAJiFJcpm_2OXo4NG8o4x1Wz8eBwAkI2CZxu3________84saqjnBMJgoAIhRjvP______________-di8nndMIwcAIVHB___________________gv5tyRBwCAB9Z0______________________gupFgMAwAHn___________P_____8________2Kp3RBwCAByM_________-3Tydbg4uXt-f_____5yZFWJgcAG3f_________5beJcHqZssHR6Pz_____6KpoMAwAGkT8_____-W1pYxgMyM1W4Sjutby_______GfD0RABkjoPT____WKwAHIVmCo8To_P_____gk0kWABgRYLfy____OAAJHFR_qtv8______KjVBkAF1F8te3___-OAAsZT4TJ-f_____5qlkcABYCmdP5__-tAA4mYLX3______eqWRwAF4L0__8tAA8WVq3y_____-ibURkAFiGO_P__ABArcsH0_____9GEQhEAFVSy7___cAAQVK3o_P____-1azAHABSH4v___8xtCgAPd9v_______KTUR4AFcT8__eTaFQtAA-J8v______zHA1DwAUY9P__4wcDCY4DwAOk_z______5ZJHAIAEQqMztv3__9_AAICFgcADULG______-oWSEHABJU________7RwADzq68v______nlkeABSC_________7cAD_________-OPxYAEx5g____qBSM____BwANWf_______6oeABOZ________fAAC3f_gAA7_______-yEQARCjV6__________8AAgprQgAJHjVWk_____z3_HUAE3______9AABT____4cACDM1AANE________3YQCABPW______8AA9P__4QAB0LRlgUAAnX______-WMABRj_P_____GCgAD7eoACK___1sAAv__paj33YkAEoy_lrz__wACv7UtAApJAAJy_________3djtT8AE6_OzOr_IQACIe-TAAn__1YAAQr_________PQAWoNjl-f8WAAIF_6MACJb__9YAAv_______6MAF6Olqv__NQIAAQoFAAmv____SV7__5mg_9YAGHC6utj_9zoMAAgPAAP3________VD2qABgejOXl____bQoAB0-JAAPg________ABtJtf_____JRwAIZsSJAALd______9PABkoRGi3_P__0WsWAAgZjJOTxPz_____oAAZT3pydaDg_9OWRw8ACVGy8v____-ykx4KABg6iYd6kZaloIxZIQcFFrz_FgADUdv_____kXBPKAIAGU9yTy1HY3eJf1kzKEe__2sCAAKZ_____4JJFgAgI0xmibW8pXxZRHeZmbf5_____6VUACIPVIev7_z_1mgoJvT_________uiEAI2vb-fn8_--gUZ7_________pToAIxGe8v___Pn8__________kjACYHdeL___fTv87v______wHACgjkeDtzpNyeqPb9_z8awArOnJ3Y0kwM3VHBwAvFDg9JgA0ETgjACk",
+			"species": "Hydrogeminium natans",
 			"name": {
 				"fr": "Hydrogeminium natans",
 				"en": "Hydrogeminium natans"
@@ -327,7 +336,11 @@
 		{
 			"id": "lanterns",
 			"engine": "classic",
-			"creature": "aquarium-replicator",
+			"genome": "QA8BZiYAMAABe3SiRXceagT__wABXE9YWSdRXA___wACAEAzMwARFwn__wBABQIpfC8dCRsxCAAA__8FASlcb3LIJwAQ__8FAmZmOz-DEecTVdX__woB4XrDNZcfMwv__woBrkdGdgg9-gb__woB12Mtcs1byxH__wECH2W2UxdIAgur6v__AgIAQNt58jKYDgDA__8EAilcBmGwI3EVq-r__wYBClcSQ-cscQ3__wgC9mh5aV84ww2rKv__CQH2aHUzPijlCP__GBIDAAECAA4KABJ9_wABCH19RykIABGZeE-UgllHOAALJlIrnPdKq5bg_-vMnGswAApAo0LrCj33______e1VB8ACWHW_Mer__________KeXgAGChwAAbC_v-j__-P________PaxIABXChCgADHCQAAQ2j_______rjzsABRxcWTMABqH_______V9QgAGZl4uAAUKaYWr0f__6GY7AA8KAAENc-P_qFkXAAM4AAMNXJkhBQo9VxoAAQqe__9wQAAFboeUx-X1_____7V1gs___-0wDwAGO0JegrXj____________aw8ABwgAAhxZns_t______-jJgALDxoAFw0XDQBlBUdrcFcuABFX_______ohSQADQMrv________-1ZAA846________5YXAA6__________7UpAAwDq9TZ________rSsADDYKH5Ty______-RIQALEgADM6P1____5T0DAAohSgADQOX_____cw0ACyFPEgABdfX_____gh8ACkLR__L_________TQ0AC0e9__Le______8ADhKw_______1QAARZrjl1LKPbiQAWgpAXnBePRwKAA0w_________79mJgAMJHrU__________9mAAyex_D__________6MACwWm-v___________8cACyZ67f___________8kNAAlUj8z___9emfD_____rQ0AB1mCwuP__7gmAAFKkbDb_-t9AAlh2___9U8ABAUzhV4cAAYDAAISv____3oIAAUuEgAGHBc4JlK18P__94ofBQAKD1R4gpTE8v____-eHwALCmaw4PL______-2tOAUAAgMACGOw6P______2YVZPSsSAAtK0f_______6tKBQAPM4LE9e21ZikAFBQSCAAN",
+			"species": "Aquarium replicator",
+			"copies": 8,
+			"zoom": 2,
+			"exposure": 0.4,
 			"name": {
 				"fr": "Aquarium (réplicateur)",
 				"en": "Aquarium (replicator)"
@@ -340,7 +353,11 @@
 		{
 			"id": "school",
 			"engine": "classic",
-			"creature": "aquarium-swarm",
+			"genome": "QA8BMzMAMAABXG9SOCcgkQX__wABj0LbWcxOuA7__wACPUpQLQ0R7An__wBABQLscUIg4Rq-BwAA__8FAddj32_OKEIQ__8FAh9l5zvlEh0SAMD__woBAIDTLW8h_gz__woB7FEvfRs-pAj__woB4XpEa-Fa0RL__wECe1RMVxFHaAmr6v__AgJSWBB49zVqDADA__8EAhROd17qJNcT__-r6gYBrmcQOPotIwv__wgCrmePYmw49A2rKv__CQHhWj81WSZ7DP__FBQDAAECADQfAAt9AAY7eE_tvwAHOwACpq0fAAMFZtHbAAEwAAQDA8T_-v_32bKMHyYDAALyAAWo_________73CRQACLpZPAAIKFP__________4K0SAAhK_____-X_65TW42MAAgr_AAMPRf___9FjAAMf3rKUCmb_WQACNmH__6gABv_JvSlPawADQoD__3UABWb__7UpAAE4AAMkev__xAAF____yQAHKf___zAAAhczkf__vQAIlv__2b________94AAny___________1cAAJQMn_________9QAKCg9CnP______AAJSAAomAAEFOz0NAAJAAA0FCgACFABfCG4ADCR4AAJF696yAAzb_6j_____VAAM______8hAA7______wABOE0ADML______9QADbX_____xM-_AAyw____4D1ZnlkXAApK____-mEhpuBSAAsX____7cTgPQiw_8cACXD______8LU_-srAAr__________wAMXP_______x8ADA9jyf___3oADymW____IQAQCikFABGCdUIAD2H___XZkQAMD6H_____9bIUAAoDXP_______9F9AAoNgP_________8pgoABgMAARSF___________tAAcIAAEXff________-UCgAHBQABFID______88ABBQDAAYKeP____9mAATE2VkABghp_____zMAAgP___-MAAdN-v___60XQv____-yMAAGIYzy____4_______2as9AAUFT6H_____________4HMABh9w_____________-hcAAcpev___________9sPAAghUrL_________RwAKDy5SkeX___8UAA0KH0BjTwAiBQAJ",
+			"species": "Aquarium swarm",
+			"copies": 8,
+			"zoom": 2,
+			"exposure": 0.4,
 			"name": {
 				"fr": "Aquarium (essaim)",
 				"en": "Aquarium (swarm)"
@@ -353,7 +370,8 @@
 		{
 			"id": "colony",
 			"engine": "classic",
-			"creature": "colony",
+			"genome": "QAMBmhkAPAUDAIAlJo4GACD__1UVVZUFAgCA7DHAGwAgAED__wUBAIDVWDAsACD__yAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo",
+			"species": "Found #94",
 			"name": {
 				"fr": "Puits de division",
 				"en": "Division well"
@@ -366,7 +384,8 @@
 		{
 			"id": "chain",
 			"engine": "classic",
-			"creature": "catenopteryx",
+			"genome": "QAEBmhkANAUBAIDNTKgVACD__zlBAQEACgEANAMQHyksKSEVCAAvDy9LXmVkXVRGNB0HACwNPGqJlpWMgHRpXEgrDQArKXWvycq7qpuPhXpsUzANACkOk_v____s0L-0rKGPdlMpBwAnC7D_________8-rh0rqac0ccAQAml-3_______j6_____-O9kWQ2DwAlWaHs_____9zX5vn_____3bCCVSkHACMVT5_v__-mYZmoxuf9____-86heE4jBQAiBkih8v-NAAJRfKXM7v7____XrZB0TiMFACJEo_PRKAACGFSFrs_n8vTTpImCgXNPIgQAIUGh73QiAAMvZIyot7mfYUFAU3KHd0gaAwAgO5e8YCwBAAILQWZ5fHImAAMmX5WaaTEPAQAfL4JUUUMUAAMUMjoxAAUJYbfAgD8bDAMAHh4mAAExSjsZAwAKBIf25YpGKyEXCQAgASpERzMYAwAII93_-5VeUU9ELRQCACAbOUtHLAgAB4j___--qaifhmZCIAkAIAQjO0QuCAAFRP_________ctJZ4VDEYCQIAHw4vQS8PAQACYf_________tp42Ok4dqSzMhEgUAHgoxRkE1Mrz_________mTYbKU58nZ6IbFQ-Jg8BAB0SOFFg___9-_7___8bAAQMUZnDwaaJblEyEwEAHRY41NLOzt_7__8ABzSX5_neu5t7VjAPAB6EhICEnM_-_wAIM679___mxKF4TSQHABwxMSwxTonW_zMACFPK_v___-vInGo8FgIAHz2Q5G0eAAcMftj_______bGjlktDQAfR6BZYB4AByiW8P_______-y2fkwkCQAeVxxNWi0BAAZH1f_________ryqR0RR8HABwKAAEHNVFEGwEABBTc_______y2qyhqq6ZbkIeBwAeETZKRTEhHCNV_______4vXA0Jjhei6SVbEEgCgAeCStEU1xliP_______3EoAAQTT4yqmG1FJhACAB4UKjdKzs7a8f__XwAHGWSovJ9zTjAWAwAfGHl7i6rW_JkKAAhDoNrSp31ZOBYBAB0hJik8XIjAa1QKAAgzpPz_26yDXDMNACAMPHIIRlIPAAg6wf___9aqflAgAgAgJgACOlEbAAhj7f____jMnms0CQAjLU4uAgAGLbH8_____-68hEgTACMYQkMeAgAEAnLm________15tcIAAkJ0NDLhcKAwFf4v_________irHExBQAkJD5LTktKqv_______fn35seqg0gQACUPJTZKu_______4cO4moeHjohgJAEAJ2_S6v3__8l_cEk0Nkdlf3M-CwAmJoumyfL_4UMpAgADGENyflggAQAlR2OFsur_TAAHMnGLbTcMACQEIkRvpbqKBwAHOIykgEodAwAkBS9HO05VBQAHaM3JjlUsDgAoOVIKAAYi1v_ckV07HgUAJylRHAAGtf__0JJvVDUSACcPRDkKAAR4____zauaglooAgAnJUQxEQMBOv_____46dy9i0gLACgxRTQdEbn_________4rJwGgAoF0RFKU-6_v______-dC7kTAAKAhDSCAlUYizz-Pxy5-TpqRIACgERUAPAAETQWqKoo5eSFmMrFsAKAhHNwcAAiNHZHhZKB0_hLNkACgKRDQHAAISNFBmTyIhTpe7XgAoCD47EgACCC1MZmZKV4jBvUUAJigYAAEyQy0PARc9apzCs77Z46IYACYfBwABHTtCOluP0P_______9JeACcRAAIHJTmP6f_________ogwcAKxJD3-fr6-zv9Pjljx4ALAY5vMPEw8bO28aKLAAuNpuio6VcbH9uMAAvQXN-hQACDSsbADAeKioACw",
+			"species": "Catenopteryx increscens",
 			"name": {
 				"fr": "Catenopteryx increscens",
 				"en": "Catenopteryx increscens"

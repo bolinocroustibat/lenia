@@ -1,6 +1,6 @@
 import { FFT_GRID_WGSL, POTENTIAL_WGSL } from "../gpu/convolution"
 import { SEGMENT_WGSL, WORKGROUP } from "../gpu/pipelines"
-import { MAX_CLASSIC_KERNELS } from "./classicCreatures"
+import { MAX_CLASSIC_KERNELS } from "./classicRule"
 
 /** Bytes of the `Rule` struct of CLASSIC_WGSL. */
 export const CLASSIC_RULE_BYTES =

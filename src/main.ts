@@ -25,7 +25,6 @@ import {
 	KERNEL_SCALE,
 	randomSeed,
 } from "./sim/genome"
-import { decodeGenome } from "./sim/genomeCode"
 import type { Simulation } from "./sim/simulation"
 import {
 	languageFromHash,
@@ -40,6 +39,7 @@ import {
 	WorldDeck,
 	worldCartel,
 	worldCode,
+	worldFromCode,
 	worldFromGenome,
 	worldFromHash,
 	worldHash,
@@ -198,7 +198,7 @@ async function start(): Promise<void> {
 			flow.setWorld(next.rule.genome)
 			sim = flow
 		} else {
-			classic.setCreature(next.rule.creature)
+			classic.setGenome(next.rule.genome, next.rule.staging)
 			sim = classic
 		}
 		syncSizes()
@@ -231,12 +231,12 @@ async function start(): Promise<void> {
 		writeHash()
 	}
 
-	/** The look, with the loaded creature's exposure. */
+	/** The look, with the loaded classic world's exposure. */
 	function worldLook(shaped: AmbianceUniforms): AmbianceUniforms {
 		if (world?.rule.engine !== "classic") return shaped
 		return {
 			...shaped,
-			exposure: shaped.exposure * world.rule.creature.exposure,
+			exposure: shaped.exposure * world.rule.staging.exposure,
 		}
 	}
 
@@ -468,13 +468,13 @@ async function start(): Promise<void> {
 	if (import.meta.env.DEV) {
 		Object.assign(window, {
 			lenia: {
-				/** A curated world id, a genome code, or a genome (FlowWorld). */
+				/** A curated world id, a genome code (Flow or classic), or a FlowWorld. */
 				load: (next: string | FlowWorld, nextSeed?: number) => {
 					pendingWorld =
 						typeof next !== "string"
 							? worldFromGenome(next)
 							: (WORLDS.find((entry) => entry.id === next) ??
-								worldFromGenome(decodeGenome(next)))
+								worldFromCode(next))
 					pendingSeed = nextSeed
 				},
 				/**

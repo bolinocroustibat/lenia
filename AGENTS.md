@@ -75,8 +75,19 @@ when frames run long.
 ## Classic Lenia
 
 Code: [src/sim/classic.ts](src/sim/classic.ts), shaders in
-[src/sim/classicWgsl.ts](src/sim/classicWgsl.ts), creatures (rule + exact
-pattern, from Bert Chan) in [src/sim/classicCreatures.ts](src/sim/classicCreatures.ts).
+[src/sim/classicWgsl.ts](src/sim/classicWgsl.ts), rules and kernels in
+[src/sim/classicRule.ts](src/sim/classicRule.ts) (with Bert Chan's MIT
+license: the curated creatures, rule + exact pattern, are his). A classic
+genome is a rule and, optionally, a pattern, written as a code
+([src/sim/classicCode.ts](src/sim/classicCode.ts)) like a Flow one: version
+64 (Flow versions stay below 64, so one `#genome=` key serves both;
+`codeEngine` reads the first byte), every rule number on 16 bits, then the
+pattern's cells on 8 bits, a 0 followed by its run of zeros. Deflate
+(`CompressionStream`) would save 5 to 30 % more but is asynchronous, and
+worlds load synchronously. The curated codes are 1000 to 1900 characters,
+the rule alone 20 to 150 a kernel. Without a pattern, `seed` sows noisy
+patches (`seedWorld`, each about the rule's radius) in the channels the
+rule writes; most rules then die out or flood, and are sown again.
 A rule is a list of kernels, each reading one channel and feeding one:
 `A_dest <- clip(A_dest + dt * sum_k w_k G_k(K_k * A_source), 0, 1)`, with
 polynomial rings and growth. The potentials `K_k * A` come from the same
@@ -87,7 +98,8 @@ rounded to whole cells, as in Bert Chan's code (main rounded them). Both
 engines implement `Simulation`
 ([src/sim/simulation.ts](src/sim/simulation.ts)); `main.ts` switches engine
 when a world loads, and the renderer never knows which one runs.
-- Each creature sets `copies` (sown apart), `zoom` (its rule's radius and its
+- Each curated creature sets, in worlds.json beside its code (they are not
+  the genome; 1 when absent, and for a code from a link), `copies` (sown apart), `zoom` (its rule's radius and its
   pattern, read bilinearly, are scaled by it on cells of the usual size: it
   shows bigger, as sharp as the others. Bigger cells, tried first, cost less
   but looked coarse; Aquarium swarm and replicator held at zoom 2 either way) and `exposure` (Aquarium matter is dense in all
@@ -97,8 +109,10 @@ when a world loads, and the renderer never knows which one runs.
 - Aquarium swarm and replicator (three channels, 15 kernels, from main):
   several copies never flooded in 16 000 steps. Swarm copies die in
   collisions until a few are left.
-- Classic worlds are named after their creature (Hydrogeminium natans,
-  Catenopteryx increscens…; the cartel then credits Bert Chan); their ids
+- Curated classic worlds are named after their creature (Hydrogeminium natans,
+  Catenopteryx increscens…, its `species` in worlds.json; the cartel then
+  credits Bert Chan, and shows "génome xxxxxx" for any other classic
+  genome, which gets the `unknownClassic` text); their ids
   (`swimmer`, `school`, `lanterns`, `colony`, `chain`) stay as they were.
 - Colony ("division well", found #94 in Chan's 213.json) and Chain
   (Catenopteryx increscens, animals.json) came from a survey of 47 creatures
@@ -110,6 +124,12 @@ when a world loads, and the renderer never knows which one runs.
 - `needsReseed` (checked every 5 s) sows again, with a fresh seed, after a
   flood (matter over a quarter of the cells) or an extinction.
 - `densityScale` (the seasons' `density`) has no effect on classic worlds.
+- Moved onto codes on 2026-12-31: rule numbers moved by 6e-5 at most, cells
+  not at all (Aquarium's, in hundredths, by 0.002). In a PyTorch copy of
+  the step (scratch, not kept; 300 × 400 cells, three placements each), the
+  old and rounded rules ran alike: Hydrogeminium at mass ~700 for 30 000
+  steps, Chain flooding near 9000, the Aquarium copies holding. Colony grew
+  there with both rules instead of holding: that copy is not the piece.
 - A tap or a stroke sows noise, in every channel the rule writes; it
   mostly dies out.
 
@@ -131,9 +151,9 @@ There is no stir any more: it moved matter without showing it.
 
 - The curated list, with names and texts in every language, is data:
   [src/worlds.json](src/worlds.json) (`languages`: the first is the fallback).
-  Each entry points to its rule: a Flow `genome` code (see below; Pollen and
-  Caravans have 4 kinds of matter, Strangers 2), or a classic `creature`
-  id registered in `CREATURES` ([src/sim/worlds.ts](src/sim/worlds.ts)). The
+  Each entry holds its rule as a `genome` code, Flow (see below; Pollen and
+  Caravans have 4 kinds of matter, Strangers 2) or classic (see Classic
+  Lenia; its `engine` must match the code's). The
   interface's own words (settings, world panel, rule details) are there too, under `ui`
   (`uiText`); add a key to `UiKey` with each new one. Texts
   follow the browser's language (French when we lack it); `lang=en` in the
@@ -155,7 +175,7 @@ There is no stir any more: it moved matter without showing it.
   to one: a genome is rounded onto the code's grid before it runs
   (`worldFromGenome`), so a world runs exactly what its code says. The
   cartel shows a 6-character print of the code (`genomePrint`, FNV-1a: a
-  label, never a key). Culture (culture/, the planned tool that grows creatures) will read and write the
+  label, never a key; `worldFromCode` finds a curated world by its code). Culture (culture/, the planned tool that grows creatures) will read and write the
   same code; change both together, and a new layout needs a new version.
   `randomGenome(channels)` draws one in the parameter ranges of the Flow
   Lenia paper: three self kernels per kind of matter, one per ordered pair,
@@ -166,10 +186,10 @@ There is no stir any more: it moved matter without showing it.
   still name them by their old numbers.
 - The seed only places the initial matter (`Simulation.seed(rng)`;
   [src/sim/seed.ts](src/sim/seed.ts) for Flow, the creature's place and
-  facing for classic). It is drawn at random on each load unless the URL gives
+  facing for classic, or noise when its genome has no pattern). It is drawn at random on each load unless the URL gives
   one. The same seed gives the same start, not the same history: frame
   timing, the visitor and GPU rounding make runs drift apart.
-- The URL: `#world=<id>` (curated) or `#genome=<code>`, then `&seed=<n>`, then
+- The URL: `#world=<id>` (curated) or `#genome=<code>` (Flow or classic), then `&seed=<n>`, then
   `&colors=<palette>` (kebab case: `hot-spring`) and `&cells=<n>` (70000,
   120000 or 170000) when they are not the default (`settingsHash`,
   [src/params.ts](src/params.ts)), then `&lang=<code>` if the URL asked for one.
@@ -275,7 +295,7 @@ status line, or delete the file, when one gets built.
 ## Dev hooks
 
 In dev only, `window.lenia` exposes `load(id | code | genome, seed?)` (a
-curated world id, a genome code or a `FlowWorld`, and an optional seed), `steps(n)`, `field()` (the field read back, RGBA floats) and
+curated world id, a genome code, Flow or classic, or a `FlowWorld`, and an optional seed), `steps(n)`, `field()` (the field read back, RGBA floats) and
 `mass()` (both return a promise: GPU readback is asynchronous),
 `timings()` (GPU ms per compute pass since the last call, from timestamp
 queries; the first call starts timing; render-pass timestamps are wrong

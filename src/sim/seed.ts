@@ -6,13 +6,15 @@ const CELLS_PER_PATCH = 4500
 
 /**
  * Scatter soft, noisy patches of matter. Each patch favors one channel, so
- * the world starts with several colors that then meet.
+ * the world starts with several colors that then meet. Patches are about
+ * `reach` cells in radius.
  */
 export function seedWorld(
 	width: number,
 	height: number,
 	rng: () => number,
 	channels = CHANNELS,
+	reach = KERNEL_SCALE,
 ): Float32Array<ArrayBuffer> {
 	const field = new Float32Array(fieldLength(width, height))
 	const count = Math.max(
@@ -22,7 +24,7 @@ export function seedWorld(
 	for (let patch = 0; patch < count; patch++) {
 		const centerX = rng() * width
 		const centerY = rng() * height
-		const radius = KERNEL_SCALE * (0.8 + 0.7 * rng())
+		const radius = reach * (0.8 + 0.7 * rng())
 		const main = Math.floor(rng() * channels)
 		const amounts = new Array<number>(channels).fill(0)
 		for (let channel = 0; channel < channels; channel++) {
