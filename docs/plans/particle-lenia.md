@@ -18,6 +18,7 @@ swirl and pulse rather than a fluid.
 
 Particles `p_i` in the plane (one kind of matter in the article). At any
 point `x`:
+
 - perception: `U(x) = sum_i K(|x - p_i|)`, with a ring
   `K(r) = w_K exp(-((r - mu_K) / sigma_K)^2)`;
 - growth: `G(u) = exp(-((u - mu_G) / sigma_G)^2)` (no `2 G - 1` here);

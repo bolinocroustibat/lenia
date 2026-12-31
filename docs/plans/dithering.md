@@ -18,6 +18,7 @@ rather than rendered.
 ## Design
 
 Apply after `toSrgb`, before the grain (or instead of it):
+
 1. Pick a pixel scale: `cell = floor(gl_FragCoord.xy / u_ditherScale)`, so the
    pattern can be chunky (2 to 4 physical pixels) on high-DPI screens.
 2. Threshold pattern, one of:
