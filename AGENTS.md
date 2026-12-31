@@ -15,6 +15,7 @@ The last WebGL2 version is commit `d4713a4`.
 ## Tooling
 
 This folder uses **Bun** and **Biome**, not the generic Python workflow.
+
 - `bun install`
 - `bun run dev` (Vite dev server)
 - `bun run build` (Vite production build; this is the source-of-truth gate)
@@ -26,6 +27,7 @@ Do not use `uv` or `python` here.
 
 Code: [src/sim/flow.ts](src/sim/flow.ts), WGSL in [src/sim/flowWgsl.ts](src/sim/flowWgsl.ts).
 One step = three stages:
+
 1. The affinity `U[dest] = sum_k h_k * G_k(K_k * A[source])`, with Gaussian
    growth `2 exp(-((u - mu)/sigma)^2 / 2) - 1`. `FftConvolution`
    ([src/gpu/convolution.ts](src/gpu/convolution.ts), on the mixed-radix
@@ -98,6 +100,7 @@ rounded to whole cells, as in Bert Chan's code (main rounded them). Both
 engines implement `Simulation`
 ([src/sim/simulation.ts](src/sim/simulation.ts)); `main.ts` switches engine
 when a world loads, and the renderer never knows which one runs.
+
 - Each curated creature sets, in worlds.json beside its code (they are not
   the genome; 1 when absent, and for a code from a link), `copies` (sown apart), `zoom` (its rule's radius and its
   pattern, read bilinearly, are scaled by it on cells of the usual size: it
@@ -151,8 +154,8 @@ There is no stir any more: it moved matter without showing it.
 
 - The curated list, with names and texts in every language, is data:
   [src/worlds.json](src/worlds.json) (`languages`: the first is the fallback).
-  Each entry holds its rule as a `genome` code, Flow (see below; Pollen and
-  Caravans have 4 kinds of matter, Strangers 2) or classic (see Classic
+  Each entry holds its rule as a `genome` code, Flow (see below; Pollen,
+  Caravans and Tandems have 4 kinds of matter, Strangers 2) or classic (see Classic
   Lenia; its `engine` must match the code's). The
   interface's own words (settings, world panel, rule details) are there too, under `ui`
   (`uiText`); add a key to `UiKey` with each new one. Texts
@@ -208,7 +211,12 @@ There is no stir any more: it moved matter without showing it.
   Checked again once rounded onto genome codes (~116 000 cells, share of
   matter that moves in 100 steps after 4000): 3 to 8 % for Constellations,
   the slowest, 5 to 11 % for Swarm, 25 to 39 % for Necklaces, Pollen and
-  Caravans, 52 to 57 % for Strangers.
+  Caravans, 52 to 57 % for Strangers. Constellations and Caterpillars left
+  the worlds on 2026-12-31, for Tandems.
+- Tandems (291e5b) is culture's first find (on `feat/culture`), from a
+  random 4-kind genome: near-gliders, bodies of about 60 % matter 2 and
+  35 % matter 4, make 0.08 cells a step for 500 to 750 steps, then divide
+  (seeds 11, 22, 33).
 - A second survey (rules 41 to 400, seed 11) measured how far bodies travel:
   rules 1 to 40 mostly ripple in place, and no rule had true gliders (median
   speed at most ~0.01 cells per step; a glider would make 0.1 to 0.5).

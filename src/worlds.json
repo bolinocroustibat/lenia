@@ -226,19 +226,6 @@
 			}
 		},
 		{
-			"id": "caterpillars",
-			"engine": "flow",
-			"genome": "AQMPAIAAv2IkrApsPauR4PWyllm45QTZPYmcTpAUDWoKr2Ja_UM2rHfSD9iGNHZZ13Vhyn-9cDkDgmsATGEH2_Og_Y6CIN4U6kSQ1k47MLeuTbhVGKAKvksA1bAQXCxvmhIGii_H8v7_UyWxHT00JdEErUnS2EFhpQdS-2aBRfNAMFUWmNfIIVSX1wMG7USK6cQUIma7kn8vzo7AW_G-ZMhbL7CTTSIFn0Rju978hNw1FL0M_wRgysjXH65lYis4YvUAgENQvdeeHQRQcrHRv0KWl07KiPHyMUF8DzwK6jwDDHWXhcAD9Bz0tUCcQB_aENL0JMSSmq0JzzyefhnP6ns-JOSsPiX1gRaPfrFcTL9Z3MYBPy7kI4Zz77iL39FePPKhUKGvGZ6FOSNELmUCJyPRNYP0-rIXPxUPxmf6bELsf0-GFVBYvUMFWCCZhAbXyiak6VbjnuTrm3njEGGILeENDGEIWBh8ng1aw6vg_-8FQxqF589Afcn5DeNaeF4FUg6bolp_JEULbJPJOLvW3xbA9cKWbPeYfRE",
-			"name": {
-				"fr": "Chenilles",
-				"en": "Caterpillars"
-			},
-			"text": {
-				"fr": "Les matières s’influencent peu : la [matière 3], qui domine, s’organise surtout seule, et la [matière 2] s’accroche à elle.\nLa [matière 3] dessine des anneaux crénelés comme des engrenages ; guettez ceux qui s’allongent en longs corps segmentés et se mettent à ramper.",
-				"en": "The kinds barely affect each other: [matter 3], the strongest, mostly arranges itself, and [matter 2] clings to it.\n[Matter 3] draws rings notched like gears; look out for those that stretch into long segmented bodies and start to crawl."
-			}
-		},
-		{
 			"id": "crystals",
 			"engine": "flow",
 			"genome": "AQMPAIAGCXJCZpEQwRzIopp2_F5L3Doq1B_MeUZ2faIKWGke9kJtL_bcNzuPz0k9v7QTkWrLVCNcZ6UCeGBBrvRYfHn0hznwrzxNZR857d5NblkSmDsEcFTogJh1K73Xk_yKaVFOlTUkWEF5WxlaPIgAE1HTOhL_TzmlIx4tAu_NCm4dYoIiTgpS4r8IhU9-3NImyEpCs6cbLm_zizgE28Y4MzpRpecFW0412pMyTZwKBlq-ZQAw-2PZJkraRHwtDLoKZkelj3rmreYEWxYPRpbpdnh81SLDYbo_v-IJIEL8RmMBfctmwxMiNa1EJdvXiZXWVnoEEFMKpiV286v0mfN8T5T4oYTD76azHx3PFAg9BSoFHRq6Ng0164Ttsz40OCgqBx2hC_kOE4-Tnd0FCRkTU3zuyiczkQwdTYoVkrs0Le6YEFcWNeQBrwxjWO-zZRHxyr1wOjFAMbRSZo0uUcprPmYAiQtwgn44jb8vOgrLSJatA5hKp_K7QqiIfzEAqwplgea4Jd3GZPdI0l-zvgXd-jSHVEmET5Y",
@@ -249,19 +236,6 @@
 			"text": {
 				"fr": "La [matière 2] est très attachée à elle-même, mais elle veut de l’espace autour d’elle : elle se range en grains également espacés.\nCes grains remplissent des losanges et des octogones d’un réseau régulier, qui grandissent lentement, comme des cristaux en train de se former.",
 				"en": "[Matter 2] is strongly attached to itself, yet wants room around it: it lines up in evenly spaced grains.\nThese grains fill diamonds and octagons with a regular lattice, which grow slowly, like crystals forming."
-			}
-		},
-		{
-			"id": "constellations",
-			"engine": "flow",
-			"genome": "AQMPAIAK3nTg4mH2WkucN4tvZddWCSUjzrTIPxUCbegJlHTxfl9_KKva4CynN732Qpq1zFmLDigyRl4FOHQuiLjNNERBmtIwsDRFIdd6z21wTL0G_IAB02olSLa3cDEw9q-oYBV-kmEPMmc7Q7xumbEIpluK4ohu6lTnESWDVYU18wQbKgjJW54sa0cAd1PwCrjqm3hUuNCbYfegCr7Htpihd0KPn0gAUU0I0QkH2631WNzCKKGvKh0YftBVFu867zgKKEzlpAPEdnCSOFIo4G3C-mBxLucKG41xyT0FlEcK7QVh_LKK8lCGSvIASTcDFTlQdCtbB98KTDWqbHY5IgFxEyJOaweX6pbcc6InKzmLj4wEoifvLH5AM7ZkT99KtapS7-Cy6RFiTcVhg5cFOx3ECh8QKR5OpREXWlzPciB6peCKY9BlUHkChhvXsWrLu1iBEqZpgE_RPXmvjMfFZuUgXJsAFRuBKQ3U8mcBWhP3dbK1lVexGaEAQndeIisGqwpH-voq92DV2LVQ2NatqsSLjnwfFCp4VL8",
-			"name": {
-				"fr": "Constellations",
-				"en": "Constellations"
-			},
-			"text": {
-				"fr": "La [matière 1], peu cohésive, se disperse en grains qui gardent leurs distances, et la [matière 2] colle à la moindre trace de [matière 3].\nLes grains de [matière 1] forment des cercles autour de corps de [matière 3], comme des étoiles ; guettez les comètes qui filent en laissant une traîne.",
-				"en": "[Matter 1], loosely held together, scatters into grains that keep their distance, and [matter 2] sticks to the faintest trace of [matter 3].\nThe grains of [matter 1] form circles around bodies of [matter 3], like stars; look out for comets streaking by, trailing a tail."
 			}
 		},
 		{
@@ -314,6 +288,16 @@
 			"text": {
 				"fr": "Les deux matières s’ignorent presque : chacune ne perçoit qu’elle-même, la [matière 1] à une densité basse et précise, la [matière 2] de très près, par petits traits.\nSi bien que la [matière 1] dessine des membranes autour de petits organites, que la [matière 2] trace des anneaux, des fleurs et des cellules pointillées, et que les deux se traversent sans se gêner.",
 				"en": "The two kinds of matter all but ignore each other: each perceives only itself, [matter 1] at a low, precise density, [matter 2] very close, in short dashes.\nAs a result [matter 1] draws membranes around small organelles, [matter 2] traces rings, flowers and dotted cells, and the two pass through each other without getting in the way."
+			}
+		},
+		{
+			"id": "tandems",
+			"engine": "flow",
+			"genome": "AQQYAIAC1mxBu1M1YadWibB_YJ0AAAqBT_pSOZlLq2gI3pSu2H2hrcq86-AS7jHOWKokGtBaMVt3lGAHJmKlFSVjyyLDicBEozHJDPA6vTOSPPMx1eUM53JMjQAA__9alqoqhhWIYk0GWLKiIgAAs84K14IN-BKm1UgqrNgcYsXwHifUAABqQbg5ELgKIWsKYwmZdzZZ5gQluEUZCmk0dcQTc6EkgmIAqqROMdV5WwNBf1BX8TO3uVJLToKqrs5tH4gNUWFFv6WQ6LA3KzYCRxs24MyT__97YLV_yAYGa1GxU4tC__9liLXVYIS7vQAAPwzXQI6C9h8AxETINQghrfO9m6E0rG2MrT2PqcUAAMxinIwAbyF__v8avPSEOqaMW8cgdZObAAD-W7B8uVgLN1DR2OZaYQbRs0IA3DT__6bVXkoAAHMsp0QEDk5DRTaSYx2JPqKOnFEQvryVz-0KXrxFaDkPfE1TipmA2c7cvOyocTcheN92bA0RMQAAujQPvTrSm9rlP8LOwgvMcdr__5DYzntBSCpWqR4FAAAHTFKhDM8s0b1W1lQo1B94lHNLGMlt__8DxBj__0Uzszz__xZP___Mp2Wz14PTSSdphggF8jX__4ZqryVK2KfLgtv6kx5EuhN9a7Kv__8BxSWelfIzYshHbv__cc0LlthjlWCzcb6ARzYKxQnJfNwDcDAqds0NP51LcyqA-JDcBbSUsZsO6yUmU7eJJIB4cVhnDp7k4ShcR9DhRkYxn2sPtToHbSzOgmOJzG-odTkI9BxhF1v-hU0CPM4JqhMLygFnRGkAAGY5XaVNJ_6pIAk9AGkCBHIFgwauzQqfwpKbKAntlpKddCLE-RS9asWHs9c",
+			"name": { "fr": "Tandems", "en": "Tandems" },
+			"text": {
+				"fr": "La [matière 2] se règle d’abord sur elle-même : clairsemée tout près, plus dense à quelques cellules ; la [matière 4] la recherche dans un large rayon, et ne tolère d’elle-même qu’une densité précise.\nAinsi naissent des quasi-planeurs : des corps de [matière 2], escortés de [matière 4], qui filent un temps à travers le monde, puis se divisent en chemin.",
+				"en": "[Matter 2] answers first to itself: sparse up close, denser a few cells away; [matter 4] seeks it over a wide radius, and tolerates of itself only one exact density.\nHence near-gliders: bodies of [matter 2], escorted by [matter 4], that travel across the world for a while, then divide on the way."
 			}
 		},
 		{
