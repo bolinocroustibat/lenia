@@ -32,6 +32,11 @@ FINDS = Path(__file__).resolve().parents[1] / "finds"
 PIECE = "http://localhost:5173/"
 
 
+def link(code: str, seed: int = 11) -> str:
+    """The piece's link to a genome, in the piece's order: the long code last."""
+    return f"{PIECE}#seed={seed}&genome={code}"
+
+
 def evaluate(
     genomes: Sequence[Genome],
     objective: Objective,
@@ -178,7 +183,7 @@ class Run:
                 "print": print_of(state.best_code) if state.best_code else "",
                 "descriptors": state.best_descriptors,
                 "code": state.best_code,
-                "link": f"{PIECE}#genome={state.best_code}&seed=11" if state.best_code else "",
+                "link": link(state.best_code) if state.best_code else "",
             },
             "curve": [
                 {

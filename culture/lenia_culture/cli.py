@@ -10,7 +10,7 @@ import torch
 from .flow import FlowBatch, pick_device
 from .genome import curated, decode, encode, print_of, random_genome
 from .objectives import OBJECTIVES
-from .search import PIECE, RUNS, Config, Run, same_searches, search_key
+from .search import RUNS, Config, Run, link, same_searches, search_key
 from .seed import patches
 
 
@@ -21,10 +21,14 @@ def start_code(start: str, matter: int | None, seed: int) -> str:
             raise SystemExit("--from random needs --matter 2, 3 or 4")
         return encode(random_genome(matter, np.random.default_rng(seed)))
     worlds = curated()
+    if start in curated("classic"):
+        raise SystemExit(f"{start} is a classic Lenia world: culture searches Flow genomes only")
     code = worlds.get(start, start)
     try:
         genome = decode(code)
-    except ValueError:
+    except ValueError as error:
+        if "classic" in str(error):
+            raise SystemExit(str(error)) from None
         names = ", ".join(worlds)
         raise SystemExit(f"{start!r} is neither a code nor a curated world ({names})") from None
     if matter is not None and matter != genome.channels:
@@ -113,7 +117,7 @@ def best(args: argparse.Namespace) -> None:
     print(f"fitness {state.best_fitness:.4f}, genome {print_of(state.best_code)}")
     print(json.dumps(state.best_descriptors, indent=2))
     print(state.best_code)
-    print(f"{PIECE}#genome={state.best_code}&seed=11")
+    print(link(state.best_code))
     print(f"written to {current.write_find()}")
 
 

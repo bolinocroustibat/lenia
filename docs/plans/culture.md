@@ -32,7 +32,7 @@ piece, so other goals (liveliness, variety, size…) can be chosen later.
   range, in base64url. Code and genome map one to one, and the piece rounds
   any genome onto that grid before running it. This is the exchange format
   between the piece and culture: worlds.json entries hold codes, a
-  URL `#genome=<code>&seed=11` opens any genome, and the rule details end
+  URL `#seed=11&genome=<code>` opens any genome, and the rule details end
   with the code and a copy button.
 - Dev hooks (`window.lenia`, [src/main.ts](../../src/main.ts)):
   `load(id | code | genome, seed?)`, `steps(n)`, `field()`, and

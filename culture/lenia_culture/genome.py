@@ -23,6 +23,9 @@ import numpy as np
 from .constants import KERNEL_SCALE, MAX_CHANNELS, MAX_FLOW_KERNELS
 
 VERSION = 1
+# Classic Lenia codes (src/sim/classicCode.ts) start at this version byte;
+# culture does not read them yet.
+CLASSIC_VERSION = 64
 
 RANGES: dict[str, tuple[float, float]] = {
     "theta": (0.0, 2.0),
@@ -143,6 +146,8 @@ def decode(code: str) -> Genome:
     if len(data) < HEADER:
         raise ValueError("Not a genome code")
     version, channels, count, theta = struct.unpack_from("<BBBH", data)
+    if version >= CLASSIC_VERSION:
+        raise ValueError("A classic Lenia code: culture searches Flow genomes only")
     if (
         version != VERSION
         or not 2 <= channels <= MAX_CHANNELS
@@ -231,14 +236,10 @@ def random_genome(channels: int, rng: np.random.Generator) -> Genome:
     return snap(Genome(tuple(kernels), channels, 1.0))
 
 
-def curated() -> dict[str, str]:
-    """The curated Flow worlds' codes, by world id, from src/worlds.json."""
+def curated(engine: str = "flow") -> dict[str, str]:
+    """The curated worlds' codes of one model, by world id, from src/worlds.json."""
     data = json.loads(WORLDS_JSON.read_text())
-    return {
-        world["id"]: world["genome"]
-        for world in data["worlds"]
-        if world["engine"] == "flow" and "genome" in world
-    }
+    return {world["id"]: world["genome"] for world in data["worlds"] if world["engine"] == engine}
 
 
 def print_of(code: str) -> str:
