@@ -13,6 +13,7 @@ the code, a design, and the costs and risks. None of them is started, but for cu
 | [Dithering and halftone](dithering.md)        | 1-bit monitor, risograph or newspaper texture                   | low           |
 | [Finer cells](finer-cells.md)                 | sharper creatures, same picture, at a higher cost               | medium        |
 | [Particle Lenia](particle-lenia.md)           | a third engine: particles in continuous space, energy descent   | high          |
+| [Lenia 3D](lenia-3d.md)                       | classic Lenia in a volume, shaded, under an orbiting camera     | high          |
 | [Culture](culture.md)                         | grows creatures (gliders first) by searching genomes, in Python | high          |
 
 Done so far on this track: the single _Phosphore_ ambiance (now _Abyss_), and the seasons
