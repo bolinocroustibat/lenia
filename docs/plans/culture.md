@@ -3,7 +3,10 @@
 Status: part 1 built (`culture/`) and corrected after a first test run
 (see "What the test run taught"); part 2: parity tests built (2026-12-31:
 codes, kernels and the step match the piece, see AGENTS.md), noise
-measured and `rescore` built; timing and the first campaign not started; classic Lenia (below, "Classic creatures") built
+measured and `rescore` built; a generation timed (Flow 142 s, classic 48
+to 52 s); gliders dropped as the goal (2026-12-31: speed does not make a
+find interesting) for division and pulsation, both objectives built and
+calibrated (see AGENTS.md), their first campaigns not started; classic Lenia (below, "Classic creatures") built
 (2026-12-31), no campaign yet. The piece's side is done: Flow and classic
 rules are genome codes (see below).
 

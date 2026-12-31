@@ -14,14 +14,18 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ..bodies import Body, Sample, measure, wrapped
+from ..bodies import Body, Sample, follow, measure, wrapped
 from .base import Score
 
 MAX_COVERED = 0.25
 """A world with more of its cells above the body threshold has flooded or
 spread out (the piece sows again past a quarter too)."""
-MAX_SPEED = 0.6
-"""Cells a step: a body farther than this from its last place is another."""
+MAX_SPEED = 1.5
+"""Cells a step: a body farther than this from its last place is another.
+At 0.6 (version 2) the search from Menagerie's limus reached 0.59 in 3
+generations: a faster glider would have lost its track and scored 0. With a
+reading every 25 steps a body may move 37.5 cells between two, well under
+half the torus (96), past which a move would wrap and read short."""
 MASS_RATIO = 1.4
 """A body whose mass changed more than this factor is another."""
 MIN_SPAN = 0.25
@@ -33,50 +37,20 @@ VISIBLE_MASS = 50.0
 @dataclass
 class Glider:
     name: str = "glider"
-    version: int = 2
+    version: int = 3
     """Raise it whenever the score changes: finds of other versions are
     other searches."""
     size: int = 192
     warmup: int = 1000
     steps: int = 2000
-    every: int = 50
+    every: int = 25
 
     def measure(self, field: np.ndarray) -> Sample:
         return measure(field)
 
     def tracks(self, samples: list[Sample]) -> list[list[Body]]:
         """Bodies linked across readings, greedily by distance."""
-        reach = MAX_SPEED * self.every
-        finished: list[list[Body]] = []
-        open_tracks: list[list[Body]] = [[body] for body in samples[0].bodies]
-        for sample in samples[1:]:
-            pairs = []
-            for i, track in enumerate(open_tracks):
-                last = track[-1]
-                for j, body in enumerate(sample.bodies):
-                    ratio = body.mass / last.mass
-                    if not 1 / MASS_RATIO <= ratio <= MASS_RATIO:
-                        continue
-                    distance = np.hypot(
-                        wrapped(body.center[0] - last.center[0], self.size),
-                        wrapped(body.center[1] - last.center[1], self.size),
-                    )
-                    if distance <= reach:
-                        pairs.append((distance, i, j))
-            pairs.sort()
-            taken_tracks: set[int] = set()
-            taken_bodies: set[int] = set()
-            next_tracks = []
-            for _, i, j in pairs:
-                if i in taken_tracks or j in taken_bodies:
-                    continue
-                taken_tracks.add(i)
-                taken_bodies.add(j)
-                next_tracks.append([*open_tracks[i], sample.bodies[j]])
-            finished += [t for i, t in enumerate(open_tracks) if i not in taken_tracks]
-            next_tracks += [[b] for j, b in enumerate(sample.bodies) if j not in taken_bodies]
-            open_tracks = next_tracks
-        return finished + open_tracks
+        return follow(samples, self.size, MAX_SPEED * self.every, MASS_RATIO)
 
     def score_track(self, track: list[Body], readings: int) -> tuple[float, dict[str, float]]:
         moves = np.array(

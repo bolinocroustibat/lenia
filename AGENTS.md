@@ -414,12 +414,14 @@ best genomes of its generations (5, each code once), for `rescore`.
 - [objectives/glider.py](culture/lenia_culture/objectives/glider.py): a
   192² torus sown as the piece sows ([seed.py](culture/lenia_culture/seed.py):
   one patch per 4500 cells, each favoring one kind of matter), 1000 steps,
-  then a reading every 50 steps for 2000. Every body
+  then a reading every 25 steps for 2000 (every 50 until version 3). Every body
   ([bodies.py](culture/lenia_culture/bodies.py): joined across the edges,
   mass 3 or more) is followed from reading to reading, making tracks; a
   world scores its best track: speed² × mass stability × shape stability ×
   visibility (mass / (mass + 50)) × the share of the time it lasts, 0 on
-  extinction or when over a quarter of the cells hold matter; a genome
+  extinction or when over a quarter of the cells hold matter; a body is
+  followed up to 1.5 cells a step (0.6 until version 3, which the search
+  from Menagerie's limus hit in 3 generations); a genome
   scores its worst of seeds 11, 22, 33. Speed counts twice so that a big
   drifting blob never beats a glider. Two traps found by the first run,
   from Pollen with one central patch: a single patch only closes into a
@@ -427,6 +429,27 @@ best genomes of its generations (5, each code once), for `rescore`.
   cells a step) that following the heaviest body never saw. With this
   objective, the curated worlds score 3 to 75 times the random genomes
   tried (Necklaces and Pollen first). New goals are new objectives.
+- Speed is not what makes a find interesting here (a glider at 1.3 cells
+  a step, found from Menagerie's limus in 2 generations, would cross the
+  screen in 2 s): the goals are division and pulsation (`run` and
+  `rescore` take `--objective glider|division|pulsation`). Both were
+  calibrated on the curated worlds (192², seeds 11, 22, 33):
+  - [division.py](culture/lenia_culture/objectives/division.py): from
+    the start, a reading every 25 steps for 3000. A body that vanishes
+    while two bodies near it weigh its mass (up to twice it: classic
+    halves grow fast) has split, if both halves last 200 steps; the split
+    scores (likeness of the halves × how far they grew back to the
+    parent's mass × to its shape)². Colony scores 0.2 to 1.8 (1 to 7
+    splits a seed), the gliders and Menagerie's creatures 0; Flow halves
+    cannot grow back (matter is conserved), and most Flow worlds score
+    0 to 0.5 from fragments, Necklaces up to 1.5.
+  - [pulsation.py](culture/lenia_culture/objectives/pulsation.py): after
+    1000 steps, a reading every 10 for 2000. Along each track, the mass
+    and the radius, detrended: regularity (the autocorrelation's first
+    peak past zero)² × a² / (a² + 0.1²), a the swing over the mean. No
+    curated world breathes visibly: Menagerie's swimmers keep a perfect
+    55-step cycle (0.95) that swings by 0.5 % of their mass (score
+    0.002); Colony and Tandems score 0.01 to 0.03.
 - [search.py](culture/lenia_culture/search.py): sep-CMA-ES, 24 candidates
   a generation (× 3 seeds = one batch), IPOP restarts from the best so far.
   A run searches with one number of kinds of matter, its start's.

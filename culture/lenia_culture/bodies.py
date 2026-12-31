@@ -106,3 +106,48 @@ def measure(field: np.ndarray) -> Sample:
         bodies.append(Body(mass, (cy, cx), profile / mass))
     bodies.sort(key=lambda body: -body.mass)
     return Sample(total, covered, tuple(bodies))
+
+
+def distance(a: Body, b: Body, size: int) -> float:
+    """Cells between two bodies' centroids on a square torus of side `size`."""
+    return float(
+        np.hypot(wrapped(b.center[0] - a.center[0], size), wrapped(b.center[1] - a.center[1], size))
+    )
+
+
+def radius(body: Body) -> float:
+    """The body's mean distance from its centroid, in cells, from its profile."""
+    return float((body.profile * (np.arange(PROFILE_BINS) + 0.5)).sum())
+
+
+def follow(samples: list[Sample], size: int, reach: float, mass_ratio: float) -> list[list[Body]]:
+    """Bodies linked across readings into tracks, greedily by distance: the
+    nearest body within `reach` cells whose mass changed by less than
+    `mass_ratio` continues a track; any other starts its own."""
+    finished: list[list[Body]] = []
+    open_tracks: list[list[Body]] = [[body] for body in samples[0].bodies]
+    for sample in samples[1:]:
+        pairs = []
+        for i, track in enumerate(open_tracks):
+            last = track[-1]
+            for j, body in enumerate(sample.bodies):
+                ratio = body.mass / last.mass
+                if not 1 / mass_ratio <= ratio <= mass_ratio:
+                    continue
+                gap = distance(last, body, size)
+                if gap <= reach:
+                    pairs.append((gap, i, j))
+        pairs.sort()
+        taken_tracks: set[int] = set()
+        taken_bodies: set[int] = set()
+        next_tracks = []
+        for _, i, j in pairs:
+            if i in taken_tracks or j in taken_bodies:
+                continue
+            taken_tracks.add(i)
+            taken_bodies.add(j)
+            next_tracks.append([*open_tracks[i], sample.bodies[j]])
+        finished += [t for i, t in enumerate(open_tracks) if i not in taken_tracks]
+        next_tracks += [[b] for j, b in enumerate(sample.bodies) if j not in taken_bodies]
+        open_tracks = next_tracks
+    return finished + open_tracks

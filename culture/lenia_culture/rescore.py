@@ -67,8 +67,7 @@ def rescore(
         return model_of(found.code).name, found.sow
 
     fitness = np.zeros((len(entries), repeats, len(seeds)))
-    speed = np.zeros_like(fitness)
-    size = np.zeros_like(fitness)
+    traits: dict[tuple[int, int, int], dict[str, float]] = {}
     chunks = []
     for _, group in groupby(sorted(worlds, key=kind), key=kind):
         group = list(group)
@@ -84,16 +83,33 @@ def rescore(
         for (index, repeat, seed), score in zip(chunk, scores, strict=True):
             at = (index, repeat, seeds.index(seed))
             fitness[at] = score.fitness
-            speed[at] = score.descriptors.get("speed", 0.0)
-            size[at] = score.descriptors.get("size", 0.0)
-    return [summary(found, seeds, fitness[i], speed[i], size[i]) for i, found in enumerate(entries)]
+            traits[at] = score.descriptors
+    return [
+        summary(
+            found,
+            seeds,
+            fitness[i],
+            [[traits[(i, r, s)] for r in range(repeats)] for s in range(len(seeds))],
+        )
+        for i, found in enumerate(entries)
+    ]
+
+
+def _mean_traits(per_repeat: list[dict[str, float]]) -> dict[str, float]:
+    """Each trait's mean over the repeats that report it (the objective's
+    descriptors: speed and size for gliders, splits for division…)."""
+    keys = sorted({key for traits in per_repeat for key in traits})
+    return {
+        key: float(np.mean([traits[key] for traits in per_repeat if key in traits])) for key in keys
+    }
 
 
 def summary(
-    found: Entry, seeds: list[int], fitness: np.ndarray, speed: np.ndarray, size: np.ndarray
+    found: Entry, seeds: list[int], fitness: np.ndarray, traits: list[list[dict[str, float]]]
 ) -> dict:
-    """One genome's scores, (repeats, seeds) each: the worst of the seeds per
-    repeat (a search's measure), and per seed its mean and spread."""
+    """One genome's scores, fitness (repeats, seeds): the worst of the seeds
+    per repeat (a search's measure), and per seed its scores and the mean of
+    its traits (traits: per seed, per repeat)."""
     worst = fitness.min(axis=1)
     return {
         "label": found.label,
@@ -109,8 +125,7 @@ def summary(
             {
                 "seed": seed,
                 "fitness": [float(value) for value in fitness[:, s]],
-                "speed": float(speed[:, s].mean()),
-                "size": float(size[:, s].mean()),
+                "traits": _mean_traits(traits[s]),
             }
             for s, seed in enumerate(seeds)
         ],
@@ -138,10 +153,11 @@ def write(
 
 def table(results: list[dict]) -> str:
     """One line per genome, best first by its mean worst score."""
-    lines = [f"{'genome':<22} {'print':<7} {'worst of seeds':>27}   {'median':>8}  speeds"]
+    head = f"{'genome':<22} {'print':<7} {'worst of seeds':>27}   {'median':>8}  per seed"
+    lines = [head]
     for result in sorted(results, key=lambda r: -r["worst"]["mean"]):
         worst = result["worst"]
-        speeds = " ".join(f"{s['speed']:.3f}" for s in result["seeds"])
+        speeds = " ".join(f"{np.mean(s['fitness']):.1e}" for s in result["seeds"])
         lines.append(
             f"{result['label']:<22} {result['print']:<7} "
             f"{worst['mean']:8.2e} ({worst['min']:8.2e}–{worst['max']:8.2e}) "

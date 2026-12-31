@@ -99,6 +99,7 @@ def run(args: argparse.Namespace) -> None:
     sigma = args.sigma if args.sigma is not None else 0.01 if model is CLASSIC else 0.1
     config = Config(
         start=code,
+        objective=args.objective,
         seeds=args.seeds,
         population=args.population,
         sigma=sigma,
@@ -119,7 +120,9 @@ def run(args: argparse.Namespace) -> None:
             "Resume it, or change the start, --seeds, --population or --sigma "
             "(or pass --again to run it anew)."
         )
-    name = args.name or f"{args.start}-{time.strftime('%Y%m%d-%H%M%S')}"
+    # A cast member's id (menagerie/2) would make a folder: menagerie-2.
+    start = args.start.replace("/", "-")
+    name = args.name or f"{start}-{args.objective}-{time.strftime('%Y%m%d-%H%M%S')}"
     current = Run.create(name, config)
     matter = current.template.channels
     sown = {"pattern": ", sown with its pattern", "noise": ", sown with noise"}.get(sow or "", "")
@@ -181,7 +184,7 @@ def targets(names: list[str], top: int) -> list[Entry]:
 
 def rescore(args: argparse.Namespace) -> None:
     entries = targets(args.targets, args.top)
-    objective = OBJECTIVES["glider"]()
+    objective = OBJECTIVES[args.objective]()
     worlds = len(entries) * len(args.seeds) * args.repeats
     print(
         f"{len(entries)} genomes × {len(args.seeds)} seeds × {args.repeats} repeats: "
@@ -191,7 +194,7 @@ def rescore(args: argparse.Namespace) -> None:
         entries, objective, args.seeds, args.repeats, pick_device(args.device)
     )
     print(table(results))
-    name = args.name or "-".join(args.targets)[:60]
+    name = args.name or "-".join([*args.targets, args.objective]).replace("/", "-")[:60]
     print(f"written to {write(name, objective, args.seeds, args.repeats, results)}")
 
 
@@ -227,6 +230,7 @@ def main() -> None:
         help="classic only: start from the genome's pattern (the default when it has one) "
         "or from noise",
     )
+    command.add_argument("--objective", choices=sorted(OBJECTIVES), default="glider")
     command.add_argument("--gens", type=int, default=200)
     command.add_argument("--name")
     command.add_argument("--population", type=int, default=24)
@@ -272,6 +276,7 @@ def main() -> None:
         type=lambda text: [int(s) for s in text.split(",")],
         default=[11, 22, 33, 44, 55, 66],
     )
+    command.add_argument("--objective", choices=sorted(OBJECTIVES), default="glider")
     command.add_argument("--repeats", type=int, default=3)
     command.add_argument("--name", help="finds/rescores/<name>.json")
     command.add_argument("--device")
