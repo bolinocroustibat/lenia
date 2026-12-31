@@ -36,13 +36,27 @@ import type { Point, Simulation } from "./simulation"
 const FLOOD_SHARE = 0.25
 /** …or falls under this share of what was sown (extinction). */
 const EXTINCT_RATIO = 0.15
-/** Copies of a creature start at least this many creature sizes apart. */
+/**
+ * Creatures start at least this many creature sizes apart (the largest of
+ * the world's).
+ */
 const SPACING = 1.6
 
 /** How a rule is shown: copies of its pattern, and their size. */
 export interface ClassicSowing {
 	copies: number
 	zoom: number
+	/**
+	 * Other creatures of the same rule, each sown `copies` times beside the
+	 * genome's own pattern: several species in one world.
+	 */
+	cast?: readonly CastMember[]
+}
+
+/** One species of a world's cast: its pattern and how many to sow. */
+export interface CastMember {
+	pattern: ClassicPattern
+	copies: number
 }
 
 /**
@@ -166,17 +180,21 @@ export class ClassicSimulation implements Simulation {
 	}
 
 	/**
-	 * A blank field with the pattern's copies, each placed and turned by
-	 * `rng`, kept apart so they do not start inside one another. Without a
-	 * pattern, noisy patches in the channels the rule writes, as a Flow world
-	 * is sown, each about as wide as the rule's reach.
+	 * A blank field with the pattern's copies and the cast's, each placed
+	 * and turned by `rng`, kept apart so they do not start inside one
+	 * another. Without any pattern, noisy patches in the channels the rule
+	 * writes, as a Flow world is sown, each about as wide as the rule's reach.
 	 */
 	seed(rng: () => number): void {
 		const genome = this.requireGenome()
-		const { pattern } = genome
-		const field = pattern
-			? this.patternField(pattern, rng)
-			: this.noiseField(genome.rule.radius * this.sowing.zoom, rng)
+		const { copies, cast = [] } = this.sowing
+		const members = genome.pattern
+			? [{ pattern: genome.pattern, copies }, ...cast]
+			: cast
+		const field =
+			members.length > 0
+				? this.patternField(members, rng)
+				: this.noiseField(genome.rule.radius * this.sowing.zoom, rng)
 		this.requireField().upload(field)
 		let mass = 0
 		for (let index = 0; index < field.length; index += 4) {
@@ -286,26 +304,37 @@ export class ClassicSimulation implements Simulation {
 		return this.genome
 	}
 
+	/** Each member's copies, in turn, at free places: see `seed`. */
 	private patternField(
-		pattern: ClassicPattern,
+		members: readonly CastMember[],
 		rng: () => number,
 	): Float32Array<ArrayBuffer> {
-		const { copies, zoom } = this.sowing
+		const { zoom } = this.sowing
 		const field = new Float32Array(fieldLength(this.width, this.height))
-		const gap = Math.max(pattern.width, pattern.height) * zoom * SPACING
+		// The largest creature's size sets the gap between any two.
+		const gap =
+			Math.max(
+				...members.map(({ pattern }) =>
+					Math.max(pattern.width, pattern.height),
+				),
+			) *
+			zoom *
+			SPACING
 		const placed: [number, number][] = []
-		for (
-			let attempt = 0;
-			attempt < copies * 30 && placed.length < copies;
-			attempt++
-		) {
-			const x = Math.floor(rng() * this.width)
-			const y = Math.floor(rng() * this.height)
-			if (placed.some(([px, py]) => torusDistance(x, y, px, py, this) < gap)) {
-				continue
+		for (const { pattern, copies } of members) {
+			let sown = 0
+			for (let attempt = 0; attempt < copies * 30 && sown < copies; attempt++) {
+				const x = Math.floor(rng() * this.width)
+				const y = Math.floor(rng() * this.height)
+				if (
+					placed.some(([px, py]) => torusDistance(x, y, px, py, this) < gap)
+				) {
+					continue
+				}
+				placed.push([x, y])
+				sown++
+				stamp(field, this.width, this.height, pattern, zoom, x, y, rng)
 			}
-			placed.push([x, y])
-			stamp(field, this.width, this.height, pattern, zoom, x, y, rng)
 		}
 		return field
 	}

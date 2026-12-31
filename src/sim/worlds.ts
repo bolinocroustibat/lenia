@@ -1,4 +1,5 @@
 import data from "../worlds.json"
+import type { CastMember } from "./classic"
 import { decodeClassic, encodeClassic } from "./classicCode"
 import type { ClassicGenome } from "./classicRule"
 import { CHANNELS, type FlowWorld, randomGenome } from "./genome"
@@ -26,6 +27,11 @@ interface WorldEntry {
 	copies?: number
 	zoom?: number
 	exposure?: number
+	/**
+	 * Other creatures of the same rule, sown beside the genome's own: each
+	 * a genome code whose rule is the world's, with its pattern.
+	 */
+	cast?: { genome: string; copies?: number }[]
 	name: Localized
 	text: Localized
 }
@@ -152,9 +158,16 @@ export interface ClassicStaging {
 	 * runs dense in every channel, which would burn to white.
 	 */
 	exposure: number
+	/** Other species of the same rule, sown beside the genome's own pattern. */
+	cast: readonly CastMember[]
 }
 
-const DEFAULT_STAGING: ClassicStaging = { copies: 1, zoom: 1, exposure: 1 }
+const DEFAULT_STAGING: ClassicStaging = {
+	copies: 1,
+	zoom: 1,
+	exposure: 1,
+	cast: [],
+}
 
 /**
  * The rule a world runs: a Flow Lenia genome or a classic Lenia one, with
@@ -199,10 +212,14 @@ export const WORLDS: readonly World[] = DATA.worlds.map((entry): World => {
 			rule: { engine: "flow", genome: decodeGenome(code), code },
 		}
 	}
+	const genome = decodeClassic(code)
 	const staging = {
 		copies: entry.copies ?? DEFAULT_STAGING.copies,
 		zoom: entry.zoom ?? DEFAULT_STAGING.zoom,
 		exposure: entry.exposure ?? DEFAULT_STAGING.exposure,
+		cast: (entry.cast ?? []).map((member) =>
+			castMember(id, genome, member.genome, member.copies ?? 1),
+		),
 	}
 	return {
 		id,
@@ -210,13 +227,30 @@ export const WORLDS: readonly World[] = DATA.worlds.map((entry): World => {
 		text,
 		rule: {
 			engine: "classic",
-			genome: decodeClassic(code),
+			genome,
 			code,
 			staging,
 			species: entry.species,
 		},
 	}
 })
+
+/** A cast member's pattern, once its code is checked to hold the world's rule. */
+function castMember(
+	id: string,
+	world: ClassicGenome,
+	code: string,
+	copies: number,
+): CastMember {
+	const { rule, pattern } = decodeClassic(code)
+	if (
+		!pattern ||
+		encodeClassic({ rule }) !== encodeClassic({ rule: world.rule })
+	) {
+		throw new Error(`World "${id}" has a cast member of another rule`)
+	}
+	return { pattern, copies }
+}
 
 /**
  * The curated world with this Flow genome, or an unnamed one. The genome is

@@ -124,6 +124,19 @@ when a world loads, and the renderer never knows which one runs.
   field (~9000 steps at 120 000 cells), then starts over. Two-channel
   swimmers from 221.json held only at full scale (R = 38), too heavy here;
   scaled down, or smaller ones, died within 12 000 steps.
+- A world may sow several species of one rule: `cast` in worlds.json, a
+  list of `{ genome, copies }` whose codes must hold the world's rule and a
+  pattern (`castMember` checks it), sown beside the genome's own pattern,
+  all kept as far apart as the largest. Menagerie (`menagerie`) is rule
+  5N7KKM of Chan's 233.json (3 channels, 15 kernels, R = 24, dt = 1), whose
+  12 recorded creatures share it; its genome is the rule alone, its cast one
+  lithos (a still stone), two limus, two gyrans (swimmers), a tardus (round,
+  slow) and an egg, which hatches into a swimmer within 100 steps. Each
+  ran 10 000 steps alone at constant mass. Collisions thin them: a swimmer
+  that hits the stone or another swimmer often dies. In a NumPy copy of
+  Chan's step (scratch, not kept; 432 × 243, seeds 11 to 55, 10 000 steps)
+  1 to 5 bodies were left; each extra stone cost swimmers (with two, 0 or 1
+  swimmer was left), hence one.
 - `needsReseed` (checked every 5 s) sows again, with a fresh seed, after a
   flood (matter over a quarter of the cells) or an extinction.
 - `densityScale` (the seasons' `density`) has no effect on classic worlds.
