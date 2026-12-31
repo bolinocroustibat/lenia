@@ -327,7 +327,8 @@ default rules, 100-character lines): `cd culture`, then `uv sync`,
 `uv run lenia-culture …`:
 `bench [--classic]`, `run --from <world id | world id/n (its cast) | code | random --matter n
 [--classic]> [--sow pattern|noise]`, `resume
-<name>`, `best <name>` (the best code and its `#genome=` link). Runs are
+<name>`, `best <name>` (the best code and its `#genome=` link), `rescore
+<targets…>` (below). Runs are
 written to `culture/runs/<name>/` (gitignored): config.json, state.pkl
 (rewritten each generation, so `resume` goes on after a sleep or a crash;
 overnight, `caffeinate -i uv run lenia-culture run …`) and log.jsonl.
@@ -337,7 +338,22 @@ sigma), the best genome with its measures, code and link, and the curve of
 scores. Commit it: it is how a run is read on another machine, started
 again (`run --from <its best code>`), and not run twice: `run` refuses a
 search finds/ already holds (`--again` overrides). Raise the objective's
-`version` whenever its score changes.
+`version` whenever its score changes. A find also keeps its `leaders`: the
+best genomes of its generations (5, each code once), for `rescore`.
+- `rescore` ([rescore.py](culture/lenia_culture/rescore.py)) scores
+  genomes again, on seeds 11 to 66, 3 times each (`--seeds`,
+  `--repeats`): `curated` (every curated world as the piece sows it), a
+  find's name (its leaders, `--top`), a world id or a code. It prints and
+  writes to `finds/rescores/<name>.json` each genome's worst of seeds per
+  repeat (what a search sees) and every seed's scores. A search keeps its 3
+  seeds and its pace; a find is judged by its rescore before it is looked
+  at in the piece. Measured on the curated worlds (2026-12-31,
+  `finds/rescores/noise-2026-12-31.json`): classic scores repeat exactly;
+  a Flow score varies by a factor of ~2.4 between repeats (over 11 one
+  time in ten), so two Flow genomes within a factor of 3 are not told
+  apart; and seeds 44 to 66 sink genomes the search's seeds rated well
+  (117998 dies on seed 44). Tandems scores best of the Flow worlds
+  (3.1e-4), Pollen next; Hydrogeminium and Chain 0.15.
 - Parity with the piece is tested (culture/tests/), against fixtures the
   piece writes: `bun culture/tools/dump_genomes.ts` (every curated code,
   Menagerie's cast too, as TS decodes it, and each kernel's footprint,

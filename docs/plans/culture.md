@@ -2,8 +2,8 @@
 
 Status: part 1 built (`culture/`) and corrected after a first test run
 (see "What the test run taught"); part 2: parity tests built (2026-12-31:
-codes, kernels and the step match the piece, see AGENTS.md), timing, noise
-and the first campaign not started; classic Lenia (below, "Classic creatures") built
+codes, kernels and the step match the piece, see AGENTS.md), noise
+measured and `rescore` built; timing and the first campaign not started; classic Lenia (below, "Classic creatures") built
 (2026-12-31), no campaign yet. The piece's side is done: Flow and classic
 rules are genome codes (see below).
 
@@ -134,8 +134,26 @@ found nothing: best speed 0.0003 to 0.005 cells a step. Looking at why:
   chaos, not through a different physics.
 - Time a real generation at 192² (the bench says ~2.5 min) and note it in
   AGENTS.md.
-- Score the curated worlds and the first finds several times each, to see
-  how wide the noise is before trusting a ranking.
+- Noise, measured (2026-12-31, `rescore curated tandems-1`, seeds 11 to 66,
+  3 repeats, `finds/rescores/noise-2026-12-31.json`):
+  - classic scores do not vary: the three repeats give the same number
+    (no `scatter_add` in its step). Only seeds change them.
+  - Flow scores do: the same genome on the same seed varies by a median
+    factor of 2.4 from one repeat to the next, more than 11 one time in
+    ten; the worst of 6 seeds, by 2.4 too (up to 11). One measure cannot
+    tell apart two genomes within a factor of about 3.
+  - The search's seeds are a training set. Seeds 44 to 66 sink genomes
+    that 11 to 33 rated well: Crystals by 8, Strangers by 6, Tandems by 3.
+    117998 dies on seed 44 in all three repeats (score 0), and on 11 to 33
+    it scores 4.4e-4, not the 23e-4 that won its search: that was luck.
+    No leader of the run from Tandems beats Tandems on 6 seeds (3.1e-4,
+    the best Flow world, Pollen next at 2.7e-4): that run found nothing.
+  - Classic gliders (Hydrogeminium, Catenopteryx) score 0.15, 500 times
+    the best Flow world: Flow has no glider yet.
+    So a find is judged by `rescore` (its worst of 6 seeds, its mean over
+    repeats), never by its search's score. If searches keep overfitting
+    their 3 seeds, drawing new seeds each generation is the next lever (not
+    built: it makes scores of two generations incomparable).
 - First campaign, one run per number of kinds of matter, overnight each
   (or side by side on a rented GPU): from Strangers (2), Necklaces (3, the
   liveliest 3-kind world) and Pollen (4), then from random genomes of each

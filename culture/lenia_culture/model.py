@@ -5,12 +5,11 @@ reads and writes its codes, maps a genome to and from the search vector,
 runs a batch and sows a world's start.
 """
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
-import torch
 
 from . import classic_genome, genome
 from .classic import ClassicBatch
@@ -59,17 +58,3 @@ CLASSIC = Model(
 
 def model_of(code: str) -> Model:
     return CLASSIC if classic_genome.is_classic(code) else FLOW
-
-
-def first_states(
-    model: Model,
-    genomes: Sequence[Any],
-    seeds: Sequence[int],
-    size: int,
-    channels: int,
-    sow: str,
-    device: torch.device,
-) -> torch.Tensor:
-    """Each genome's start from each seed, (len(genomes) × len(seeds), channels, size, size)."""
-    starts = [model.start(g, size, size, seed, sow) for g in genomes for seed in seeds]
-    return torch.from_numpy(np.stack(starts)[:, :channels]).to(device)

@@ -23,7 +23,7 @@ from cmaes import SepCMA
 from tqdm import tqdm
 
 from .genome import print_of
-from .model import FLOW, Model, first_states, model_of
+from .model import FLOW, Model, model_of
 from .objectives import OBJECTIVES, Objective, Score
 
 RUNS = Path(__file__).resolve().parents[1] / "runs"
@@ -36,6 +36,10 @@ def link(code: str, seed: int = 11) -> str:
     return f"{PIECE}#seed={seed}&genome={code}"
 
 
+LEADERS = 5
+"""Genomes a find keeps: the best of its generations, for `rescore`."""
+
+
 def evaluate(
     genomes: Sequence,
     objective: Objective,
@@ -45,11 +49,30 @@ def evaluate(
     sow: str = "pattern",
 ) -> list[Score]:
     """Each genome's score: its worst over the seeds, all worlds in one batch."""
+    worlds = [(genome, seed) for genome in genomes for seed in seeds]
+    scores = score_worlds(worlds, objective, device, model, sow)
+    per_genome = []
+    for g in range(len(genomes)):
+        mine = scores[g * len(seeds) : (g + 1) * len(seeds)]
+        per_genome.append(min(mine, key=lambda score: score.fitness))
+    return per_genome
+
+
+def score_worlds(
+    worlds: Sequence[tuple],
+    objective: Objective,
+    device: torch.device,
+    model: Model = FLOW,
+    sow: str = "pattern",
+    compile: bool = True,
+) -> list[Score]:
+    """Each (genome, seed) world's score, all in one batch."""
     size = objective.size
-    worlds = [genome for genome in genomes for _ in seeds]
-    batch = model.batch(worlds, size, size, device)
+    genomes = [genome for genome, _ in worlds]
+    batch = model.batch(genomes, size, size, device, compile=compile)
     # The batch holds as many components as its most kinds of matter.
-    state = first_states(model, genomes, seeds, size, batch.channels, sow, device)
+    starts = [model.start(genome, size, size, seed, sow) for genome, seed in worlds]
+    state = torch.from_numpy(np.stack(starts)[:, : batch.channels]).to(device)
     samples: list[list] = [[] for _ in worlds]
     total = objective.warmup + objective.steps
     with torch.no_grad():
@@ -60,12 +83,7 @@ def evaluate(
                     samples[index].append(objective.measure(world))
             if step < total:
                 state = batch.step(state)
-    scores = [objective.score(s) for s in samples]
-    per_genome = []
-    for g in range(len(genomes)):
-        mine = scores[g * len(seeds) : (g + 1) * len(seeds)]
-        per_genome.append(min(mine, key=lambda score: score.fitness))
-    return per_genome
+    return [objective.score(s) for s in samples]
 
 
 @dataclass
@@ -192,6 +210,7 @@ class Run:
                 "code": state.best_code,
                 "link": link(state.best_code) if state.best_code else "",
             },
+            "leaders": leaders(lines),
             "curve": [
                 {
                     "generation": line["generation"],
@@ -239,6 +258,21 @@ def template(config: Config):
     if config.sow == "noise":
         genome = genome.without_pattern()
     return genome
+
+
+def leaders(lines: list[dict], count: int = LEADERS) -> list[dict]:
+    """The best genomes of a run's generations, best first, each code once."""
+    found: dict[str, dict] = {}
+    for line in lines:
+        code = line["code"]
+        if code not in found or line["best"] > found[code]["fitness"]:
+            found[code] = {
+                "generation": line["generation"],
+                "fitness": line["best"],
+                "print": print_of(code),
+                "code": code,
+            }
+    return sorted(found.values(), key=lambda leader: -leader["fitness"])[:count]
 
 
 def search_key(config: Config, objective: Objective) -> dict:

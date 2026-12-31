@@ -1,0 +1,1598 @@
+{
+  "name": "noise-2026-12-31",
+  "updated": "2026-12-31T15:49:26+00:00",
+  "objective": {
+    "name": "glider",
+    "version": 2,
+    "size": 192,
+    "warmup": 1000,
+    "steps": 2000,
+    "every": 50
+  },
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "repeats": 3,
+  "genomes": [
+    {
+      "label": "plankton",
+      "print": "ab19a3",
+      "sow": "noise",
+      "worst": {
+        "mean": 1.404018880863044e-05,
+        "min": 2.0827952034777324e-06,
+        "max": 2.3599028329395106e-05
+      },
+      "median": 0.00017420513108869717,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0001466108897631151,
+            3.79112507555635e-05,
+            1.6438742893018482e-05
+          ],
+          "speed": 0.022025532078877672,
+          "size": 482.2352698242127
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0007233574928528311,
+            0.0003286437850431728,
+            6.448811647652863e-05
+          ],
+          "speed": 0.03353029741006137,
+          "size": 118.3102329086477
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.00017536080527850192,
+            0.00017304945689889243,
+            0.00023363339014183544
+          ],
+          "speed": 0.0370235806631861,
+          "size": 218.22152499349053
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            2.3599028329395106e-05,
+            0.00022853918009013016,
+            7.252878633735292e-05
+          ],
+          "speed": 0.020545840715872028,
+          "size": 291.5353010066603
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.00046233706480868354,
+            2.0827952034777324e-06,
+            1.9528168002327246e-05
+          ],
+          "speed": 0.018182177970654925,
+          "size": 591.0810095624225
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.0004122625685136414,
+            0.0002475023778929892,
+            0.00035521966469844997
+          ],
+          "speed": 0.020389455266060744,
+          "size": 258.44852515740126
+        }
+      ],
+      "code": "AQMPAIACQGuc3COi26cMPF9iJk1hNANEkOkdfDAZHFYFFVb9ZpZN5qng82TszK0866jVSOoHGssGuN4A90uzACaHIPbo9yZIwJmDuCdtlfk_QW5LxSUAMDNeP8Qnt3o_ES1ldMAuSRIxuAoJPvJa-8wK6TIHU2yot38TiLkTtcqv2gVGNim8L1KJC0wIMy7HWgiaagN37GGKgo5-pBEgnRGaamEWprYFRSrHaf4_KCbiuaeT6h_BQ7cMGpyJcDIlT_0AHCeaNJKoAIkpwpEx37RCdEnFgvlfKGZ0aCkFESeY4bOCzOpTtMYqzKnq8v4hVfWUHxc8XSAJECU4pFpL4Yjx7LUSohtgLGauZgumScg6rscGmyE6iTzDSMfzDJw1fZ5epegH21E-PuiF_6YK5h3OyspAyfg69MHe7gDXLoIH7vbJMtlu5N0KWBaSp62McVHDHmck6xADTQqtb6NDGmROK4cB0BAoQLLegce1yro4JxguJsVoHojlLeGHr1EE5w5eCavIIWFlPjYmBc7WTn7k74MWPpxp9Vk",
+      "link": "http://localhost:5173/#seed=11&genome=AQMPAIACQGuc3COi26cMPF9iJk1hNANEkOkdfDAZHFYFFVb9ZpZN5qng82TszK0866jVSOoHGssGuN4A90uzACaHIPbo9yZIwJmDuCdtlfk_QW5LxSUAMDNeP8Qnt3o_ES1ldMAuSRIxuAoJPvJa-8wK6TIHU2yot38TiLkTtcqv2gVGNim8L1KJC0wIMy7HWgiaagN37GGKgo5-pBEgnRGaamEWprYFRSrHaf4_KCbiuaeT6h_BQ7cMGpyJcDIlT_0AHCeaNJKoAIkpwpEx37RCdEnFgvlfKGZ0aCkFESeY4bOCzOpTtMYqzKnq8v4hVfWUHxc8XSAJECU4pFpL4Yjx7LUSohtgLGauZgumScg6rscGmyE6iTzDSMfzDJw1fZ5epegH21E-PuiF_6YK5h3OyspAyfg69MHe7gDXLoIH7vbJMtlu5N0KWBaSp62McVHDHmck6xADTQqtb6NDGmROK4cB0BAoQLLegce1yro4JxguJsVoHojlLeGHr1EE5w5eCavIIWFlPjYmBc7WTn7k74MWPpxp9Vk"
+    },
+    {
+      "label": "jellyfish",
+      "print": "653d72",
+      "sow": "noise",
+      "worst": {
+        "mean": 1.2543499790486903e-06,
+        "min": 8.42013470141664e-07,
+        "max": 2.0201190092040292e-06
+      },
+      "median": 0.00018005136943654703,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            9.009174578003783e-07,
+            2.0201190092040292e-06,
+            8.42013470141664e-07
+          ],
+          "speed": 0.0011513198428071947,
+          "size": 672.2344405011432
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            6.417755023548376e-05,
+            0.00018436277245150592,
+            6.932166639449308e-05
+          ],
+          "speed": 0.01396383634974234,
+          "size": 258.33125149811417
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0002178971054208882,
+            0.0003059326910265948,
+            0.00017573996642158816
+          ],
+          "speed": 0.024554450799237154,
+          "size": 846.7194853246414
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            6.474027015417725e-05,
+            6.703598133200514e-05,
+            2.6267281174090024e-05
+          ],
+          "speed": 0.012258232459013342,
+          "size": 343.65026493678016
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.000627658934478786,
+            0.0005118280373703838,
+            0.0004931268187055661
+          ],
+          "speed": 0.02484293179303203,
+          "size": 475.772582015371
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.0002058512041805554,
+            0.00029459061347920766,
+            0.0004015601662447606
+          ],
+          "speed": 0.019200554213581234,
+          "size": 891.4372676751553
+        }
+      ],
+      "code": "AQMPAIAFWHOREu_4UITcMZ-t6gwpx2Tpg88kQLORlxQKdW6ENJJHoVaJiUkHR0in1AUr7cI_OspAumYEfmtOX-1n-83O5JNWj2v65j_sE4flbMcWVmEKAGTEeVH9NkHMFVa1KwX4uzvIcKLSLawyracAB2PRlFEkpqjgXb741glK6ikQHiDpItoB0vAI7l0PX8XbVg6XrNWvA9cQKjGNKS6hOkM5RuIA2lczUzhJ9oYT4JahPX10WyXInBxVZ44fE24FnlXj-svW9qBAhrsI8dS-1maMZ07HdJKO1nMC9UgLhWE0ESdOQHTSdS9D-n066szyMdcwD74JrUeZvxcFyalEF6jk7wIiQuwakefiGEhkBIoAjTh5ogn9aDrMd1FZNQ1vhaUYgQ5te7x7uAIBkjXUgqsRb9gCckA6IJL_demRs4LBL6EhSugFJS25BM_znU4xcKXMnNll67Bu9TM_VxxgUbcGpSifI8JPS-LPQmFI89xlHpU14w6TWvNomJcKVBIaMJK7uvRmoWsdFpES8p0HDJFNSGhuINk",
+      "link": "http://localhost:5173/#seed=11&genome=AQMPAIAFWHOREu_4UITcMZ-t6gwpx2Tpg88kQLORlxQKdW6ENJJHoVaJiUkHR0in1AUr7cI_OspAumYEfmtOX-1n-83O5JNWj2v65j_sE4flbMcWVmEKAGTEeVH9NkHMFVa1KwX4uzvIcKLSLawyracAB2PRlFEkpqjgXb741glK6ikQHiDpItoB0vAI7l0PX8XbVg6XrNWvA9cQKjGNKS6hOkM5RuIA2lczUzhJ9oYT4JahPX10WyXInBxVZ44fE24FnlXj-svW9qBAhrsI8dS-1maMZ07HdJKO1nMC9UgLhWE0ESdOQHTSdS9D-n066szyMdcwD74JrUeZvxcFyalEF6jk7wIiQuwakefiGEhkBIoAjTh5ogn9aDrMd1FZNQ1vhaUYgQ5te7x7uAIBkjXUgqsRb9gCckA6IJL_demRs4LBL6EhSugFJS25BM_znU4xcKXMnNll67Bu9TM_VxxgUbcGpSifI8JPS-LPQmFI89xlHpU14w6TWvNomJcKVBIaMJK7uvRmoWsdFpES8p0HDJFNSGhuINk"
+    },
+    {
+      "label": "mitosis",
+      "print": "b0a8bf",
+      "sow": "noise",
+      "worst": {
+        "mean": 2.5994364183063838e-05,
+        "min": 6.796069262168594e-06,
+        "max": 3.827099988657936e-05
+      },
+      "median": 6.625570572956529e-05,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.00034058007303855415,
+            6.859975779921296e-05,
+            0.0001558281752832571
+          ],
+          "speed": 0.0237033583500362,
+          "size": 663.9619625987067
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            8.006105771090801e-05,
+            8.846305880855797e-05,
+            5.553794655356782e-05
+          ],
+          "speed": 0.040702526383844084,
+          "size": 14.761961916017272
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            4.6515485601444646e-05,
+            0.0002986001547140535,
+            4.1270740557991804e-05
+          ],
+          "speed": 0.014593989448489162,
+          "size": 905.1339664187939
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.0003472977525231854,
+            0.00032385965084279233,
+            3.827099988657936e-05
+          ],
+          "speed": 0.03371466710671441,
+          "size": 194.65350165018222
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            4.016945312812192e-05,
+            6.796069262168594e-06,
+            0.0002688642934625457
+          ],
+          "speed": 0.021899513067440448,
+          "size": 562.4258571866785
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            3.291602340044356e-05,
+            4.5786360700505006e-05,
+            6.391165365991763e-05
+          ],
+          "speed": 0.02358795372535752,
+          "size": 18.458244339595932
+        }
+      ],
+      "code": "AQMPAIAGeWrWJxE2iRCTdZQ8dkh52lYBMQOBUMRTBrcIB2kSA0E8R0roSaylruGbPttWzuIbZ1MD-GUEDmSH4i-QOqXXNPw0Jp9xgirJ6Dd0MF2S1UQKs2Oflp2rge9oT3wYqJKSZVpW4t8cMp1UqkoFg15sZhZyuAfKavxMMrBJAKPA7l1VKvGWYeMKr1bQiF1nnbnFhD-3OM8RXUlEVPWeE8IO268BQDdonW9ET0IAiSFDcRnheD42_4FoGA4Fpr0ALy4bgFtSGILoH27cSVGtu1fmTYC1WwF0GqcJuCwEkummsqAm6HKVBR30LjfyWfBhHOwrhJoKkynB7y0IRJH0WwCvBh7SMDpCRr1-Y5YR5IkFiyjURuAaz033_5ORNmVEDGNx_8XAf_MmpdwA2B4aKWz0-K1MF_Eg4QlVjtVx2Lz8ZdQGnHUAvRcNoCZNmq7DlTBzac0jPdKBFg8JSPkL4pIFhw4AjFSJvyzHZ7Yd4hqM_qjW4C9pDz-TRpwCQA5XfZ_f4pkwbUahi0GVHlaywoZpdiUbzU4",
+      "link": "http://localhost:5173/#seed=11&genome=AQMPAIAGeWrWJxE2iRCTdZQ8dkh52lYBMQOBUMRTBrcIB2kSA0E8R0roSaylruGbPttWzuIbZ1MD-GUEDmSH4i-QOqXXNPw0Jp9xgirJ6Dd0MF2S1UQKs2Oflp2rge9oT3wYqJKSZVpW4t8cMp1UqkoFg15sZhZyuAfKavxMMrBJAKPA7l1VKvGWYeMKr1bQiF1nnbnFhD-3OM8RXUlEVPWeE8IO268BQDdonW9ET0IAiSFDcRnheD42_4FoGA4Fpr0ALy4bgFtSGILoH27cSVGtu1fmTYC1WwF0GqcJuCwEkummsqAm6HKVBR30LjfyWfBhHOwrhJoKkynB7y0IRJH0WwCvBh7SMDpCRr1-Y5YR5IkFiyjURuAaz033_5ORNmVEDGNx_8XAf_MmpdwA2B4aKWz0-K1MF_Eg4QlVjtVx2Lz8ZdQGnHUAvRcNoCZNmq7DlTBzac0jPdKBFg8JSPkL4pIFhw4AjFSJvyzHZ7Yd4hqM_qjW4C9pDz-TRpwCQA5XfZ_f4pkwbUahi0GVHlaywoZpdiUbzU4"
+    },
+    {
+      "label": "seaweed",
+      "print": "8e5254",
+      "sow": "noise",
+      "worst": {
+        "mean": 3.9015538300892405e-05,
+        "min": 5.2380865742458315e-06,
+        "max": 5.6489076248595634e-05
+      },
+      "median": 0.00017878682368639882,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            5.2380865742458315e-06,
+            5.6489076248595634e-05,
+            0.0001745330422079267
+          ],
+          "speed": 0.00832346395722827,
+          "size": 662.5006103515625
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.00018048867158050583,
+            0.00013996747357830985,
+            0.00019158831126198897
+          ],
+          "speed": 0.018775557756148115,
+          "size": 374.78995342897065
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0002748819922512197,
+            0.0001728690473911902,
+            0.0003034554910246543
+          ],
+          "speed": 0.01790229490269513,
+          "size": 403.85985242862625
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.0013019048881321006,
+            0.0012765698564099304,
+            0.001547420361144423
+          ],
+          "speed": 0.05142415730100227,
+          "size": 602.2328907800099
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.0001883494535201973,
+            0.00017904025286672996,
+            0.0001785333945060677
+          ],
+          "speed": 0.020848397318740747,
+          "size": 666.3509815861954
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.00010934671170271448,
+            0.0001650622804102967,
+            5.5319452079835755e-05
+          ],
+          "speed": 0.016426805579842912,
+          "size": 290.98581841786705
+        }
+      ],
+      "code": "AQMPAIAE12RvZPI3OFynzWjtaDIbPhJ-Y0qUYBOHBiwJo2K0M9KNUNrxZ_zwlJA8DT0uzlYXUjdibcwKQ1zLgA9pkDpQQnKeVVijxq8Hg4gDchB7VoIFrlgnuBGe0shgjrNjL0-kwBMfeGE4JqIJ5eAFP0yMy6Aojm_86g89H8Yhr58i6ZUgctFbhgYIo0BsM_SBZFEqiMqRlw1EDNSJCXTWQz4853gAFj7g6g6xO8kZdetywDJkFfwID_oGd4YUG2YCYztYrV6t2shSB0WFlkhegIISZT9lIx6LlcIFWjescb8oo9x_bBbefOlzEQYqZEs3foiSK48KRjU3z1XltHh0OIJC0Qye5BRQzKsnWXtUAkoAczG_cf7sCknkzqXvnSeCYxiymoJORMQtUlkA_zBphPwLoYDaCUMTMTODJQUW3iM5ZapKfWwGZC69KODZ2emqv_PT62L5GafT39iZS04x_y4BBC3mTPOURnMar7RIlrhQ84OZWyDhEI8bN88KqwoQNBNTxbmq4IXa_NOLU3M0fElufaSK1LE",
+      "link": "http://localhost:5173/#seed=11&genome=AQMPAIAE12RvZPI3OFynzWjtaDIbPhJ-Y0qUYBOHBiwJo2K0M9KNUNrxZ_zwlJA8DT0uzlYXUjdibcwKQ1zLgA9pkDpQQnKeVVijxq8Hg4gDchB7VoIFrlgnuBGe0shgjrNjL0-kwBMfeGE4JqIJ5eAFP0yMy6Aojm_86g89H8Yhr58i6ZUgctFbhgYIo0BsM_SBZFEqiMqRlw1EDNSJCXTWQz4853gAFj7g6g6xO8kZdetywDJkFfwID_oGd4YUG2YCYztYrV6t2shSB0WFlkhegIISZT9lIx6LlcIFWjescb8oo9x_bBbefOlzEQYqZEs3foiSK48KRjU3z1XltHh0OIJC0Qye5BRQzKsnWXtUAkoAczG_cf7sCknkzqXvnSeCYxiymoJORMQtUlkA_zBphPwLoYDaCUMTMTODJQUW3iM5ZapKfWwGZC69KODZ2emqv_PT62L5GafT39iZS04x_y4BBC3mTPOURnMar7RIlrhQ84OZWyDhEI8bN88KqwoQNBNTxbmq4IXa_NOLU3M0fElufaSK1LE"
+    },
+    {
+      "label": "coral",
+      "print": "841701",
+      "sow": "noise",
+      "worst": {
+        "mean": 2.3536030809796442e-05,
+        "min": 3.876613825434526e-06,
+        "max": 3.337811723392339e-05
+      },
+      "median": 7.419925521008435e-05,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.00010777827912728166,
+            4.949410085176752e-05,
+            3.876613825434526e-06
+          ],
+          "speed": 0.02382854049363522,
+          "size": 199.87076817748274
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            9.223699462277711e-05,
+            0.00012407336436597193,
+            8.902246106589963e-05
+          ],
+          "speed": 0.04546851678780358,
+          "size": 47.891346399600685
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.00018145512946206717,
+            0.00021622317107982889,
+            0.00022746114951482666
+          ],
+          "speed": 0.015664628515026726,
+          "size": 481.28993336747334
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.00024439565794429264,
+            0.00015952083349978567,
+            5.005557866673541e-05
+          ],
+          "speed": 0.03322080120586017,
+          "size": 412.5263755142502
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            5.937604935426907e-05,
+            5.393606188276661e-05,
+            2.7000793874824052e-05
+          ],
+          "speed": 0.04079997389330834,
+          "size": 4.809491035791562
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            3.337811723392339e-05,
+            3.335336137003141e-05,
+            5.231828665084146e-05
+          ],
+          "speed": 0.03412648566642825,
+          "size": 63.65481106362311
+        }
+      ],
+      "code": "AQMPAIAG63HTDCSmfybo9eb0_63iaYqYxun7SoEW5_YIcXDl4OhFyX2BO1EhkIZkaZTRaosBFEWK5_sKz2igYgQT-x1N618egEBdxHV4SRWQZUYhv_kAYmAvzJIq8QVf3gIlCeVWnmK4cXkNTEpmgMoFH1i0ZkpyTui4lXItvoA21ZRNDZUuZHcgFWYFDlNiNK-O6w6ZShx_dUslnlL1BDQ7IVI2yikAcUzyJKnAaWH2VkoFUOtsgz0wNOouQa0BzkcCVjaJVkeKnROK9E3VDvNw7XrgTNYYSvdxYNIK-zQHoM1P9vBht5D-BUzvQkK7x7KKfNAUTr4AvjRKlKzYhFVvaj_ZjShws7VRnqMzZDdKqIEFmjFR6fbRj7Lpgx0xjjVC0GjheRl4LYgoGlUE_jCRXvLNO2Pi4g0Zz-ymL0-7M-p5daR0GdgBTR-0ZTI27H4taM-Ojb8H1hMDDVzQGpcWZe0JYhJLl40th2muSgEVPnmqNHIii-J6eTJJ8zEKkQ9qdRyL28SN3fFSE6IztJlcbKG3HYAJaVM",
+      "link": "http://localhost:5173/#seed=11&genome=AQMPAIAG63HTDCSmfybo9eb0_63iaYqYxun7SoEW5_YIcXDl4OhFyX2BO1EhkIZkaZTRaosBFEWK5_sKz2igYgQT-x1N618egEBdxHV4SRWQZUYhv_kAYmAvzJIq8QVf3gIlCeVWnmK4cXkNTEpmgMoFH1i0ZkpyTui4lXItvoA21ZRNDZUuZHcgFWYFDlNiNK-O6w6ZShx_dUslnlL1BDQ7IVI2yikAcUzyJKnAaWH2VkoFUOtsgz0wNOouQa0BzkcCVjaJVkeKnROK9E3VDvNw7XrgTNYYSvdxYNIK-zQHoM1P9vBht5D-BUzvQkK7x7KKfNAUTr4AvjRKlKzYhFVvaj_ZjShws7VRnqMzZDdKqIEFmjFR6fbRj7Lpgx0xjjVC0GjheRl4LYgoGlUE_jCRXvLNO2Pi4g0Zz-ymL0-7M-p5daR0GdgBTR-0ZTI27H4taM-Ojb8H1hMDDVzQGpcWZe0JYhJLl40th2muSgEVPnmqNHIii-J6eTJJ8zEKkQ9qdRyL28SN3fFSE6IztJlcbKG3HYAJaVM"
+    },
+    {
+      "label": "swarm",
+      "print": "9d0cc0",
+      "sow": "noise",
+      "worst": {
+        "mean": 3.0348140610130423e-05,
+        "min": 2.435569358370033e-05,
+        "max": 3.615484530057584e-05
+      },
+      "median": 4.119191430255752e-05,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.00010012814854078487,
+            2.875443832915224e-05,
+            4.232692364145148e-05
+          ],
+          "speed": 0.034181123706452175,
+          "size": 222.38258912647242
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            6.0492533081438214e-05,
+            2.435569358370033e-05,
+            6.84462763410399e-05
+          ],
+          "speed": 0.01892702575215657,
+          "size": 120.86607059327567
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.00014047976991204888,
+            0.00010409400623484877,
+            5.914633750933422e-05
+          ],
+          "speed": 0.01176661801466189,
+          "size": 234.33885505648752
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            4.005690496366356e-05,
+            8.488881038953291e-05,
+            6.302111353755194e-05
+          ],
+          "speed": 0.04054912078253285,
+          "size": 12.796546247459593
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            3.053388294611511e-05,
+            2.663337535062145e-05,
+            3.615484530057584e-05
+          ],
+          "speed": 0.034360943618018135,
+          "size": 3.2537579871470634
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            3.4514102954505776e-05,
+            3.004763266085491e-05,
+            3.8899779212077174e-05
+          ],
+          "speed": 0.04623869559432978,
+          "size": 3.127006702608877
+        }
+      ],
+      "code": "AQMPAIAFfm5EfnFkhDGuSjvZThCPYJaC4oLvd3lNajsK7GMz0ZnKnJWdFVTWQGVo1UCJ4kIlJEV5jPQKHmPd7t5xMeZ_J-hjVIq7bqsX9gYscqaP_3EEUGGjQXBKU_qmeMmPfq1dsI0sZX2KL8YCINsIelxG-LVM0K56YJ5-uIgYw7wYhFpNbNBiM_wGA1cxCNj4EpqR31EAT_G2N_mbR7A9S8uY6ZQKr0DVoH5KD9kTB_qU43NynYyLBMWrWYyCYCIJTTdySbfRPlFrXU6QpRH5L7AVj4vsfG05ifgAijKdk_YV6hfWgNe2atGOdyoy5RLrHKhdU0sBFiRT9E01gQ5G6zy4R3cws2jYpoHoS4taCXQCrRu_PgYXsOKxPtNOTxUzX7ITbVM1G1CMf74Aphir4W1FUPFE8bp5tyaBQxTrHNn4DBkwQe8F0RENsVibzcBy43MA-FFJeFIlylkoahIdlZIA5QyvU_xz5r2R_L1S96MCiLmHSc7oGTZLvJQFqwrxB8JLHKK40PodU5hdpvNtc5PZKiYS4gU",
+      "link": "http://localhost:5173/#seed=11&genome=AQMPAIAFfm5EfnFkhDGuSjvZThCPYJaC4oLvd3lNajsK7GMz0ZnKnJWdFVTWQGVo1UCJ4kIlJEV5jPQKHmPd7t5xMeZ_J-hjVIq7bqsX9gYscqaP_3EEUGGjQXBKU_qmeMmPfq1dsI0sZX2KL8YCINsIelxG-LVM0K56YJ5-uIgYw7wYhFpNbNBiM_wGA1cxCNj4EpqR31EAT_G2N_mbR7A9S8uY6ZQKr0DVoH5KD9kTB_qU43NynYyLBMWrWYyCYCIJTTdySbfRPlFrXU6QpRH5L7AVj4vsfG05ifgAijKdk_YV6hfWgNe2atGOdyoy5RLrHKhdU0sBFiRT9E01gQ5G6zy4R3cws2jYpoHoS4taCXQCrRu_PgYXsOKxPtNOTxUzX7ITbVM1G1CMf74Aphir4W1FUPFE8bp5tyaBQxTrHNn4DBkwQe8F0RENsVibzcBy43MA-FFJeFIlylkoahIdlZIA5QyvU_xz5r2R_L1S96MCiLmHSc7oGTZLvJQFqwrxB8JLHKK40PodU5hdpvNtc5PZKiYS4gU"
+    },
+    {
+      "label": "amoebas",
+      "print": "a19b79",
+      "sow": "noise",
+      "worst": {
+        "mean": 1.1338341482658093e-05,
+        "min": 8.09122283966581e-06,
+        "max": 1.7671357213430477e-05
+      },
+      "median": 4.6590777607312294e-05,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0002587022393788163,
+            2.2033587877339982e-05,
+            1.031507793820983e-05
+          ],
+          "speed": 0.009372337157385339,
+          "size": 372.46103810876366
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            5.732938647189072e-05,
+            8.059660034258119e-05,
+            0.0001242375596983256
+          ],
+          "speed": 0.029128050084389737,
+          "size": 113.68703531001198
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            5.107461677632232e-05,
+            5.1721268527197767e-05,
+            3.6715372477168436e-05
+          ],
+          "speed": 0.013171608570627073,
+          "size": 458.7085495418033
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            4.148835144240041e-05,
+            1.7671357213430477e-05,
+            4.210693843830226e-05
+          ],
+          "speed": 0.012078974019071327,
+          "size": 594.1512869411612
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            8.09122283966581e-06,
+            3.0212994092300462e-05,
+            8.252444394877986e-06
+          ],
+          "speed": 0.009761654025814947,
+          "size": 270.993194632137
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            8.267972824174895e-05,
+            8.268567416363626e-05,
+            8.268560601396762e-05
+          ],
+          "speed": 0.017066328665365806,
+          "size": 259.17655910915795
+        }
+      ],
+      "code": "AQMPAIAEt2D25t1PV7tKSGSgxgw-61AdlB5ZaX4zRvwFS1oxHP8M6VaFyd16aNw8ZmwfJQKqU0VWl14C5lSMdU98hkXBa2B9mL6OtOlT7ZyjQ2mBFbgFtFCJdMXlOmm5MU5GgWuJuEiGtZcocloTc1sAN0zLdh4sBkL80GccCEqSC0ZLKkqIGzIyHGIAY0uaPNg5gzNVXbHlvG9arLi-JQQpGUwV6TABskr3vAulRPrHbLzLhBRjVJF_n4O1XmhsG6oGQkkFFGIa-1B1H8kwZ4erxkIHn4UTQZAfT5YAoD15J3KNSjjpjxvIAqdHxlwafqZ1PXkBng4KYTPtjtU9XeTGbYT-EYYWXlOquBUeS8sGDJoKITLaS0EkL9BYLQh9PySI9DJeQo3QcxIwv7UK_yGbfICQ4cPjfhN3pzdMAtB0DENIUilC1eUF3xO4AKBufg30y62eZwlZHiWHf0ECbE0fNWwJ2A-039Y-FStQvxOqwW1X3C0Ved4VDdETN-gIqwolbWCUQIm6oDUoED9UrTkFjWQZSHcgqhY",
+      "link": "http://localhost:5173/#seed=11&genome=AQMPAIAEt2D25t1PV7tKSGSgxgw-61AdlB5ZaX4zRvwFS1oxHP8M6VaFyd16aNw8ZmwfJQKqU0VWl14C5lSMdU98hkXBa2B9mL6OtOlT7ZyjQ2mBFbgFtFCJdMXlOmm5MU5GgWuJuEiGtZcocloTc1sAN0zLdh4sBkL80GccCEqSC0ZLKkqIGzIyHGIAY0uaPNg5gzNVXbHlvG9arLi-JQQpGUwV6TABskr3vAulRPrHbLzLhBRjVJF_n4O1XmhsG6oGQkkFFGIa-1B1H8kwZ4erxkIHn4UTQZAfT5YAoD15J3KNSjjpjxvIAqdHxlwafqZ1PXkBng4KYTPtjtU9XeTGbYT-EYYWXlOquBUeS8sGDJoKITLaS0EkL9BYLQh9PySI9DJeQo3QcxIwv7UK_yGbfICQ4cPjfhN3pzdMAtB0DENIUilC1eUF3xO4AKBufg30y62eZwlZHiWHf0ECbE0fNWwJ2A-039Y-FStQvxOqwW1X3C0Ved4VDdETN-gIqwolbWCUQIm6oDUoED9UrTkFjWQZSHcgqhY"
+    },
+    {
+      "label": "crystals",
+      "print": "4d6dc4",
+      "sow": "noise",
+      "worst": {
+        "mean": 3.505753505347033e-05,
+        "min": 2.789790255336864e-05,
+        "max": 4.187350737677325e-05
+      },
+      "median": 9.802208746295695e-05,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            2.789790255336864e-05,
+            0.0004457333659451998,
+            0.0006322386203927779
+          ],
+          "speed": 0.033133101515511666,
+          "size": 50.04374929337998
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0008776445355467024,
+            0.0008927836031072258,
+            0.0008981504447719563
+          ],
+          "speed": 0.032735251726362345,
+          "size": 451.8554263231231
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.00046356072831299494,
+            0.0004441770556946164,
+            0.000405777129662054
+          ],
+          "speed": 0.022872579670391077,
+          "size": 328.00681261512324
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            5.9614966597820605e-05,
+            4.187350737677325e-05,
+            3.54011952302691e-05
+          ],
+          "speed": 0.03396286417450934,
+          "size": 17.73423361521377
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            3.660011906771216e-05,
+            7.756850779352842e-05,
+            9.026200029590569e-05
+          ],
+          "speed": 0.02886233585462994,
+          "size": 471.963905262384
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.0001057821746300082,
+            5.210974327577839e-05,
+            6.310846110392168e-05
+          ],
+          "speed": 0.0413417957292722,
+          "size": 30.42306349686902
+        }
+      ],
+      "code": "AQMPAIAGCXJCZpEQwRzIopp2_F5L3Doq1B_MeUZ2faIKWGke9kJtL_bcNzuPz0k9v7QTkWrLVCNcZ6UCeGBBrvRYfHn0hznwrzxNZR857d5NblkSmDsEcFTogJh1K73Xk_yKaVFOlTUkWEF5WxlaPIgAE1HTOhL_TzmlIx4tAu_NCm4dYoIiTgpS4r8IhU9-3NImyEpCs6cbLm_zizgE28Y4MzpRpecFW0412pMyTZwKBlq-ZQAw-2PZJkraRHwtDLoKZkelj3rmreYEWxYPRpbpdnh81SLDYbo_v-IJIEL8RmMBfctmwxMiNa1EJdvXiZXWVnoEEFMKpiV286v0mfN8T5T4oYTD76azHx3PFAg9BSoFHRq6Ng0164Ttsz40OCgqBx2hC_kOE4-Tnd0FCRkTU3zuyiczkQwdTYoVkrs0Le6YEFcWNeQBrwxjWO-zZRHxyr1wOjFAMbRSZo0uUcprPmYAiQtwgn44jb8vOgrLSJatA5hKp_K7QqiIfzEAqwplgea4Jd3GZPdI0l-zvgXd-jSHVEmET5Y",
+      "link": "http://localhost:5173/#seed=11&genome=AQMPAIAGCXJCZpEQwRzIopp2_F5L3Doq1B_MeUZ2faIKWGke9kJtL_bcNzuPz0k9v7QTkWrLVCNcZ6UCeGBBrvRYfHn0hznwrzxNZR857d5NblkSmDsEcFTogJh1K73Xk_yKaVFOlTUkWEF5WxlaPIgAE1HTOhL_TzmlIx4tAu_NCm4dYoIiTgpS4r8IhU9-3NImyEpCs6cbLm_zizgE28Y4MzpRpecFW0412pMyTZwKBlq-ZQAw-2PZJkraRHwtDLoKZkelj3rmreYEWxYPRpbpdnh81SLDYbo_v-IJIEL8RmMBfctmwxMiNa1EJdvXiZXWVnoEEFMKpiV286v0mfN8T5T4oYTD76azHx3PFAg9BSoFHRq6Ng0164Ttsz40OCgqBx2hC_kOE4-Tnd0FCRkTU3zuyiczkQwdTYoVkrs0Le6YEFcWNeQBrwxjWO-zZRHxyr1wOjFAMbRSZo0uUcprPmYAiQtwgn44jb8vOgrLSJatA5hKp_K7QqiIfzEAqwplgea4Jd3GZPdI0l-zvgXd-jSHVEmET5Y"
+    },
+    {
+      "label": "necklaces",
+      "print": "144618",
+      "sow": "noise",
+      "worst": {
+        "mean": 7.523135752074833e-05,
+        "min": 6.143205197115317e-05,
+        "max": 8.57161918655468e-05
+      },
+      "median": 0.0005642991058786798,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.00112345205320721,
+            7.854582872554503e-05,
+            0.000426136166148162
+          ],
+          "speed": 0.03721542490030461,
+          "size": 319.42576973067844
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            6.143205197115317e-05,
+            0.0003827122145135286,
+            0.00040868247396053624
+          ],
+          "speed": 0.02051932585284316,
+          "size": 157.1889169495834
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0011671845182139083,
+            0.0005464760302690992,
+            8.57161918655468e-05
+          ],
+          "speed": 0.036533753998442664,
+          "size": 340.0169615304999
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.0003309086124916057,
+            0.0005821221814882605,
+            0.0004516579325390351
+          ],
+          "speed": 0.040552445137275794,
+          "size": 157.51158274814088
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.0021444366258088878,
+            0.0021323726022599073,
+            0.002177700066741658
+          ],
+          "speed": 0.06104706702469017,
+          "size": 105.96013896537136
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.0013610659771143515,
+            0.0016880945275535271,
+            0.0017501851621173098
+          ],
+          "speed": 0.05807182505558123,
+          "size": 90.58307560945264
+        }
+      ],
+      "code": "AQMPAIAAiXEeHjBPd6HPnrgBIt4GfeqnuA8fIhpB2CEFGnBNSk3BZ09CAXieMp5zHKA4I9DrQ8YJMIgFgm3ja8ckbxNlUKbxPfLwPz-G4pgiDtWVQm4KgmzUxmZE6-4QusD2q0Ib76NvD7FiFmRIUlIGi2StzESID_JLxJFGCn8P5b0vqli1XN48J78KW2DKRy2gaoCH29hyD17vyMla5L1rcjFAQQwCVF_ykwuFUX642XZBjQwpRxpNxAG5L2kgnLsAQVLiopAhOgv9fRPs8tvqqZxpbm-xJIR5BLoEn09ZRubxAVWbcwzWUBRUELwudeptI7RQvnoJgUo4qmrL3eAl-lcSJCYEUjC6aHTcM040EnsFhCyPHErMyuL88IkdFKWilx5x4JaqREMKoSIKxR8YSMg0Vxf0yLhdcHWM3RtJmN-0Ob0pMLwAjBdhZlG12FNklouhvrNgrAYcJQMDVPBPXCQInxCFRjTooKStLIDUeaVVa7SL4UctH-xBUU4BqwqvRy_PBQRDztxvTzzDV-FFpLniHVJDpuU",
+      "link": "http://localhost:5173/#seed=11&genome=AQMPAIAAiXEeHjBPd6HPnrgBIt4GfeqnuA8fIhpB2CEFGnBNSk3BZ09CAXieMp5zHKA4I9DrQ8YJMIgFgm3ja8ckbxNlUKbxPfLwPz-G4pgiDtWVQm4KgmzUxmZE6-4QusD2q0Ib76NvD7FiFmRIUlIGi2StzESID_JLxJFGCn8P5b0vqli1XN48J78KW2DKRy2gaoCH29hyD17vyMla5L1rcjFAQQwCVF_ykwuFUX642XZBjQwpRxpNxAG5L2kgnLsAQVLiopAhOgv9fRPs8tvqqZxpbm-xJIR5BLoEn09ZRubxAVWbcwzWUBRUELwudeptI7RQvnoJgUo4qmrL3eAl-lcSJCYEUjC6aHTcM040EnsFhCyPHErMyuL88IkdFKWilx5x4JaqREMKoSIKxR8YSMg0Vxf0yLhdcHWM3RtJmN-0Ob0pMLwAjBdhZlG12FNklouhvrNgrAYcJQMDVPBPXCQInxCFRjTooKStLIDUeaVVa7SL4UctH-xBUU4BqwqvRy_PBQRDztxvTzzDV-FFpLniHVJDpuU"
+    },
+    {
+      "label": "pollen",
+      "print": "ccfffc",
+      "sow": "noise",
+      "worst": {
+        "mean": 0.0002700047198338719,
+        "min": 0.00010672172637357298,
+        "max": 0.0004487536542883672
+      },
+      "median": 0.0005464090118976292,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.000480477677105292,
+            0.0004487536542883672,
+            0.0006668016450734141
+          ],
+          "speed": 0.08868668417153462,
+          "size": 8.79978798230489
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0005015764715448316,
+            0.0005410176262069066,
+            0.00010672172637357298
+          ],
+          "speed": 0.06637047415158943,
+          "size": 63.578145139095966
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0007986439180988406,
+            0.0005522382644074156,
+            0.0005712027518931131
+          ],
+          "speed": 0.08459340963602253,
+          "size": 8.777778642785316
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.0004925854502142572,
+            0.000551800397588352,
+            0.0006968480075186384
+          ],
+          "speed": 0.08126329289784709,
+          "size": 9.186503556417316
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.0007791342766420445,
+            0.0004575504331988949,
+            0.0002494401096034038
+          ],
+          "speed": 0.08312521321972723,
+          "size": 8.624047754533615
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.0002545387788396755,
+            0.0008220351945328907,
+            0.0009154247385766526
+          ],
+          "speed": 0.0829838842878798,
+          "size": 9.25341374344296
+        }
+      ],
+      "code": "AQQYAIAKY3OX3KM-MmAV9q3PLotQ9iSCtHl0Rdd8YfAGMGy_Xx6AeUvCaDE4D7g6VQmdfyqUcsxz2zwKUmXZJ4-Sv_G6FFRzSBfDtw95NOTBO0J-D88DJ2XGlHb-eCm3ajvTOIQk8ZQ_gCpEPR14t9wFtlbCH18fplbmIPuhtGkTZGygeWxDQ1iSNLMFmFDB54CmFT_JLNFY9DoeLwYwfXt2cnx510gP3kRlAeDioId8NiCnH95nI_ORXiFyGjAOpTMOqEDbo10QAEHyWpQl1qB47Nz95fcyWPcmGQQAPECoXhQPF2eYpU7JUJWk2lugxIOJU2NCYy4LST1WGAQLo0PpD5EQL-9i811CI72AbFFIW4cPVzhT6MZky59pjH2CPJLnJAywjPa6VNtrpPUEaDXLMJs26nK6GbNoBkrnzEbwqmWNW2MRnQMFSjTSbNx_hXMfB49CdmTStQx3dHSrZhJYw3oPMzN5xXcDfK9SkkhA4FHHMZkEdmtTHH6SE7EMyzDXHAV3WM_XEzKnvgauXQWoGPEXbJNLyEgCYic9BonMaW47ZoXEdgAQdI7FVCybTSQcr94ALCZV8mIir90BU-81cnfgBui9LiUmErkNYTsHiiAaxVzHk6akwFF-PZTXzE1435nqZ3Mm-jQJHx3QViO4NfMXR4rdeB6l4yftVe38TIglR7ENBBnkGH7k1RdjYzWT7k2HyKkQfiL1YDlBpCEAzxMs8rELWdG0efB8LCZiwdSU7ROlK8IKM9gK1xEatXLYvR6JCjXJ8cmautAWA7rIcn1fy7AIvxAVv7kqDqvpb2FtaauQafv00JtXQVJJR30BcQvAYdIb2FT4w4XFsu52FrQ6M9K7P0gyeHs",
+      "link": "http://localhost:5173/#seed=11&genome=AQQYAIAKY3OX3KM-MmAV9q3PLotQ9iSCtHl0Rdd8YfAGMGy_Xx6AeUvCaDE4D7g6VQmdfyqUcsxz2zwKUmXZJ4-Sv_G6FFRzSBfDtw95NOTBO0J-D88DJ2XGlHb-eCm3ajvTOIQk8ZQ_gCpEPR14t9wFtlbCH18fplbmIPuhtGkTZGygeWxDQ1iSNLMFmFDB54CmFT_JLNFY9DoeLwYwfXt2cnx510gP3kRlAeDioId8NiCnH95nI_ORXiFyGjAOpTMOqEDbo10QAEHyWpQl1qB47Nz95fcyWPcmGQQAPECoXhQPF2eYpU7JUJWk2lugxIOJU2NCYy4LST1WGAQLo0PpD5EQL-9i811CI72AbFFIW4cPVzhT6MZky59pjH2CPJLnJAywjPa6VNtrpPUEaDXLMJs26nK6GbNoBkrnzEbwqmWNW2MRnQMFSjTSbNx_hXMfB49CdmTStQx3dHSrZhJYw3oPMzN5xXcDfK9SkkhA4FHHMZkEdmtTHH6SE7EMyzDXHAV3WM_XEzKnvgauXQWoGPEXbJNLyEgCYic9BonMaW47ZoXEdgAQdI7FVCybTSQcr94ALCZV8mIir90BU-81cnfgBui9LiUmErkNYTsHiiAaxVzHk6akwFF-PZTXzE1435nqZ3Mm-jQJHx3QViO4NfMXR4rdeB6l4yftVe38TIglR7ENBBnkGH7k1RdjYzWT7k2HyKkQfiL1YDlBpCEAzxMs8rELWdG0efB8LCZiwdSU7ROlK8IKM9gK1xEatXLYvR6JCjXJ8cmautAWA7rIcn1fy7AIvxAVv7kqDqvpb2FtaauQafv00JtXQVJJR30BcQvAYdIb2FT4w4XFsu52FrQ6M9K7P0gyeHs"
+    },
+    {
+      "label": "caravans",
+      "print": "a571d2",
+      "sow": "noise",
+      "worst": {
+        "mean": 9.948604638219882e-05,
+        "min": 4.449482616738301e-05,
+        "max": 0.00018987537972708319
+      },
+      "median": 0.0010907792135283986,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0014944889862934722,
+            0.001329651386047918,
+            0.0008616671146272964
+          ],
+          "speed": 0.09741068338066056,
+          "size": 31.20279726463001
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.00018987537972708319,
+            4.449482616738301e-05,
+            8.159534832791375e-05
+          ],
+          "speed": 0.01947944733807087,
+          "size": 215.11527976853017
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0003055348206868648,
+            6.391926794322823e-05,
+            6.408793325213026e-05
+          ],
+          "speed": 0.015597392898817017,
+          "size": 240.26759818720623
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.0026582111231788458,
+            0.0014448342223722657,
+            0.0016485941913753823
+          ],
+          "speed": 0.10501552744006504,
+          "size": 29.836160409216788
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.0008720071814892532,
+            0.0004838610557066829,
+            0.0018060299313800128
+          ],
+          "speed": 0.050188865437298745,
+          "size": 80.69365578458519
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.0018644546442413445,
+            0.0015733353982525554,
+            0.0013095512455675439
+          ],
+          "speed": 0.08991742675268871,
+          "size": 30.681839172196277
+        }
+      ],
+      "code": "AQQYAIAFX2qa-JdBiT2GAlsWWb5G0uG4Emc7MQkjoHkPHmde-gKeueHocmWHRkw0ZQAmZkm-WR5KC50MzGGX_Q_esabECSqselDtvvqcRayJP8J31W0Apl_65TKmy5P7LlJVxV--T86is2qSOWiOC5YKn13oPy9hmijPjqRlSQ2Zjs7oQlqkPMFw1FcGxFzqzNiqycP6m6UqmHP5LA5vPWYyJ3h8EKEF-Vl9UGrdLed5ywykDiCveIIPeRk6YKc8nskPgVdGaHb2TUocnCVtFxv8VJSR7DYbPhgLgjEPxUlrzhKVfqRC1Td47NUGaQ4PbzG1KLVkqBQEMUZ9H8vWgFXwg-XnMsqCkllwoYhQV28VCo0HYEV6PUgcfeOAnriUwtvAeRhl000NF3qF36QD5T2c85qRzBy-wQvdXyxc8OUlfZshTkqBuJIIrjlOIksF5U0eA6sTNWnjMY-CsFrIN_QMQB8AWzZwcrRI718KemDkSdqGWINxxMKOIrw0_J0NFTKBaukA3R4VDKCE2RtXzQaPZYCNZQ0YnakAICzSGIjqyTPpjdHS7AwafVQ754lzQrYPEKwFciXpNr6oNdMCCZAGdB7rNTWaobxALAuV4zgK9iPPgtnYXDigl0xyBXW-oBvpIwTWYf8-a74JAyCVEFb8r4yIrSFwFb_Bm1BuVUiLGj6PwMcCTh43lSa6OqWPs1NLErb2xKYyvptvc5lrVsMOJB7fSTqEcCkq_pebDnugba41R1b7EPkOO3gKQBx5stDV05CN71N2YwzyrhMBl6oDEMFstqYLnhF-gjxiWYz-s-ewAIlNQnXIViCDUaWMLmYBEQuN0TGzb2v21A2adMHTzYVEylg2Svl2EOI",
+      "link": "http://localhost:5173/#seed=11&genome=AQQYAIAFX2qa-JdBiT2GAlsWWb5G0uG4Emc7MQkjoHkPHmde-gKeueHocmWHRkw0ZQAmZkm-WR5KC50MzGGX_Q_esabECSqselDtvvqcRayJP8J31W0Apl_65TKmy5P7LlJVxV--T86is2qSOWiOC5YKn13oPy9hmijPjqRlSQ2Zjs7oQlqkPMFw1FcGxFzqzNiqycP6m6UqmHP5LA5vPWYyJ3h8EKEF-Vl9UGrdLed5ywykDiCveIIPeRk6YKc8nskPgVdGaHb2TUocnCVtFxv8VJSR7DYbPhgLgjEPxUlrzhKVfqRC1Td47NUGaQ4PbzG1KLVkqBQEMUZ9H8vWgFXwg-XnMsqCkllwoYhQV28VCo0HYEV6PUgcfeOAnriUwtvAeRhl000NF3qF36QD5T2c85qRzBy-wQvdXyxc8OUlfZshTkqBuJIIrjlOIksF5U0eA6sTNWnjMY-CsFrIN_QMQB8AWzZwcrRI718KemDkSdqGWINxxMKOIrw0_J0NFTKBaukA3R4VDKCE2RtXzQaPZYCNZQ0YnakAICzSGIjqyTPpjdHS7AwafVQ754lzQrYPEKwFciXpNr6oNdMCCZAGdB7rNTWaobxALAuV4zgK9iPPgtnYXDigl0xyBXW-oBvpIwTWYf8-a74JAyCVEFb8r4yIrSFwFb_Bm1BuVUiLGj6PwMcCTh43lSa6OqWPs1NLErb2xKYyvptvc5lrVsMOJB7fSTqEcCkq_pebDnugba41R1b7EPkOO3gKQBx5stDV05CN71N2YwzyrhMBl6oDEMFstqYLnhF-gjxiWYz-s-ewAIlNQnXIViCDUaWMLmYBEQuN0TGzb2v21A2adMHTzYVEylg2Svl2EOI"
+    },
+    {
+      "label": "strangers",
+      "print": "05cb10",
+      "sow": "noise",
+      "worst": {
+        "mean": 1.3004822591974894e-05,
+        "min": 5.803739390475075e-06,
+        "max": 2.6116930819352587e-05
+      },
+      "median": 6.489162054828435e-05,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.00039624599243790495,
+            0.00014281350976088697,
+            6.712436806990121e-05
+          ],
+          "speed": 0.049494465388221796,
+          "size": 19.75382233910905
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0002584764885189488,
+            5.566897658204332e-05,
+            6.265887302666749e-05
+          ],
+          "speed": 0.05101880067242781,
+          "size": 26.35381401298393
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.00013046571145745043,
+            0.0001238094211107681,
+            3.798735781978811e-05
+          ],
+          "speed": 0.04237700506416437,
+          "size": 20.00000355773502
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            7.093797566097022e-06,
+            2.6116930819352587e-05,
+            5.803739390475075e-06
+          ],
+          "speed": 0.003862251899553578,
+          "size": 940.5057369619034
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            7.26660644970869e-05,
+            6.720993336863366e-05,
+            1.7291103091643425e-05
+          ],
+          "speed": 0.022367935603593996,
+          "size": 100.91489276160672
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            8.254482231255694e-05,
+            2.6779661011388243e-05,
+            3.875665358922389e-05
+          ],
+          "speed": 0.008476985312179566,
+          "size": 262.9578289249079
+        }
+      ],
+      "code": "AQIIAIAF7lJjiNlAClzQ3vHCd81JAyuUVjodYAgc3HQAG0cWhTkthXzgkeyw4mzrib5TpQ8CL05CirMFnkS2wQnWAhjHHrubhFP6t6HM61aEchxcpCwAiDnJgJ3upoYQyG6pC74CfeErExW5Ml8UgvQAQjIhnaREpCevIjCjnUPcU433UQbmIoZvbFABmzDWSrNBFXzTFZY1oXd4nqRkeHzJIukMZgMFCSk4BehiujIEUnmUDJvDWOLHL68AJfUUfvkEtSEsqkLIh6GMGJ1vhqn11uuXVdVMLa5GSg8",
+      "link": "http://localhost:5173/#seed=11&genome=AQIIAIAF7lJjiNlAClzQ3vHCd81JAyuUVjodYAgc3HQAG0cWhTkthXzgkeyw4mzrib5TpQ8CL05CirMFnkS2wQnWAhjHHrubhFP6t6HM61aEchxcpCwAiDnJgJ3upoYQyG6pC74CfeErExW5Ml8UgvQAQjIhnaREpCevIjCjnUPcU433UQbmIoZvbFABmzDWSrNBFXzTFZY1oXd4nqRkeHzJIukMZgMFCSk4BehiujIEUnmUDJvDWOLHL68AJfUUfvkEtSEsqkLIh6GMGJ1vhqn11uuXVdVMLa5GSg8"
+    },
+    {
+      "label": "tandems",
+      "print": "291e5b",
+      "sow": "noise",
+      "worst": {
+        "mean": 0.0003082626808802152,
+        "min": 0.00016543963526940254,
+        "max": 0.00039226755376489284
+      },
+      "median": 0.00137577013981735,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0017002546512320336,
+            0.0017979860686789869,
+            0.0018108536907976004
+          ],
+          "speed": 0.06220692732890428,
+          "size": 895.6404476442199
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0008750143229452464,
+            0.0011586216287977047,
+            0.0008862198921881799
+          ],
+          "speed": 0.03676382957318115,
+          "size": 411.4864995718881
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.001619928301817731,
+            0.0016718241099587152,
+            0.0015929186508369954
+          ],
+          "speed": 0.07731324863309728,
+          "size": 231.28394402398007
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.00039226755376489284,
+            0.00039128434854458647,
+            0.00039274835786843855
+          ],
+          "speed": 0.02271364309038185,
+          "size": 218.06756939151424
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.0026580841684362474,
+            0.0025721208168365604,
+            0.002614012704806644
+          ],
+          "speed": 0.08504072272888184,
+          "size": 514.1058652351537
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.0004024986923219467,
+            0.00036708085360635025,
+            0.00016543963526940254
+          ],
+          "speed": 0.02568341071554386,
+          "size": 94.50410330415976
+        }
+      ],
+      "code": "AQQYAIAC1mxBu1M1YadWibB_YJ0AAAqBT_pSOZlLq2gI3pSu2H2hrcq86-AS7jHOWKokGtBaMVt3lGAHJmKlFSVjyyLDicBEozHJDPA6vTOSPPMx1eUM53JMjQAA__9alqoqhhWIYk0GWLKiIgAAs84K14IN-BKm1UgqrNgcYsXwHifUAABqQbg5ELgKIWsKYwmZdzZZ5gQluEUZCmk0dcQTc6EkgmIAqqROMdV5WwNBf1BX8TO3uVJLToKqrs5tH4gNUWFFv6WQ6LA3KzYCRxs24MyT__97YLV_yAYGa1GxU4tC__9liLXVYIS7vQAAPwzXQI6C9h8AxETINQghrfO9m6E0rG2MrT2PqcUAAMxinIwAbyF__v8avPSEOqaMW8cgdZObAAD-W7B8uVgLN1DR2OZaYQbRs0IA3DT__6bVXkoAAHMsp0QEDk5DRTaSYx2JPqKOnFEQvryVz-0KXrxFaDkPfE1TipmA2c7cvOyocTcheN92bA0RMQAAujQPvTrSm9rlP8LOwgvMcdr__5DYzntBSCpWqR4FAAAHTFKhDM8s0b1W1lQo1B94lHNLGMlt__8DxBj__0Uzszz__xZP___Mp2Wz14PTSSdphggF8jX__4ZqryVK2KfLgtv6kx5EuhN9a7Kv__8BxSWelfIzYshHbv__cc0LlthjlWCzcb6ARzYKxQnJfNwDcDAqds0NP51LcyqA-JDcBbSUsZsO6yUmU7eJJIB4cVhnDp7k4ShcR9DhRkYxn2sPtToHbSzOgmOJzG-odTkI9BxhF1v-hU0CPM4JqhMLygFnRGkAAGY5XaVNJ_6pIAk9AGkCBHIFgwauzQqfwpKbKAntlpKddCLE-RS9asWHs9c",
+      "link": "http://localhost:5173/#seed=11&genome=AQQYAIAC1mxBu1M1YadWibB_YJ0AAAqBT_pSOZlLq2gI3pSu2H2hrcq86-AS7jHOWKokGtBaMVt3lGAHJmKlFSVjyyLDicBEozHJDPA6vTOSPPMx1eUM53JMjQAA__9alqoqhhWIYk0GWLKiIgAAs84K14IN-BKm1UgqrNgcYsXwHifUAABqQbg5ELgKIWsKYwmZdzZZ5gQluEUZCmk0dcQTc6EkgmIAqqROMdV5WwNBf1BX8TO3uVJLToKqrs5tH4gNUWFFv6WQ6LA3KzYCRxs24MyT__97YLV_yAYGa1GxU4tC__9liLXVYIS7vQAAPwzXQI6C9h8AxETINQghrfO9m6E0rG2MrT2PqcUAAMxinIwAbyF__v8avPSEOqaMW8cgdZObAAD-W7B8uVgLN1DR2OZaYQbRs0IA3DT__6bVXkoAAHMsp0QEDk5DRTaSYx2JPqKOnFEQvryVz-0KXrxFaDkPfE1TipmA2c7cvOyocTcheN92bA0RMQAAujQPvTrSm9rlP8LOwgvMcdr__5DYzntBSCpWqR4FAAAHTFKhDM8s0b1W1lQo1B94lHNLGMlt__8DxBj__0Uzszz__xZP___Mp2Wz14PTSSdphggF8jX__4ZqryVK2KfLgtv6kx5EuhN9a7Kv__8BxSWelfIzYshHbv__cc0LlthjlWCzcb6ARzYKxQnJfNwDcDAqds0NP51LcyqA-JDcBbSUsZsO6yUmU7eJJIB4cVhnDp7k4ShcR9DhRkYxn2sPtToHbSzOgmOJzG-odTkI9BxhF1v-hU0CPM4JqhMLygFnRGkAAGY5XaVNJ_6pIAk9AGkCBHIFgwauzQqfwpKbKAntlpKddCLE-RS9asWHs9c"
+    },
+    {
+      "label": "swimmer",
+      "print": "9c4059",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.15358556823405883,
+        "min": 0.15358556823405883,
+        "max": 0.15358556823405883
+      },
+      "median": 0.16196590202256284,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.16258869902252931,
+            0.16258869902252931,
+            0.16258869902252931
+          ],
+          "speed": 0.42166248843236315,
+          "size": 697.3432393888148
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.16149769769348224,
+            0.16149769769348224,
+            0.16149769769348224
+          ],
+          "speed": 0.42037561931472656,
+          "size": 698.2459463724276
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.16243410635164346,
+            0.16243410635164346,
+            0.16243410635164346
+          ],
+          "speed": 0.42130686567962217,
+          "size": 697.7042370307736
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.15358556823405883,
+            0.15358556823405883,
+            0.15358556823405883
+          ],
+          "speed": 0.40993237245715836,
+          "size": 696.9832763671875
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.1579311889213386,
+            0.1579311889213386,
+            0.1579311889213386
+          ],
+          "speed": 0.41537413304142295,
+          "size": 698.484491115663
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.16496669741155218,
+            0.16496669741155218,
+            0.16496669741155218
+          ],
+          "speed": 0.4245025676932977,
+          "size": 697.4794311523438
+        }
+      ],
+      "code": "QAEBmhkASAUDAICPQm8SACAAgP__q6o3MwEBACUCBQcKCgoHBQAtChkoMzo_PTUtIxkRBwAoAhYzVHCEjpOMgnBeTDooFAIAJiFJcpm_2OXo4NG8o4x1Wz8eBwAkI2CZxu3________84saqjnBMJgoAIhRjvP______________-di8nndMIwcAIVHB___________________gv5tyRBwCAB9Z0______________________gupFgMAwAHn___________P_____8________2Kp3RBwCAByM_________-3Tydbg4uXt-f_____5yZFWJgcAG3f_________5beJcHqZssHR6Pz_____6KpoMAwAGkT8_____-W1pYxgMyM1W4Sjutby_______GfD0RABkjoPT____WKwAHIVmCo8To_P_____gk0kWABgRYLfy____OAAJHFR_qtv8______KjVBkAF1F8te3___-OAAsZT4TJ-f_____5qlkcABYCmdP5__-tAA4mYLX3______eqWRwAF4L0__8tAA8WVq3y_____-ibURkAFiGO_P__ABArcsH0_____9GEQhEAFVSy7___cAAQVK3o_P____-1azAHABSH4v___8xtCgAPd9v_______KTUR4AFcT8__eTaFQtAA-J8v______zHA1DwAUY9P__4wcDCY4DwAOk_z______5ZJHAIAEQqMztv3__9_AAICFgcADULG______-oWSEHABJU________7RwADzq68v______nlkeABSC_________7cAD_________-OPxYAEx5g____qBSM____BwANWf_______6oeABOZ________fAAC3f_gAA7_______-yEQARCjV6__________8AAgprQgAJHjVWk_____z3_HUAE3______9AABT____4cACDM1AANE________3YQCABPW______8AA9P__4QAB0LRlgUAAnX______-WMABRj_P_____GCgAD7eoACK___1sAAv__paj33YkAEoy_lrz__wACv7UtAApJAAJy_________3djtT8AE6_OzOr_IQACIe-TAAn__1YAAQr_________PQAWoNjl-f8WAAIF_6MACJb__9YAAv_______6MAF6Olqv__NQIAAQoFAAmv____SV7__5mg_9YAGHC6utj_9zoMAAgPAAP3________VD2qABgejOXl____bQoAB0-JAAPg________ABtJtf_____JRwAIZsSJAALd______9PABkoRGi3_P__0WsWAAgZjJOTxPz_____oAAZT3pydaDg_9OWRw8ACVGy8v____-ykx4KABg6iYd6kZaloIxZIQcFFrz_FgADUdv_____kXBPKAIAGU9yTy1HY3eJf1kzKEe__2sCAAKZ_____4JJFgAgI0xmibW8pXxZRHeZmbf5_____6VUACIPVIev7_z_1mgoJvT_________uiEAI2vb-fn8_--gUZ7_________pToAIxGe8v___Pn8__________kjACYHdeL___fTv87v______wHACgjkeDtzpNyeqPb9_z8awArOnJ3Y0kwM3VHBwAvFDg9JgA0ETgjACk",
+      "link": "http://localhost:5173/#seed=11&genome=QAEBmhkASAUDAICPQm8SACAAgP__q6o3MwEBACUCBQcKCgoHBQAtChkoMzo_PTUtIxkRBwAoAhYzVHCEjpOMgnBeTDooFAIAJiFJcpm_2OXo4NG8o4x1Wz8eBwAkI2CZxu3________84saqjnBMJgoAIhRjvP______________-di8nndMIwcAIVHB___________________gv5tyRBwCAB9Z0______________________gupFgMAwAHn___________P_____8________2Kp3RBwCAByM_________-3Tydbg4uXt-f_____5yZFWJgcAG3f_________5beJcHqZssHR6Pz_____6KpoMAwAGkT8_____-W1pYxgMyM1W4Sjutby_______GfD0RABkjoPT____WKwAHIVmCo8To_P_____gk0kWABgRYLfy____OAAJHFR_qtv8______KjVBkAF1F8te3___-OAAsZT4TJ-f_____5qlkcABYCmdP5__-tAA4mYLX3______eqWRwAF4L0__8tAA8WVq3y_____-ibURkAFiGO_P__ABArcsH0_____9GEQhEAFVSy7___cAAQVK3o_P____-1azAHABSH4v___8xtCgAPd9v_______KTUR4AFcT8__eTaFQtAA-J8v______zHA1DwAUY9P__4wcDCY4DwAOk_z______5ZJHAIAEQqMztv3__9_AAICFgcADULG______-oWSEHABJU________7RwADzq68v______nlkeABSC_________7cAD_________-OPxYAEx5g____qBSM____BwANWf_______6oeABOZ________fAAC3f_gAA7_______-yEQARCjV6__________8AAgprQgAJHjVWk_____z3_HUAE3______9AABT____4cACDM1AANE________3YQCABPW______8AA9P__4QAB0LRlgUAAnX______-WMABRj_P_____GCgAD7eoACK___1sAAv__paj33YkAEoy_lrz__wACv7UtAApJAAJy_________3djtT8AE6_OzOr_IQACIe-TAAn__1YAAQr_________PQAWoNjl-f8WAAIF_6MACJb__9YAAv_______6MAF6Olqv__NQIAAQoFAAmv____SV7__5mg_9YAGHC6utj_9zoMAAgPAAP3________VD2qABgejOXl____bQoAB0-JAAPg________ABtJtf_____JRwAIZsSJAALd______9PABkoRGi3_P__0WsWAAgZjJOTxPz_____oAAZT3pydaDg_9OWRw8ACVGy8v____-ykx4KABg6iYd6kZaloIxZIQcFFrz_FgADUdv_____kXBPKAIAGU9yTy1HY3eJf1kzKEe__2sCAAKZ_____4JJFgAgI0xmibW8pXxZRHeZmbf5_____6VUACIPVIev7_z_1mgoJvT_________uiEAI2vb-fn8_--gUZ7_________pToAIxGe8v___Pn8__________kjACYHdeL___fTv87v______wHACgjkeDtzpNyeqPb9_z8awArOnJ3Y0kwM3VHBwAvFDg9JgA0ETgjACk"
+    },
+    {
+      "label": "colony",
+      "print": "5e67a8",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.0002644569442549813,
+        "min": 0.0002644569442549813,
+        "max": 0.0002644569442549813
+      },
+      "median": 0.0016784145425437582,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0002644569442549813,
+            0.0002644569442549813,
+            0.0002644569442549813
+          ],
+          "speed": 0.023123782667648838,
+          "size": 212.75495270759828
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0016487891105493127,
+            0.0016487891105493127,
+            0.0016487891105493127
+          ],
+          "speed": 0.10183455941072722,
+          "size": 209.62657997824928
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.002041374484021517,
+            0.002041374484021517,
+            0.002041374484021517
+          ],
+          "speed": 0.09712604735727427,
+          "size": 208.74960613250732
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.0034948884748800804,
+            0.0034948884748800804,
+            0.0034948884748800804
+          ],
+          "speed": 0.10840133705033267,
+          "size": 219.6309297349718
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.0005773426755181792,
+            0.0005773426755181792,
+            0.0005773426755181792
+          ],
+          "speed": 0.04228143922178728,
+          "size": 206.57069542294457
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.0017080399745382038,
+            0.0017080399745382038,
+            0.0017080399745382038
+          ],
+          "speed": 0.09480551239759023,
+          "size": 210.51171983991352
+        }
+      ],
+      "code": "QAMBmhkAPAUDAIAlJo4GACD__1UVVZUFAgCA7DHAGwAgAED__wUBAIDVWDAsACD__yAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo",
+      "link": "http://localhost:5173/#seed=11&genome=QAMBmhkAPAUDAIAlJo4GACD__1UVVZUFAgCA7DHAGwAgAED__wUBAIDVWDAsACD__yAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    },
+    {
+      "label": "chain",
+      "print": "ac55b2",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.15565819920941276,
+        "min": 0.15565819920941276,
+        "max": 0.15565819920941276
+      },
+      "median": 0.1588148610318723,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.15970989134700622,
+            0.15970989134700622,
+            0.15970989134700622
+          ],
+          "speed": 0.4390308682556386,
+          "size": 1464.4827285394433
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.1590312605641476,
+            0.1590312605641476,
+            0.1590312605641476
+          ],
+          "speed": 0.43644267433980904,
+          "size": 1473.70458984375
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.15660113958181535,
+            0.15660113958181535,
+            0.15660113958181535
+          ],
+          "speed": 0.43830192148844177,
+          "size": 1497.1601086128048
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.15859846149959705,
+            0.15859846149959705,
+            0.15859846149959705
+          ],
+          "speed": 0.43216227325486356,
+          "size": 1444.5673619712272
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.16399619769057117,
+            0.16399619769057117,
+            0.16399619769057117
+          ],
+          "speed": 0.4329986703046127,
+          "size": 1399.8649664157774
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.15565819920941276,
+            0.15565819920941276,
+            0.15565819920941276
+          ],
+          "speed": 0.430600840484328,
+          "size": 1468.1733904582698
+        }
+      ],
+      "code": "QAEBmhkANAUBAIDNTKgVACD__zlBAQEACgEANAMQHyksKSEVCAAvDy9LXmVkXVRGNB0HACwNPGqJlpWMgHRpXEgrDQArKXWvycq7qpuPhXpsUzANACkOk_v____s0L-0rKGPdlMpBwAnC7D_________8-rh0rqac0ccAQAml-3_______j6_____-O9kWQ2DwAlWaHs_____9zX5vn_____3bCCVSkHACMVT5_v__-mYZmoxuf9____-86heE4jBQAiBkih8v-NAAJRfKXM7v7____XrZB0TiMFACJEo_PRKAACGFSFrs_n8vTTpImCgXNPIgQAIUGh73QiAAMvZIyot7mfYUFAU3KHd0gaAwAgO5e8YCwBAAILQWZ5fHImAAMmX5WaaTEPAQAfL4JUUUMUAAMUMjoxAAUJYbfAgD8bDAMAHh4mAAExSjsZAwAKBIf25YpGKyEXCQAgASpERzMYAwAII93_-5VeUU9ELRQCACAbOUtHLAgAB4j___--qaifhmZCIAkAIAQjO0QuCAAFRP_________ctJZ4VDEYCQIAHw4vQS8PAQACYf_________tp42Ok4dqSzMhEgUAHgoxRkE1Mrz_________mTYbKU58nZ6IbFQ-Jg8BAB0SOFFg___9-_7___8bAAQMUZnDwaaJblEyEwEAHRY41NLOzt_7__8ABzSX5_neu5t7VjAPAB6EhICEnM_-_wAIM679___mxKF4TSQHABwxMSwxTonW_zMACFPK_v___-vInGo8FgIAHz2Q5G0eAAcMftj_______bGjlktDQAfR6BZYB4AByiW8P_______-y2fkwkCQAeVxxNWi0BAAZH1f_________ryqR0RR8HABwKAAEHNVFEGwEABBTc_______y2qyhqq6ZbkIeBwAeETZKRTEhHCNV_______4vXA0Jjhei6SVbEEgCgAeCStEU1xliP_______3EoAAQTT4yqmG1FJhACAB4UKjdKzs7a8f__XwAHGWSovJ9zTjAWAwAfGHl7i6rW_JkKAAhDoNrSp31ZOBYBAB0hJik8XIjAa1QKAAgzpPz_26yDXDMNACAMPHIIRlIPAAg6wf___9aqflAgAgAgJgACOlEbAAhj7f____jMnms0CQAjLU4uAgAGLbH8_____-68hEgTACMYQkMeAgAEAnLm________15tcIAAkJ0NDLhcKAwFf4v_________irHExBQAkJD5LTktKqv_______fn35seqg0gQACUPJTZKu_______4cO4moeHjohgJAEAJ2_S6v3__8l_cEk0Nkdlf3M-CwAmJoumyfL_4UMpAgADGENyflggAQAlR2OFsur_TAAHMnGLbTcMACQEIkRvpbqKBwAHOIykgEodAwAkBS9HO05VBQAHaM3JjlUsDgAoOVIKAAYi1v_ckV07HgUAJylRHAAGtf__0JJvVDUSACcPRDkKAAR4____zauaglooAgAnJUQxEQMBOv_____46dy9i0gLACgxRTQdEbn_________4rJwGgAoF0RFKU-6_v______-dC7kTAAKAhDSCAlUYizz-Pxy5-TpqRIACgERUAPAAETQWqKoo5eSFmMrFsAKAhHNwcAAiNHZHhZKB0_hLNkACgKRDQHAAISNFBmTyIhTpe7XgAoCD47EgACCC1MZmZKV4jBvUUAJigYAAEyQy0PARc9apzCs77Z46IYACYfBwABHTtCOluP0P_______9JeACcRAAIHJTmP6f_________ogwcAKxJD3-fr6-zv9Pjljx4ALAY5vMPEw8bO28aKLAAuNpuio6VcbH9uMAAvQXN-hQACDSsbADAeKioACw",
+      "link": "http://localhost:5173/#seed=11&genome=QAEBmhkANAUBAIDNTKgVACD__zlBAQEACgEANAMQHyksKSEVCAAvDy9LXmVkXVRGNB0HACwNPGqJlpWMgHRpXEgrDQArKXWvycq7qpuPhXpsUzANACkOk_v____s0L-0rKGPdlMpBwAnC7D_________8-rh0rqac0ccAQAml-3_______j6_____-O9kWQ2DwAlWaHs_____9zX5vn_____3bCCVSkHACMVT5_v__-mYZmoxuf9____-86heE4jBQAiBkih8v-NAAJRfKXM7v7____XrZB0TiMFACJEo_PRKAACGFSFrs_n8vTTpImCgXNPIgQAIUGh73QiAAMvZIyot7mfYUFAU3KHd0gaAwAgO5e8YCwBAAILQWZ5fHImAAMmX5WaaTEPAQAfL4JUUUMUAAMUMjoxAAUJYbfAgD8bDAMAHh4mAAExSjsZAwAKBIf25YpGKyEXCQAgASpERzMYAwAII93_-5VeUU9ELRQCACAbOUtHLAgAB4j___--qaifhmZCIAkAIAQjO0QuCAAFRP_________ctJZ4VDEYCQIAHw4vQS8PAQACYf_________tp42Ok4dqSzMhEgUAHgoxRkE1Mrz_________mTYbKU58nZ6IbFQ-Jg8BAB0SOFFg___9-_7___8bAAQMUZnDwaaJblEyEwEAHRY41NLOzt_7__8ABzSX5_neu5t7VjAPAB6EhICEnM_-_wAIM679___mxKF4TSQHABwxMSwxTonW_zMACFPK_v___-vInGo8FgIAHz2Q5G0eAAcMftj_______bGjlktDQAfR6BZYB4AByiW8P_______-y2fkwkCQAeVxxNWi0BAAZH1f_________ryqR0RR8HABwKAAEHNVFEGwEABBTc_______y2qyhqq6ZbkIeBwAeETZKRTEhHCNV_______4vXA0Jjhei6SVbEEgCgAeCStEU1xliP_______3EoAAQTT4yqmG1FJhACAB4UKjdKzs7a8f__XwAHGWSovJ9zTjAWAwAfGHl7i6rW_JkKAAhDoNrSp31ZOBYBAB0hJik8XIjAa1QKAAgzpPz_26yDXDMNACAMPHIIRlIPAAg6wf___9aqflAgAgAgJgACOlEbAAhj7f____jMnms0CQAjLU4uAgAGLbH8_____-68hEgTACMYQkMeAgAEAnLm________15tcIAAkJ0NDLhcKAwFf4v_________irHExBQAkJD5LTktKqv_______fn35seqg0gQACUPJTZKu_______4cO4moeHjohgJAEAJ2_S6v3__8l_cEk0Nkdlf3M-CwAmJoumyfL_4UMpAgADGENyflggAQAlR2OFsur_TAAHMnGLbTcMACQEIkRvpbqKBwAHOIykgEodAwAkBS9HO05VBQAHaM3JjlUsDgAoOVIKAAYi1v_ckV07HgUAJylRHAAGtf__0JJvVDUSACcPRDkKAAR4____zauaglooAgAnJUQxEQMBOv_____46dy9i0gLACgxRTQdEbn_________4rJwGgAoF0RFKU-6_v______-dC7kTAAKAhDSCAlUYizz-Pxy5-TpqRIACgERUAPAAETQWqKoo5eSFmMrFsAKAhHNwcAAiNHZHhZKB0_hLNkACgKRDQHAAISNFBmTyIhTpe7XgAoCD47EgACCC1MZmZKV4jBvUUAJigYAAEyQy0PARc9apzCs77Z46IYACYfBwABHTtCOluP0P_______9JeACcRAAIHJTmP6f_________ogwcAKxJD3-fr6-zv9Pjljx4ALAY5vMPEw8bO28aKLAAuNpuio6VcbH9uMAAvQXN-hQACDSsbADAeKioACw"
+    },
+    {
+      "label": "tandems-1#11",
+      "print": "117998",
+      "sow": "noise",
+      "worst": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median": 0.0008101059186335689,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0004917898827439035,
+            0.0014371166787803596,
+            0.002114697350834409
+          ],
+          "speed": 0.054446283373932286,
+          "size": 477.3357091489383
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0011284219545232344,
+            0.0004097693142462667,
+            0.0004105053606544556
+          ],
+          "speed": 0.04782981956268637,
+          "size": 111.1125254350008
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0020558556683105502,
+            0.003302547135554394,
+            0.0036518057877275097
+          ],
+          "speed": 0.10412195355492275,
+          "size": 124.01859604729547
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed": 0.0,
+          "size": 0.0
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.006094976575812736,
+            0.0016377629476032093,
+            0.004533022995502859
+          ],
+          "speed": 0.09450913669643234,
+          "size": 144.48175536694566
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            2.1024495084807457e-05,
+            2.655451941401309e-06,
+            2.6912382694233395e-05
+          ],
+          "speed": 0.006315893307436399,
+          "size": 725.1550942840753
+        }
+      ],
+      "code": "AQQYAIAChXj7xro0nrjXeT1njqwyHOhfRN46PZEqw44IhZNp3TmcDNLe0pwoWUDUTrkLG8B_MOZ0TVQH7VOTEuJhNCVltDtlLzkSDNBEgiRdOhxAYfIM34kNjnQf__8psMUIeTb1cXYyKLsbJM0ZdbQKBZpA-66Z9lN1oncoc8ESFhPIaRhpOkxQMrgKH2tCdc-nWjPd80cL7zZOCkwyK7WzdMxEMoAAjrdtOexnlw1ij5pW3yODooBNPI_swBBwWZkNL2_R1SCU7bryMOAMIkif2tSIguA2cOZvag0GfmWJQeQ0OOegkh_qhYhC034gUwm1Qs-SMjwAFlGSHjklXuhTsM8gGmAiyJqc-8W3ARJqgZoAfD9X-iQUWfv4PQ6WQtLkd3bKZS8NdieJDVELL2WI7ShaHg_Mu3sGyTYH11O7EDsTEnUb_D4EWkFyVV2NUhPxTv2W6zrIwVae7uDkXJNImS4PH0CHdl2GftJgsRicHyWja2pAHR5SGaYn_jYPZS94oyT4JL0mx0nBvePI--zrEHKFRtlguAsFLRNhZZufqNNKv9h6KVeIuRV_KGGYMOhG_PIDpwsX4NQv_D271Q5JIuyVnoWjHIGKV7tgDSgFMzP49ISFcBR7x8HxH9KHps1JjzE6Y6W3FPoBTxxQmThQIeRTRo7kLdcRpLtZc2oTZeqB7CUKIQtcdisdVz9-haUb5qY8aQ2cgqPRGTOaM7IOMCL4SRSxAniJfR9V7ZjA1vw5mdnjIhYXLX4PJzofXNzHEFXtqbavsULR6WBHD0N7rck6DMcJeA7Fx45R6loWDFtCb4Y-KDOjAAAAAMgniXAF0hsEz3WrUqj-IFjoCYN3birH-Al8VYWPCNE",
+      "link": "http://localhost:5173/#seed=11&genome=AQQYAIAChXj7xro0nrjXeT1njqwyHOhfRN46PZEqw44IhZNp3TmcDNLe0pwoWUDUTrkLG8B_MOZ0TVQH7VOTEuJhNCVltDtlLzkSDNBEgiRdOhxAYfIM34kNjnQf__8psMUIeTb1cXYyKLsbJM0ZdbQKBZpA-66Z9lN1oncoc8ESFhPIaRhpOkxQMrgKH2tCdc-nWjPd80cL7zZOCkwyK7WzdMxEMoAAjrdtOexnlw1ij5pW3yODooBNPI_swBBwWZkNL2_R1SCU7bryMOAMIkif2tSIguA2cOZvag0GfmWJQeQ0OOegkh_qhYhC034gUwm1Qs-SMjwAFlGSHjklXuhTsM8gGmAiyJqc-8W3ARJqgZoAfD9X-iQUWfv4PQ6WQtLkd3bKZS8NdieJDVELL2WI7ShaHg_Mu3sGyTYH11O7EDsTEnUb_D4EWkFyVV2NUhPxTv2W6zrIwVae7uDkXJNImS4PH0CHdl2GftJgsRicHyWja2pAHR5SGaYn_jYPZS94oyT4JL0mx0nBvePI--zrEHKFRtlguAsFLRNhZZufqNNKv9h6KVeIuRV_KGGYMOhG_PIDpwsX4NQv_D271Q5JIuyVnoWjHIGKV7tgDSgFMzP49ISFcBR7x8HxH9KHps1JjzE6Y6W3FPoBTxxQmThQIeRTRo7kLdcRpLtZc2oTZeqB7CUKIQtcdisdVz9-haUb5qY8aQ2cgqPRGTOaM7IOMCL4SRSxAniJfR9V7ZjA1vw5mdnjIhYXLX4PJzofXNzHEFXtqbavsULR6WBHD0N7rck6DMcJeA7Fx45R6loWDFtCb4Y-KDOjAAAAAMgniXAF0hsEz3WrUqj-IFjoCYN3birH-Al8VYWPCNE"
+    },
+    {
+      "label": "tandems-1#9",
+      "print": "2df4bc",
+      "sow": "noise",
+      "worst": {
+        "mean": 3.742491791389575e-05,
+        "min": 2.9567049367775472e-05,
+        "max": 5.191126401286335e-05
+      },
+      "median": 0.0015271030833633602,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            6.274659180503218e-05,
+            5.191126401286335e-05,
+            3.079644036104842e-05
+          ],
+          "speed": 0.009673962230770937,
+          "size": 1326.4444001877534
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0013942909195102278,
+            0.004377841914608008,
+            0.00331561444601588
+          ],
+          "speed": 0.0983857790828893,
+          "size": 136.12407678674768
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0017498850104314086,
+            0.0011966988502472393,
+            0.0016203915700558496
+          ],
+          "speed": 0.09542301251769698,
+          "size": 36.81677941946415
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            2.9567049367775472e-05,
+            0.000671597958170512,
+            0.0029079331323424444
+          ],
+          "speed": 0.06254727465144552,
+          "size": 135.51448562270852
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.005032865740083442,
+            0.0032034188988558743,
+            0.001967087586832392
+          ],
+          "speed": 0.12234477406333118,
+          "size": 103.38041003606877
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.0016053728859830685,
+            0.0006520918076421689,
+            0.0014488332807436517
+          ],
+          "speed": 0.06084501088679379,
+          "size": 117.27711576508312
+        }
+      ],
+      "code": "AQQYAIACvWs4z-1CaKcvg7l5DaB0B4lxZ9i_OQc-23kIGJrL3T2inrkP5t0zly9qTFcI5erfSatuB08HkE5dHIBfxC7TpnVmOiMAABoupxF9PcRIr-sMDoRdkDQW__9Bj4YC3BhXeCcyD73JHVAfJMYKBYuV5DKrQE-nqcIWRfDRFubNThfuQNhV19YKJHmYdRKe7CN39OwY5jLpBko_cbcdeJhEL28AYY1DNgx0yRU8cfVHGx81vX9cIYgzr35xF5QNfXGYyY2dCc0rOb0b1kZE74WEUuRlYrp0AAAGJF7lQ408xe_JkSHu4HZTrlAJWBDbSUF93kAA-V2NVPck___tpsIcfmvuvoepp8KQAhpT3KIAwjz__5Il-_YLPMWR7dG-ecGp3CakZ5hwqVELR1Wv5a5H4AsXwgAAJDeo7Q_FyzmDAbs2UCoElUbBS7aNESddP9mSDFHCyMCPC9z9WzlcTj4Pp0OdfvCCSNelu7aacj9Ugo5o6xNpKTYVfzIPpjQkoPvm3MfgugLaI-jJ-MXEY3ydTBdDmhEFbRy1XHWkat_Ux0JfklOlwL55v2XfMMBZGfgDnQB35WQ63Vci-9pNmeqGneyxCZuQQ1Nj7y8FXDJH-2R8eCKhzub2Gd1Wo15WPy4wZmm3wfkBCB7-jbpIgM-sSaTy7M5LoQdbYHhoT62NPzcKGw9Oifol3EvggtAG6abnZk6bY7UWCz-Z6JQOBSe1X2ugVWTxbOFS-pN42lBHLNezOqo-eVsPsj11aLq1j2kFqbCnEUWg-tFiqVmKqz02V-YJux6lzDZlrFtlF6E9LHR9MdKoqwUAAA4gHmoFlAe9vdOp06FLFivkt5fhcqnJhQjeWuSrq9s",
+      "link": "http://localhost:5173/#seed=11&genome=AQQYAIACvWs4z-1CaKcvg7l5DaB0B4lxZ9i_OQc-23kIGJrL3T2inrkP5t0zly9qTFcI5erfSatuB08HkE5dHIBfxC7TpnVmOiMAABoupxF9PcRIr-sMDoRdkDQW__9Bj4YC3BhXeCcyD73JHVAfJMYKBYuV5DKrQE-nqcIWRfDRFubNThfuQNhV19YKJHmYdRKe7CN39OwY5jLpBko_cbcdeJhEL28AYY1DNgx0yRU8cfVHGx81vX9cIYgzr35xF5QNfXGYyY2dCc0rOb0b1kZE74WEUuRlYrp0AAAGJF7lQ408xe_JkSHu4HZTrlAJWBDbSUF93kAA-V2NVPck___tpsIcfmvuvoepp8KQAhpT3KIAwjz__5Il-_YLPMWR7dG-ecGp3CakZ5hwqVELR1Wv5a5H4AsXwgAAJDeo7Q_FyzmDAbs2UCoElUbBS7aNESddP9mSDFHCyMCPC9z9WzlcTj4Pp0OdfvCCSNelu7aacj9Ugo5o6xNpKTYVfzIPpjQkoPvm3MfgugLaI-jJ-MXEY3ydTBdDmhEFbRy1XHWkat_Ux0JfklOlwL55v2XfMMBZGfgDnQB35WQ63Vci-9pNmeqGneyxCZuQQ1Nj7y8FXDJH-2R8eCKhzub2Gd1Wo15WPy4wZmm3wfkBCB7-jbpIgM-sSaTy7M5LoQdbYHhoT62NPzcKGw9Oifol3EvggtAG6abnZk6bY7UWCz-Z6JQOBSe1X2ugVWTxbOFS-pN42lBHLNezOqo-eVsPsj11aLq1j2kFqbCnEUWg-tFiqVmKqz02V-YJux6lzDZlrFtlF6E9LHR9MdKoqwUAAA4gHmoFlAe9vdOp06FLFivkt5fhcqnJhQjeWuSrq9s"
+    },
+    {
+      "label": "tandems-1#14",
+      "print": "460400",
+      "sow": "noise",
+      "worst": {
+        "mean": 4.6487323351929085e-05,
+        "min": 4.6451366253447946e-05,
+        "max": 4.652761743629486e-05
+      },
+      "median": 0.001369120584727023,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0027093305001129843,
+            0.0004347187112165938,
+            0.0018466936332690329
+          ],
+          "speed": 0.069640488327806,
+          "size": 381.8465685405428
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.001354170926707323,
+            0.001338342371438938,
+            0.0013840702427467227
+          ],
+          "speed": 0.05129571088476617,
+          "size": 316.1587752748147
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.003510245758660225,
+            0.004017982544877829,
+            0.0037329587705170653
+          ],
+          "speed": 0.09127509163441254,
+          "size": 275.0809883449388
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.00010983106931927962,
+            0.00017298293218354877,
+            0.00024147685223135495
+          ],
+          "speed": 0.022560591126338223,
+          "size": 174.94075705433215
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.002920664601972534,
+            0.002745618427073139,
+            0.0026126079907866817
+          ],
+          "speed": 0.06871082316659104,
+          "size": 380.16893106561764
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            4.6451366253447946e-05,
+            4.6482986366044445e-05,
+            4.652761743629486e-05
+          ],
+          "speed": 0.009542332940908194,
+          "size": 217.14626792625145
+        }
+      ],
+      "code": "AQQYAIACDmeXrY8nQ7bxbqBq3Jg5CUdfPMJzPGFAQpAIHqIY3gSaysn-5NIJl0bKR8MbWtHmNE596WEHQkU3HkFaWyBfk2B-1x93D44q8xe2O4xBcusMlntXohcTQ_vgn9EWbz_jV8Yk2riDMhcE8rgKpKJh4hO8MFS2jkMzAtoiCaLTZw97Q-dIZrkKFXUDYwGwwiHW_-cVFldTHo0zCaushjRkXXAA37YwNFZucQvCfSZN4iCxye9XVYmur2xfMHcNqXQ426WIJ7aXOwMxelWd7f-OgNy2Xb9vehEGKnRtNfA5PuEIlS7hNItz36MUnwbrQtWUDEUAu2SzTCwneN5PqC8ZUnM71QCt_bkpIaNMkJEAgTP37I0UwPAmNwuF7rtdj1i2eDTaZLCCmj8LImH647k-JQLptYQEN0Ln5u7EET-9H5ckakAEHThDZUF42CUKQfWSYzv3zAyjRNuXWutGLDMPVFoXiW13kNSupwKviTJybJdZQh_GGxoUVTAP6yqOqWTv8NPLttK6M_F_-2vj0omBH01EmgYFcyexYTqoNuDoxTpfO1lmobp3CHbbIrdYFdoD6w0L5EA-Wkp47bpn-dHmomeiN4NzTWo8pD4FzDht_CWCogl84iDW9b0NqvtO_DNGcSqwfvkBBhmFq5VXjvoAYinvVOGpsmhgm1mQV_BybCMKKhwgdcsE5029f30aNqLMWeqODqF8G-uKDrQOQEDVF0Gc8nh0YmtnZ6Gw43FAnObVOlwtr4oPdz9YVxG7YlkTrUK7_2l_-ONVlzzKoBEqIdAJpRdKwuRNcVWgE_hQEokXGeqoDAXiAPAocFYFqyJ4xcKbmZ2KBbz20o1sWS_DAhUydk6gxvA",
+      "link": "http://localhost:5173/#seed=11&genome=AQQYAIACDmeXrY8nQ7bxbqBq3Jg5CUdfPMJzPGFAQpAIHqIY3gSaysn-5NIJl0bKR8MbWtHmNE596WEHQkU3HkFaWyBfk2B-1x93D44q8xe2O4xBcusMlntXohcTQ_vgn9EWbz_jV8Yk2riDMhcE8rgKpKJh4hO8MFS2jkMzAtoiCaLTZw97Q-dIZrkKFXUDYwGwwiHW_-cVFldTHo0zCaushjRkXXAA37YwNFZucQvCfSZN4iCxye9XVYmur2xfMHcNqXQ426WIJ7aXOwMxelWd7f-OgNy2Xb9vehEGKnRtNfA5PuEIlS7hNItz36MUnwbrQtWUDEUAu2SzTCwneN5PqC8ZUnM71QCt_bkpIaNMkJEAgTP37I0UwPAmNwuF7rtdj1i2eDTaZLCCmj8LImH647k-JQLptYQEN0Ln5u7EET-9H5ckakAEHThDZUF42CUKQfWSYzv3zAyjRNuXWutGLDMPVFoXiW13kNSupwKviTJybJdZQh_GGxoUVTAP6yqOqWTv8NPLttK6M_F_-2vj0omBH01EmgYFcyexYTqoNuDoxTpfO1lmobp3CHbbIrdYFdoD6w0L5EA-Wkp47bpn-dHmomeiN4NzTWo8pD4FzDht_CWCogl84iDW9b0NqvtO_DNGcSqwfvkBBhmFq5VXjvoAYinvVOGpsmhgm1mQV_BybCMKKhwgdcsE5029f30aNqLMWeqODqF8G-uKDrQOQEDVF0Gc8nh0YmtnZ6Gw43FAnObVOlwtr4oPdz9YVxG7YlkTrUK7_2l_-ONVlzzKoBEqIdAJpRdKwuRNcVWgE_hQEokXGeqoDAXiAPAocFYFqyJ4xcKbmZ2KBbz20o1sWS_DAhUydk6gxvA"
+    },
+    {
+      "label": "tandems-1#10",
+      "print": "2f2afb",
+      "sow": "noise",
+      "worst": {
+        "mean": 0.00010449585286280065,
+        "min": 8.733149402697719e-05,
+        "max": 0.00013681023029874967
+      },
+      "median": 0.0007925119259377959,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.00024165304082244234,
+            0.0011017385889974883,
+            0.0029403583583708045
+          ],
+          "speed": 0.06959454250946422,
+          "size": 163.87275049818177
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.003485039128568634,
+            0.0012914338789713172,
+            0.0005504300303417327
+          ],
+          "speed": 0.05219150932766351,
+          "size": 174.0234289095587
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0005813199591549379,
+            0.0031864522559926327,
+            0.002497135106643776
+          ],
+          "speed": 0.09160617920663607,
+          "size": 153.76691557737857
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.00013681023029874967,
+            0.00040258738658711804,
+            0.00012240521649265192
+          ],
+          "speed": 0.019334587960513138,
+          "size": 427.8873565946307
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.002036932217592704,
+            0.000868211562697821,
+            0.0033488314954298907
+          ],
+          "speed": 0.0713901925462334,
+          "size": 201.1607093099542
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            0.000716812289177771,
+            8.733149402697719e-05,
+            8.934583426267512e-05
+          ],
+          "speed": 0.028587328696772205,
+          "size": 76.93889805449157
+        }
+      ],
+      "code": "AQQYAIACWW4D06UpraxMgjB0baoAANhnNNVlMG0xqI4IGaoz56Go3Mjmy8In3ja_XbQLmsuTLKN6bVUHq1E8EYpmVinGvaVqrjBYDsNJNxmxSWJJd-oMY3PihqIp___cmxUFFUFPYlo9-s8NFgAg-cwKjpLl7WOoxz0EimQ_Hc4IHfa8KiKVQwZQ7LIKB3h9X32rIzHw8NgjCD2SFcNG7rcQbhhOGokAFaVYRk1wSASjguRe0B2eulprM3qJrFRsQoENVHsO0ByByregGVIODU6F2A53GOU6aH6DkxoGJ2rXT2tDq9oKg0_oq4MEz1sc5wR3QqiIBzYABF0DQHcQwNwvp08h8nZ6vQ2E38QBG0BjiaoAzzfG6r8tjPyZQYuU7M0cdBrF2iv6glh9f1ILc1gd9vxLAAAKtTYSVjvv5I_RykwjEv8a_U4EdlHpP9Fy6SWzQt6idTfnzD6sNu2IVDFkZDsPMU32iDCLgt28q3GixDuLc0hD1iCeHhYckzQPKyH1m6Ht77zKzRvYtuv__73Ju4EwO5lOpRgFMxhHZjKS1dlwzU55Z024tHCIIm-0PbhlqOcDAgEu7VsfekQk7edWntU_qOi9sIBrPBZhchEFkEud7Ex7sAWD5fDoKdzXocdKPiyYW8apV_8B-h96lTlTGO5-VNjt3NPqqvtkjWdec9qIBD4KjRkXf0IKr1Rybo4W45-EbKyWBqIiDu-ILLEOKyHgQiq1u4K4dphmHokw5LlUFuPXMTwjNG0PF1LuaebRbmD1niag3kmm8hJg8jkfus8YntwJRQSD19ZWelDzB5I7bYkfLc2t3hYAAOQeoF0F3xMDr_C586PRAqH16Y3vcn3CWgV3Z9eSW9o",
+      "link": "http://localhost:5173/#seed=11&genome=AQQYAIACWW4D06UpraxMgjB0baoAANhnNNVlMG0xqI4IGaoz56Go3Mjmy8In3ja_XbQLmsuTLKN6bVUHq1E8EYpmVinGvaVqrjBYDsNJNxmxSWJJd-oMY3PihqIp___cmxUFFUFPYlo9-s8NFgAg-cwKjpLl7WOoxz0EimQ_Hc4IHfa8KiKVQwZQ7LIKB3h9X32rIzHw8NgjCD2SFcNG7rcQbhhOGokAFaVYRk1wSASjguRe0B2eulprM3qJrFRsQoENVHsO0ByByregGVIODU6F2A53GOU6aH6DkxoGJ2rXT2tDq9oKg0_oq4MEz1sc5wR3QqiIBzYABF0DQHcQwNwvp08h8nZ6vQ2E38QBG0BjiaoAzzfG6r8tjPyZQYuU7M0cdBrF2iv6glh9f1ILc1gd9vxLAAAKtTYSVjvv5I_RykwjEv8a_U4EdlHpP9Fy6SWzQt6idTfnzD6sNu2IVDFkZDsPMU32iDCLgt28q3GixDuLc0hD1iCeHhYckzQPKyH1m6Ht77zKzRvYtuv__73Ju4EwO5lOpRgFMxhHZjKS1dlwzU55Z024tHCIIm-0PbhlqOcDAgEu7VsfekQk7edWntU_qOi9sIBrPBZhchEFkEud7Ex7sAWD5fDoKdzXocdKPiyYW8apV_8B-h96lTlTGO5-VNjt3NPqqvtkjWdec9qIBD4KjRkXf0IKr1Rybo4W45-EbKyWBqIiDu-ILLEOKyHgQiq1u4K4dphmHokw5LlUFuPXMTwjNG0PF1LuaebRbmD1niag3kmm8hJg8jkfus8YntwJRQSD19ZWelDzB5I7bYkfLc2t3hYAAOQeoF0F3xMDr_C586PRAqH16Y3vcn3CWgV3Z9eSW9o"
+    },
+    {
+      "label": "tandems-1#5",
+      "print": "a90372",
+      "sow": "noise",
+      "worst": {
+        "mean": 3.9627332842794937e-05,
+        "min": 2.076754695559334e-05,
+        "max": 7.734220142326617e-05
+      },
+      "median": 0.0008266859082730197,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0005205848476013247,
+            9.513175489297291e-05,
+            0.0013707889020910153
+          ],
+          "speed": 0.033600846819320455,
+          "size": 446.34891444606257
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0034548243591496926,
+            0.003460373315493067,
+            0.0036555996520872603
+          ],
+          "speed": 0.096982874832043,
+          "size": 303.6901766325298
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.000829376074241197,
+            0.0008468699424151695,
+            0.0008239957423048424
+          ],
+          "speed": 0.04639218029158552,
+          "size": 377.04016555564993
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            2.076754695559334e-05,
+            2.07722501495253e-05,
+            8.905940469814883e-05
+          ],
+          "speed": 0.010146478223294573,
+          "size": 471.90704558664544
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.0017317511156253887,
+            0.001734641675725855,
+            0.001769538617295026
+          ],
+          "speed": 0.06979448154120625,
+          "size": 325.96231865160394
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            7.765351445269882e-05,
+            7.75429121242866e-05,
+            7.734220142326617e-05
+          ],
+          "speed": 0.009447747656370456,
+          "size": 388.39919522913493
+        }
+      ],
+      "code": "AQQYAIACIG56z_s6Vp-pdlt2P6SXD8d-HPDrFSk89nwIP51a3jeJCMgb1pMaQTT4VHsctdCcKbx2IlEHlE7lGLZZByXJmYFEgEIVAUA6BR7dQhQ5s-MM_3j5m8Iaf_yGqG8EoiNnWuQtFsR7KZ0UcccKaYsH9UaZ2kwFqS4lz9aUFtHPgBwsP9RQN8IKA3XRYwShfypH_vgZnjgkBZckmr3nbeotnm4AVaEHN0SR5RE7ejRJUCL4vlVJ55rjmDl0QKMNXXPxtI9yh635KPsR7S5D7HuHcffgdRd4AAAGK1_1SM9Ist2DgZDvzYq4sQAAgwFLVll8aCIAB2etR3QwZv7Pki898mHyuSqDnLK6CedQHJcAMyL__-IS__92S7iZ6spheSKqLhnrYgt7mlML6Wne9qBj5QZ3poAG2Deu8c3HE1DlJQ45GVAEklPaUpOX2C1rOvmCqD3kw0yfseetTXxM-TIPFk1HhZeJGsrKjkSfFjkPf5t6qiJRKzIcRjUPAzCcp1LxT73Wsoa4cNP55XLZoZOnUz9IbQgFAAAoWUKl6dC_y1BgDEnzyjyOT2XZE6t1NekDAACn7oco_Ujd4qBeDt09mLmfEYLhSQRvqAgFc0T__2lvJByl7qnW2M8otU9HbjWNX7W98-4BUyCWrjZL-OIYbZv7_dwupuxfW4GabhCBFSMKlBuwf40AdSRgjwIWe7LSYQVxOaoAAJOeG7AOki7YVbqbwI0EcbJgBqNN5ntNSdlFN1gp9GkPl0fYdNjH1FxFuxKgV04i48BsSEhBrnETFeQJziC9tnBbVVvHAuZFDJreNvKz3gYFCYEgvHEFqBN_ygmLx6NrFZvn_4gBZIrlVhHgYTaRt_c",
+      "link": "http://localhost:5173/#seed=11&genome=AQQYAIACIG56z_s6Vp-pdlt2P6SXD8d-HPDrFSk89nwIP51a3jeJCMgb1pMaQTT4VHsctdCcKbx2IlEHlE7lGLZZByXJmYFEgEIVAUA6BR7dQhQ5s-MM_3j5m8Iaf_yGqG8EoiNnWuQtFsR7KZ0UcccKaYsH9UaZ2kwFqS4lz9aUFtHPgBwsP9RQN8IKA3XRYwShfypH_vgZnjgkBZckmr3nbeotnm4AVaEHN0SR5RE7ejRJUCL4vlVJ55rjmDl0QKMNXXPxtI9yh635KPsR7S5D7HuHcffgdRd4AAAGK1_1SM9Ist2DgZDvzYq4sQAAgwFLVll8aCIAB2etR3QwZv7Pki898mHyuSqDnLK6CedQHJcAMyL__-IS__92S7iZ6spheSKqLhnrYgt7mlML6Wne9qBj5QZ3poAG2Deu8c3HE1DlJQ45GVAEklPaUpOX2C1rOvmCqD3kw0yfseetTXxM-TIPFk1HhZeJGsrKjkSfFjkPf5t6qiJRKzIcRjUPAzCcp1LxT73Wsoa4cNP55XLZoZOnUz9IbQgFAAAoWUKl6dC_y1BgDEnzyjyOT2XZE6t1NekDAACn7oco_Ujd4qBeDt09mLmfEYLhSQRvqAgFc0T__2lvJByl7qnW2M8otU9HbjWNX7W98-4BUyCWrjZL-OIYbZv7_dwupuxfW4GabhCBFSMKlBuwf40AdSRgjwIWe7LSYQVxOaoAAJOeG7AOki7YVbqbwI0EcbJgBqNN5ntNSdlFN1gp9GkPl0fYdNjH1FxFuxKgV04i48BsSEhBrnETFeQJziC9tnBbVVvHAuZFDJreNvKz3gYFCYEgvHEFqBN_ygmLx6NrFZvn_4gBZIrlVhHgYTaRt_c"
+    }
+  ]
+}

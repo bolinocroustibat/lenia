@@ -1,4 +1,4 @@
-"""uv run lenia-culture …: bench, run, resume, best."""
+"""uv run lenia-culture …: bench, run, resume, best, rescore."""
 
 import argparse
 import json
@@ -12,7 +12,9 @@ from .flow import pick_device
 from .genome import curated, print_of
 from .model import CLASSIC, FLOW, model_of
 from .objectives import OBJECTIVES
-from .search import RUNS, Config, Run, link, same_searches, search_key
+from .rescore import Entry, entry, table, write
+from .rescore import rescore as rescore_entries
+from .search import FINDS, RUNS, Config, Run, link, same_searches, search_key
 
 
 def start_code(start: str, matter: int | None, seed: int, classic: bool = False) -> str:
@@ -148,6 +150,51 @@ def best(args: argparse.Namespace) -> None:
     print(f"written to {current.write_find()}")
 
 
+def targets(names: list[str], top: int) -> list[Entry]:
+    """The genomes to score again: `curated` (every curated world sown as
+    the piece sows it), a find's name (its best genomes), a curated world id
+    or a code."""
+    flow, classic = curated(), curated("classic")
+    found: list[Entry] = []
+    for name in names:
+        path = FINDS / f"{name}.json"
+        if name == "curated":
+            found += [entry(id_, code) for id_, code in flow.items()]
+            found += [
+                entry(id_, code)
+                for id_, code in classic.items()
+                if "/" not in id_ and classic_genome.decode(code).pattern is not None
+            ]
+        elif path.exists():
+            find = json.loads(path.read_text())
+            sow = find["search"].get("sow")
+            leaders = find.get("leaders") or [{**find["best"], "generation": "best"}]
+            found += [
+                entry(f"{name}#{leader['generation']}", leader["code"], sow)
+                for leader in leaders[:top]
+            ]
+        else:
+            code = start_code(name, None, 1)
+            found.append(entry(name if name in {**flow, **classic} else print_of(code), code))
+    return found
+
+
+def rescore(args: argparse.Namespace) -> None:
+    entries = targets(args.targets, args.top)
+    objective = OBJECTIVES["glider"]()
+    worlds = len(entries) * len(args.seeds) * args.repeats
+    print(
+        f"{len(entries)} genomes × {len(args.seeds)} seeds × {args.repeats} repeats: "
+        f"{worlds} worlds"
+    )
+    results = rescore_entries(
+        entries, objective, args.seeds, args.repeats, pick_device(args.device)
+    )
+    print(table(results))
+    name = args.name or "-".join(args.targets)[:60]
+    print(f"written to {write(name, objective, args.seeds, args.repeats, results)}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="lenia-culture", description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -208,6 +255,27 @@ def main() -> None:
     )
     command.add_argument("name", help="the run's name, or its folder")
     command.set_defaults(handler=best)
+
+    command = commands.add_parser(
+        "rescore",
+        help="score genomes again on more seeds, several times, to see their noise",
+    )
+    command.add_argument(
+        "targets",
+        nargs="+",
+        help="curated (every curated world), a find's name (its best genomes), "
+        "a curated world id or a code",
+    )
+    command.add_argument("--top", type=int, default=5, help="best genomes of each find")
+    command.add_argument(
+        "--seeds",
+        type=lambda text: [int(s) for s in text.split(",")],
+        default=[11, 22, 33, 44, 55, 66],
+    )
+    command.add_argument("--repeats", type=int, default=3)
+    command.add_argument("--name", help="finds/rescores/<name>.json")
+    command.add_argument("--device")
+    command.set_defaults(handler=rescore)
 
     args = parser.parse_args()
     args.handler(args)
