@@ -1,0 +1,581 @@
+{
+  "name": "colony-division-1-colony-division",
+  "updated": "2026-12-31T18:35:55+00:00",
+  "objective": {
+    "name": "division",
+    "version": 1,
+    "size": 192,
+    "warmup": 0,
+    "steps": 3000,
+    "every": 25
+  },
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "repeats": 1,
+  "genomes": [
+    {
+      "label": "colony-division-1#167",
+      "print": "2c230a",
+      "sow": "pattern",
+      "worst": {
+        "mean": 18.681426622971063,
+        "min": 18.681426622971063,
+        "max": 18.681426622971063
+      },
+      "median": 23.685127753370494,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            27.282817264496327
+          ],
+          "traits": {
+            "bodies": 30.0,
+            "likeness": 0.8855972787396157,
+            "regrowth": 0.8603446834921229,
+            "shape": 0.808313919604347,
+            "splits": 67.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            25.500349807588286
+          ],
+          "traits": {
+            "bodies": 32.0,
+            "likeness": 0.9248743483165475,
+            "regrowth": 0.8667852774230824,
+            "shape": 0.8266529441633759,
+            "splits": 53.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            28.15685224283999
+          ],
+          "traits": {
+            "bodies": 38.0,
+            "likeness": 0.9153769139793995,
+            "regrowth": 0.8763152754858556,
+            "shape": 0.8257174680356193,
+            "splits": 61.0
+          }
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            18.681426622971063
+          ],
+          "traits": {
+            "bodies": 37.0,
+            "likeness": 0.9027373461644856,
+            "regrowth": 0.8240291384228049,
+            "shape": 0.8011012366527316,
+            "splits": 49.0
+          }
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            21.869905699152703
+          ],
+          "traits": {
+            "bodies": 37.0,
+            "likeness": 0.9145093145995236,
+            "regrowth": 0.8449882988229548,
+            "shape": 0.7986052897281625,
+            "splits": 52.0
+          }
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            19.332704028240368
+          ],
+          "traits": {
+            "bodies": 35.0,
+            "likeness": 0.9237716171236215,
+            "regrowth": 0.827073039082578,
+            "shape": 0.7809412959005683,
+            "splits": 49.0
+          }
+        }
+      ],
+      "code": "QAMB0h0APAUDCotCHWEERR2X9-ISCZEFAoh7zy6DHfMk7UEH_gUBw36pWI8zaiuj-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo",
+      "link": "http://localhost:5173/#seed=11&genome=QAMB0h0APAUDCotCHWEERR2X9-ISCZEFAoh7zy6DHfMk7UEH_gUBw36pWI8zaiuj-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    },
+    {
+      "label": "colony-division-1#191",
+      "print": "923d7e",
+      "sow": "pattern",
+      "worst": {
+        "mean": 14.522073871535971,
+        "min": 14.522073871535971,
+        "max": 14.522073871535971
+      },
+      "median": 19.246941227612787,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            18.889038020502525
+          ],
+          "traits": {
+            "bodies": 14.0,
+            "likeness": 0.9090542940134008,
+            "regrowth": 0.8468114032569749,
+            "shape": 0.8014056657819059,
+            "splits": 43.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            19.98968622735119
+          ],
+          "traits": {
+            "bodies": 29.0,
+            "likeness": 0.914614418054079,
+            "regrowth": 0.8166203552836913,
+            "shape": 0.7695727815765623,
+            "splits": 52.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            19.60484443472305
+          ],
+          "traits": {
+            "bodies": 29.0,
+            "likeness": 0.9139411640306142,
+            "regrowth": 0.858963878624759,
+            "shape": 0.7985531746290718,
+            "splits": 44.0
+          }
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            22.371903061634534
+          ],
+          "traits": {
+            "bodies": 34.0,
+            "likeness": 0.9060270850074146,
+            "regrowth": 0.8617152628243047,
+            "shape": 0.81761169416772,
+            "splits": 50.0
+          }
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            14.522073871535971
+          ],
+          "traits": {
+            "bodies": 22.0,
+            "likeness": 0.9048456559802961,
+            "regrowth": 0.8338008293107819,
+            "shape": 0.7961938556435338,
+            "splits": 37.0
+          }
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            17.031020037765497
+          ],
+          "traits": {
+            "bodies": 33.0,
+            "likeness": 0.8825616046771063,
+            "regrowth": 0.8388365497836365,
+            "shape": 0.7786276418787296,
+            "splits": 45.0
+          }
+        }
+      ],
+      "code": "QAMBex4APAUDr4o6HUUE8Rwr9xwTOpIFAiZ8uS6-HUAkoUHw_AUBA3-aWFozOSt9-iAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo",
+      "link": "http://localhost:5173/#seed=11&genome=QAMBex4APAUDr4o6HUUE8Rwr9xwTOpIFAiZ8uS6-HUAkoUHw_AUBA3-aWFozOSt9-iAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    },
+    {
+      "label": "colony-division-1#185",
+      "print": "58c670",
+      "sow": "pattern",
+      "worst": {
+        "mean": 20.271047235828096,
+        "min": 20.271047235828096,
+        "max": 20.271047235828096
+      },
+      "median": 23.50879013128195,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            22.631208520275912
+          ],
+          "traits": {
+            "bodies": 33.0,
+            "likeness": 0.9048054044052334,
+            "regrowth": 0.8656721760429396,
+            "shape": 0.8109030687451001,
+            "splits": 49.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            21.902205533321652
+          ],
+          "traits": {
+            "bodies": 32.0,
+            "likeness": 0.9044279740103843,
+            "regrowth": 0.84097622867739,
+            "shape": 0.7819835224870637,
+            "splits": 54.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            26.269607855847084
+          ],
+          "traits": {
+            "bodies": 39.0,
+            "likeness": 0.9301890668284866,
+            "regrowth": 0.8660850455662265,
+            "shape": 0.7988276689196456,
+            "splits": 58.0
+          }
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            20.271047235828096
+          ],
+          "traits": {
+            "bodies": 25.0,
+            "likeness": 0.9089203319830922,
+            "regrowth": 0.8532544616707569,
+            "shape": 0.7960727682960601,
+            "splits": 47.0
+          }
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            28.697765651713283
+          ],
+          "traits": {
+            "bodies": 34.0,
+            "likeness": 0.9166309731546474,
+            "regrowth": 0.8644541614200112,
+            "shape": 0.801684021195574,
+            "splits": 64.0
+          }
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            24.386371742287988
+          ],
+          "traits": {
+            "bodies": 31.0,
+            "likeness": 0.9049676493255393,
+            "regrowth": 0.8765455739567024,
+            "shape": 0.8264018501611716,
+            "splits": 50.0
+          }
+        }
+      ],
+      "code": "QAMBrh4APAUDcIs0HUsEMB0e93oT3ZEFAih85i7WHb4kqUGb_AUBOn-nWGUzSSu7-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo",
+      "link": "http://localhost:5173/#seed=11&genome=QAMBrh4APAUDcIs0HUsEMB0e93oT3ZEFAih85i7WHb4kqUGb_AUBOn-nWGUzSSu7-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    },
+    {
+      "label": "colony-division-1#156",
+      "print": "0f0c24",
+      "sow": "pattern",
+      "worst": {
+        "mean": 21.587458784784,
+        "min": 21.587458784784,
+        "max": 21.587458784784
+      },
+      "median": 25.177655718695934,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            26.092489677029697
+          ],
+          "traits": {
+            "bodies": 43.0,
+            "likeness": 0.9030588158551592,
+            "regrowth": 0.8593244104000314,
+            "shape": 0.7881675110575753,
+            "splits": 63.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            25.488300106583207
+          ],
+          "traits": {
+            "bodies": 27.0,
+            "likeness": 0.9308513531426829,
+            "regrowth": 0.8399785078682789,
+            "shape": 0.7794218733353173,
+            "splits": 61.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            24.867011330808662
+          ],
+          "traits": {
+            "bodies": 41.0,
+            "likeness": 0.905323961764775,
+            "regrowth": 0.8659324930542414,
+            "shape": 0.8047978724453123,
+            "splits": 57.0
+          }
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            21.848819190960985
+          ],
+          "traits": {
+            "bodies": 38.0,
+            "likeness": 0.9049815148235281,
+            "regrowth": 0.862705711388924,
+            "shape": 0.8059601895649726,
+            "splits": 49.0
+          }
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            21.587458784784
+          ],
+          "traits": {
+            "bodies": 33.0,
+            "likeness": 0.8973500207993194,
+            "regrowth": 0.8850467611223533,
+            "shape": 0.8217658175041156,
+            "splits": 47.0
+          }
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            28.641310789517178
+          ],
+          "traits": {
+            "bodies": 39.0,
+            "likeness": 0.9091017222876779,
+            "regrowth": 0.8659370663565373,
+            "shape": 0.7994266379190188,
+            "splits": 64.0
+          }
+        }
+      ],
+      "code": "QAMBoR0APAUD9YpHHUYERR2S96gSd5AFAid7vi61HeMkjkHz_AUB0H6cWEgzASsf-yAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo",
+      "link": "http://localhost:5173/#seed=11&genome=QAMBoR0APAUD9YpHHUYERR2S96gSd5AFAid7vi61HeMkjkHz_AUB0H6cWEgzASsf-yAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    },
+    {
+      "label": "colony-division-1#184",
+      "print": "1f38bf",
+      "sow": "pattern",
+      "worst": {
+        "mean": 21.393708174088292,
+        "min": 21.393708174088292,
+        "max": 21.393708174088292
+      },
+      "median": 24.050400583201,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            22.264016182737453
+          ],
+          "traits": {
+            "bodies": 41.0,
+            "likeness": 0.9244802285980157,
+            "regrowth": 0.8543683419023985,
+            "shape": 0.8052586546628002,
+            "splits": 50.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            25.004884342737352
+          ],
+          "traits": {
+            "bodies": 35.0,
+            "likeness": 0.9111579274180114,
+            "regrowth": 0.8636956001517881,
+            "shape": 0.8209060760632688,
+            "splits": 54.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            21.393708174088292
+          ],
+          "traits": {
+            "bodies": 31.0,
+            "likeness": 0.9032647971021542,
+            "regrowth": 0.8663390635474574,
+            "shape": 0.8048255157821572,
+            "splits": 49.0
+          }
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            24.3465134521763
+          ],
+          "traits": {
+            "bodies": 37.0,
+            "likeness": 0.9221454293616821,
+            "regrowth": 0.8504243401514,
+            "shape": 0.802684757512956,
+            "splits": 56.0
+          }
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            25.262391330490917
+          ],
+          "traits": {
+            "bodies": 30.0,
+            "likeness": 0.9285499320281365,
+            "regrowth": 0.8700245571427679,
+            "shape": 0.8265742145295096,
+            "splits": 51.0
+          }
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            23.7542877142257
+          ],
+          "traits": {
+            "bodies": 36.0,
+            "likeness": 0.9230438403397541,
+            "regrowth": 0.8629660260644026,
+            "shape": 0.8139084908122353,
+            "splits": 53.0
+          }
+        }
+      ],
+      "code": "QAMBgh4APAUDH4s4HUQE9hxO92oTHpEFAjJ8vS6jHb0k6EED_QUBJ3-tWFszQCu3-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo",
+      "link": "http://localhost:5173/#seed=11&genome=QAMBgh4APAUDH4s4HUQE9hxO92oTHpEFAjJ8vS6jHb0k6EED_QUBJ3-tWFszQCu3-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    },
+    {
+      "label": "colony",
+      "print": "5e67a8",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median": 0.13159100324318931,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 4.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 6.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.28018000800924925
+          ],
+          "traits": {
+            "bodies": 8.0,
+            "likeness": 0.924058091053483,
+            "regrowth": 0.6707059493153085,
+            "shape": 0.5722935283443901,
+            "splits": 2.0
+          }
+        },
+        {
+          "seed": 44,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 4.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 55,
+          "fitness": [
+            0.26318200648637863
+          ],
+          "traits": {
+            "bodies": 8.0,
+            "likeness": 0.9352732761922918,
+            "regrowth": 0.7234841661147855,
+            "shape": 0.7581594293677156,
+            "splits": 1.0
+          }
+        },
+        {
+          "seed": 66,
+          "fitness": [
+            1.489340991449915
+          ],
+          "traits": {
+            "bodies": 23.0,
+            "likeness": 0.910951602283336,
+            "regrowth": 0.7512812313015814,
+            "shape": 0.7042584864973792,
+            "splits": 6.0
+          }
+        }
+      ],
+      "code": "QAMBmhkAPAUDAIAlJo4GACD__1UVVZUFAgCA7DHAGwAgAED__wUBAIDVWDAsACD__yAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo",
+      "link": "http://localhost:5173/#seed=11&genome=QAMBmhkAPAUDAIAlJo4GACD__1UVVZUFAgCA7DHAGwAgAED__wUBAIDVWDAsACD__yAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    }
+  ]
+}

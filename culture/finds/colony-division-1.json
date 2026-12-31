@@ -1,0 +1,1676 @@
+{
+  "name": "colony-division-1",
+  "updated": "2026-12-31T18:15:19+00:00",
+  "search": {
+    "start": "QAMBmhkAPAUDAIAlJo4GACD__1UVVZUFAgCA7DHAGwAgAED__wUBAIDVWDAsACD__yAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo",
+    "objective": {
+      "name": "division",
+      "version": 1,
+      "size": 192,
+      "warmup": 0,
+      "steps": 3000,
+      "every": 25
+    },
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "population": 24,
+    "sigma": 0.01,
+    "sow": "pattern"
+  },
+  "model": "classic",
+  "matter": 1,
+  "start_print": "5e67a8",
+  "generations": 200,
+  "of": 200,
+  "restarts": 0,
+  "best": {
+    "fitness": 25.500349807588286,
+    "print": "2c230a",
+    "descriptors": {
+      "splits": 53.0,
+      "bodies": 32.0,
+      "likeness": 0.9248743483165475,
+      "regrowth": 0.8667852774230824,
+      "shape": 0.8266529441633759
+    },
+    "code": "QAMB0h0APAUDCotCHWEERR2X9-ISCZEFAoh7zy6DHfMk7UEH_gUBw36pWI8zaiuj-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo",
+    "link": "http://localhost:5173/#seed=11&genome=QAMB0h0APAUDCotCHWEERR2X9-ISCZEFAoh7zy6DHfMk7UEH_gUBw36pWI8zaiuj-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+  },
+  "leaders": [
+    {
+      "generation": 167,
+      "fitness": 25.500349807588286,
+      "print": "2c230a",
+      "code": "QAMB0h0APAUDCotCHWEERR2X9-ISCZEFAoh7zy6DHfMk7UEH_gUBw36pWI8zaiuj-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    },
+    {
+      "generation": 191,
+      "fitness": 25.286719583443954,
+      "print": "923d7e",
+      "code": "QAMBex4APAUDr4o6HUUE8Rwr9xwTOpIFAiZ8uS6-HUAkoUHw_AUBA3-aWFozOSt9-iAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    },
+    {
+      "generation": 185,
+      "fitness": 25.090041631749866,
+      "print": "58c670",
+      "code": "QAMBrh4APAUDcIs0HUsEMB0e93oT3ZEFAih85i7WHb4kqUGb_AUBOn-nWGUzSSu7-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    },
+    {
+      "generation": 156,
+      "fitness": 24.867011330808662,
+      "print": "0f0c24",
+      "code": "QAMBoR0APAUD9YpHHUYERR2S96gSd5AFAid7vi61HeMkjkHz_AUB0H6cWEgzASsf-yAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    },
+    {
+      "generation": 184,
+      "fitness": 24.594362252583664,
+      "print": "1f38bf",
+      "code": "QAMBgh4APAUDH4s4HUQE9hxO92oTHpEFAjJ8vS6jHb0k6EED_QUBJ3-tWFszQCu3-SAkAQEADAMLHAAdBTUxOksAHCtJFQgoKxMAGChPaw0AAwkSRwAVGCpWXB8ABk4dABESSEAAAQVAdzEABzAADQYLOFhuUA8yTqSCDAAGASkACxUnHj1uoXhBWWdqWCYAB0UZAAgCOTwvTnelzqdLVmBgUTMPAAYdQgoAB2RsZHGOsNHp5j4-SEk9KRIBAAYyKwAHAUORr8nf7_n9fTdIbnkYCQAHECoUAAgFou_5_v__5L7b7tWbAAkuNwAFEgAEsv__________6agACSBgBAADSEQABBF37P_______96hQAAESgADCGEoAAIWZ1YABQVQrfL_____2auWKgADSwAELEcAAh4nBAAHQ5jp____79PO01MUARoABUMAAhgDAAgBU6j0_____Pb4-ow4GgAFNAACEgAKMH_R__________aFPQAEAzgGAAELAAoygMn__________810AAQdQhUADFCk3_7_________0XwQAAIGO0UgAAxwzPb__________61AHwACDEpEIwAMZeP-_________-WaRj8IAAETSEEjAUcAChXf__________--imFnJQABHEY8IwIAAScACp3________s-7N7gII2AAEYTDcfAQAEIRsABRtx6v___fHj__-5bWZ0KwACVS4WAASn_6QABIJUlf_____fzvD_jkonOQUAAlEcBwAECxLSAAMfWhg6cvP_wpuU7eVKLRMZAQACOgcAB1cAA10SDSEuX39XZW3wxyUSBVE3BCIYAAsguEABCRJBLyw3Wb2BCQIGeFQfJgEACRMUe9NnERREajwTF0F9PwACH2ZCERgACypkikQDI36dOwYMP2UcAAItTSkKBQALAi9JOCBGf2EUCi11fSUAAjk2HgoADg0eLkFIGAMlT19pOg8lIQ0FABEBGiomKCkiJjotIBIAFgMEAAMKGRYHACo"
+    }
+  ],
+  "curve": [
+    {
+      "generation": 1,
+      "best": 2.9200655203054264,
+      "mean": 0.20127147293831435,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.6
+    },
+    {
+      "generation": 2,
+      "best": 1.8517500730870409,
+      "mean": 0.10818665531992694,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.4
+    },
+    {
+      "generation": 3,
+      "best": 0.8281202882785826,
+      "mean": 0.05116945544399551,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.7
+    },
+    {
+      "generation": 4,
+      "best": 2.8689097544292634,
+      "mean": 0.1795930945266404,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.5
+    },
+    {
+      "generation": 5,
+      "best": 0.0,
+      "mean": 0.0,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.2
+    },
+    {
+      "generation": 6,
+      "best": 0.16627657956973108,
+      "mean": 0.006928190815405462,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.8
+    },
+    {
+      "generation": 7,
+      "best": 0.5160673808372974,
+      "mean": 0.026353968263350177,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 31.8
+    },
+    {
+      "generation": 8,
+      "best": 2.156575466427734,
+      "mean": 0.139138702554211,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.3
+    },
+    {
+      "generation": 9,
+      "best": 1.2179165364287288,
+      "mean": 0.08468523762964637,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.8
+    },
+    {
+      "generation": 10,
+      "best": 2.872931484535075,
+      "mean": 0.3844409042869077,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 31.6
+    },
+    {
+      "generation": 11,
+      "best": 1.9791928755916117,
+      "mean": 0.34999112664215937,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 37.3
+    },
+    {
+      "generation": 12,
+      "best": 3.2153252581124807,
+      "mean": 0.24378490098113126,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.3
+    },
+    {
+      "generation": 13,
+      "best": 2.3693349333225036,
+      "mean": 0.36910991312876584,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.7
+    },
+    {
+      "generation": 14,
+      "best": 3.246976558851984,
+      "mean": 0.2585303992049525,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.2
+    },
+    {
+      "generation": 15,
+      "best": 4.322667223252985,
+      "mean": 0.37240453542298574,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 19.6
+    },
+    {
+      "generation": 16,
+      "best": 4.018388141457444,
+      "mean": 0.628511812187934,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.4
+    },
+    {
+      "generation": 17,
+      "best": 6.014808552106227,
+      "mean": 0.4079039102565343,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.9
+    },
+    {
+      "generation": 18,
+      "best": 3.2187172620105797,
+      "mean": 0.6963689807326178,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.9
+    },
+    {
+      "generation": 19,
+      "best": 5.933740638092557,
+      "mean": 1.065682131092719,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.7
+    },
+    {
+      "generation": 20,
+      "best": 8.555758073466626,
+      "mean": 1.2865637746209666,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.1
+    },
+    {
+      "generation": 21,
+      "best": 7.851183093423911,
+      "mean": 2.1853256720676906,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.9
+    },
+    {
+      "generation": 22,
+      "best": 7.331498532147416,
+      "mean": 0.8599469917978463,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.0
+    },
+    {
+      "generation": 23,
+      "best": 3.815955002476239,
+      "mean": 0.4058816282908346,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.9
+    },
+    {
+      "generation": 24,
+      "best": 4.0045478346768455,
+      "mean": 0.7083375054320941,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.4
+    },
+    {
+      "generation": 25,
+      "best": 3.5868020954700217,
+      "mean": 0.4679756165625823,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.6
+    },
+    {
+      "generation": 26,
+      "best": 2.917654821484009,
+      "mean": 0.5866701717921078,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 19.7
+    },
+    {
+      "generation": 27,
+      "best": 5.5685481282653235,
+      "mean": 0.7745389867702858,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.9
+    },
+    {
+      "generation": 28,
+      "best": 11.04327808231719,
+      "mean": 0.9164696587558737,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.1
+    },
+    {
+      "generation": 29,
+      "best": 7.286283366008882,
+      "mean": 1.1688865304640064,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.4
+    },
+    {
+      "generation": 30,
+      "best": 9.049548133131307,
+      "mean": 1.273640343043281,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.6
+    },
+    {
+      "generation": 31,
+      "best": 12.770904290420932,
+      "mean": 1.565220889976506,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.3
+    },
+    {
+      "generation": 32,
+      "best": 15.72149389227101,
+      "mean": 1.8234521348750299,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.9
+    },
+    {
+      "generation": 33,
+      "best": 2.9695538979170966,
+      "mean": 0.35290525525786126,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.8
+    },
+    {
+      "generation": 34,
+      "best": 10.435690249895085,
+      "mean": 1.562096570511784,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.2
+    },
+    {
+      "generation": 35,
+      "best": 11.970129934863358,
+      "mean": 2.2622087693246775,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.5
+    },
+    {
+      "generation": 36,
+      "best": 12.227391973854564,
+      "mean": 0.9504822692865934,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.3
+    },
+    {
+      "generation": 37,
+      "best": 9.871566597637027,
+      "mean": 1.2514327009545008,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.8
+    },
+    {
+      "generation": 38,
+      "best": 4.309912452725684,
+      "mean": 0.9352103181407392,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 20.9
+    },
+    {
+      "generation": 39,
+      "best": 7.257342608853427,
+      "mean": 1.760617987551691,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 20.2
+    },
+    {
+      "generation": 40,
+      "best": 9.387720085108365,
+      "mean": 1.7414094164598868,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.9
+    },
+    {
+      "generation": 41,
+      "best": 9.895140914772155,
+      "mean": 1.4587353230951845,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.0
+    },
+    {
+      "generation": 42,
+      "best": 5.924205214812952,
+      "mean": 0.8157595129471007,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.9
+    },
+    {
+      "generation": 43,
+      "best": 8.618919999760964,
+      "mean": 1.5890891009004673,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.5
+    },
+    {
+      "generation": 44,
+      "best": 12.8767765086467,
+      "mean": 1.6419804445195851,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.7
+    },
+    {
+      "generation": 45,
+      "best": 8.329211646501486,
+      "mean": 1.2458026800285367,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.3
+    },
+    {
+      "generation": 46,
+      "best": 8.747495551996401,
+      "mean": 3.1830624803184797,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.2
+    },
+    {
+      "generation": 47,
+      "best": 13.495545377596404,
+      "mean": 2.4366740492149144,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 20.3
+    },
+    {
+      "generation": 48,
+      "best": 11.878670694867214,
+      "mean": 3.569179177380135,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 20.9
+    },
+    {
+      "generation": 49,
+      "best": 13.225393849997523,
+      "mean": 3.217299704103702,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.0
+    },
+    {
+      "generation": 50,
+      "best": 15.959997892541168,
+      "mean": 3.5017861008893902,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.6
+    },
+    {
+      "generation": 51,
+      "best": 8.51305163153283,
+      "mean": 1.5079186887232827,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.6
+    },
+    {
+      "generation": 52,
+      "best": 15.29345348820871,
+      "mean": 3.1813118243645295,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.0
+    },
+    {
+      "generation": 53,
+      "best": 14.601065508636045,
+      "mean": 2.9326284802120988,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.3
+    },
+    {
+      "generation": 54,
+      "best": 11.94755063755262,
+      "mean": 3.1044366188791437,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.2
+    },
+    {
+      "generation": 55,
+      "best": 12.957024595370557,
+      "mean": 3.1916396686876767,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.7
+    },
+    {
+      "generation": 56,
+      "best": 11.958735382852904,
+      "mean": 4.273105361115133,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.3
+    },
+    {
+      "generation": 57,
+      "best": 14.675280066645126,
+      "mean": 6.166740348428703,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.1
+    },
+    {
+      "generation": 58,
+      "best": 16.482728883300894,
+      "mean": 3.9629751927361467,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.9
+    },
+    {
+      "generation": 59,
+      "best": 13.21327869238728,
+      "mean": 6.244962900974495,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.7
+    },
+    {
+      "generation": 60,
+      "best": 12.924291599276154,
+      "mean": 2.9660099964191033,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.8
+    },
+    {
+      "generation": 61,
+      "best": 13.212091577424898,
+      "mean": 6.254852261234324,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.7
+    },
+    {
+      "generation": 62,
+      "best": 15.409480730776144,
+      "mean": 4.35515648537109,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.6
+    },
+    {
+      "generation": 63,
+      "best": 14.637418704879638,
+      "mean": 3.9216592091461746,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.4
+    },
+    {
+      "generation": 64,
+      "best": 15.758060384270776,
+      "mean": 4.781495728465536,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.2
+    },
+    {
+      "generation": 65,
+      "best": 13.749276139626451,
+      "mean": 3.8550264499580535,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.1
+    },
+    {
+      "generation": 66,
+      "best": 13.129634500049223,
+      "mean": 4.873892967785964,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.1
+    },
+    {
+      "generation": 67,
+      "best": 13.301619364198952,
+      "mean": 5.429177569746087,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.2
+    },
+    {
+      "generation": 68,
+      "best": 14.551546979109798,
+      "mean": 6.858858493572335,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.4
+    },
+    {
+      "generation": 69,
+      "best": 12.100778078559504,
+      "mean": 4.899430918461905,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.9
+    },
+    {
+      "generation": 70,
+      "best": 12.73141839144473,
+      "mean": 5.762051629406574,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 20.7
+    },
+    {
+      "generation": 71,
+      "best": 12.004982656792635,
+      "mean": 6.1384926896959975,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.7
+    },
+    {
+      "generation": 72,
+      "best": 13.374452861022508,
+      "mean": 7.382993778705008,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.5
+    },
+    {
+      "generation": 73,
+      "best": 12.398973682914038,
+      "mean": 5.717011063865862,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.6
+    },
+    {
+      "generation": 74,
+      "best": 13.238751282160875,
+      "mean": 3.9883132711041136,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.5
+    },
+    {
+      "generation": 75,
+      "best": 11.962389095713094,
+      "mean": 5.143741123044591,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.3
+    },
+    {
+      "generation": 76,
+      "best": 12.801618623908897,
+      "mean": 4.709550942762235,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.0
+    },
+    {
+      "generation": 77,
+      "best": 15.918979033102334,
+      "mean": 4.291811550038585,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.8
+    },
+    {
+      "generation": 78,
+      "best": 16.47883247930274,
+      "mean": 5.483912946101242,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.6
+    },
+    {
+      "generation": 79,
+      "best": 16.077813402124754,
+      "mean": 8.130677232619599,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.2
+    },
+    {
+      "generation": 80,
+      "best": 12.877965519960522,
+      "mean": 4.984189667267652,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.0
+    },
+    {
+      "generation": 81,
+      "best": 12.14915598034766,
+      "mean": 4.8794574329402245,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.4
+    },
+    {
+      "generation": 82,
+      "best": 15.615494738325163,
+      "mean": 6.266522790114371,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 20.5
+    },
+    {
+      "generation": 83,
+      "best": 15.92411958163131,
+      "mean": 5.98366149494852,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.3
+    },
+    {
+      "generation": 84,
+      "best": 15.688085647503828,
+      "mean": 6.051903144769507,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.0
+    },
+    {
+      "generation": 85,
+      "best": 15.597836087220104,
+      "mean": 8.564691645008153,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.4
+    },
+    {
+      "generation": 86,
+      "best": 15.35969284901048,
+      "mean": 4.823826908599165,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.7
+    },
+    {
+      "generation": 87,
+      "best": 14.040772978625059,
+      "mean": 7.333020256547066,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.2
+    },
+    {
+      "generation": 88,
+      "best": 14.665283750120214,
+      "mean": 7.917913686424885,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.8
+    },
+    {
+      "generation": 89,
+      "best": 14.645935960768236,
+      "mean": 6.711100694760184,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.5
+    },
+    {
+      "generation": 90,
+      "best": 14.109044270506223,
+      "mean": 6.469022090201842,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.3
+    },
+    {
+      "generation": 91,
+      "best": 12.679228268939733,
+      "mean": 6.31027982522323,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.5
+    },
+    {
+      "generation": 92,
+      "best": 14.807248262139865,
+      "mean": 6.233692259036281,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.2
+    },
+    {
+      "generation": 93,
+      "best": 15.386827446995964,
+      "mean": 7.029716076719232,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.2
+    },
+    {
+      "generation": 94,
+      "best": 14.217866980059878,
+      "mean": 4.483908254847559,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.2
+    },
+    {
+      "generation": 95,
+      "best": 14.506511896000996,
+      "mean": 2.5528606913849603,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.9
+    },
+    {
+      "generation": 96,
+      "best": 14.068101474806157,
+      "mean": 2.36342229261556,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.3
+    },
+    {
+      "generation": 97,
+      "best": 14.241516085059335,
+      "mean": 4.552808948436511,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.9
+    },
+    {
+      "generation": 98,
+      "best": 15.550018960921749,
+      "mean": 3.6038858551242985,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.4
+    },
+    {
+      "generation": 99,
+      "best": 14.38622508017038,
+      "mean": 4.690574445171,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.7
+    },
+    {
+      "generation": 100,
+      "best": 13.648095481650172,
+      "mean": 4.728163745690449,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.6
+    },
+    {
+      "generation": 101,
+      "best": 12.71447860429228,
+      "mean": 5.193174014627608,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.6
+    },
+    {
+      "generation": 102,
+      "best": 15.12520911220754,
+      "mean": 6.914293139356476,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.4
+    },
+    {
+      "generation": 103,
+      "best": 13.89196802905235,
+      "mean": 7.642217030538718,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.2
+    },
+    {
+      "generation": 104,
+      "best": 13.798139912232628,
+      "mean": 5.152961446550727,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.1
+    },
+    {
+      "generation": 105,
+      "best": 12.206775625108929,
+      "mean": 6.5013892245249165,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.4
+    },
+    {
+      "generation": 106,
+      "best": 13.945620797510264,
+      "mean": 6.7959585619265,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.4
+    },
+    {
+      "generation": 107,
+      "best": 14.569631670959682,
+      "mean": 7.099424100125023,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.1
+    },
+    {
+      "generation": 108,
+      "best": 15.455555649385836,
+      "mean": 5.611092218418246,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.6
+    },
+    {
+      "generation": 109,
+      "best": 14.291508727155371,
+      "mean": 7.089074764455991,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.4
+    },
+    {
+      "generation": 110,
+      "best": 16.35525305901246,
+      "mean": 7.416602355796954,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.4
+    },
+    {
+      "generation": 111,
+      "best": 16.384404369118567,
+      "mean": 6.983690227598115,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.9
+    },
+    {
+      "generation": 112,
+      "best": 14.682436537799381,
+      "mean": 6.070672428144635,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.4
+    },
+    {
+      "generation": 113,
+      "best": 14.388298248033568,
+      "mean": 5.302562766613832,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.7
+    },
+    {
+      "generation": 114,
+      "best": 18.137486202801473,
+      "mean": 9.154019253685837,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.6
+    },
+    {
+      "generation": 115,
+      "best": 14.382808063571318,
+      "mean": 3.4960166198826967,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.3
+    },
+    {
+      "generation": 116,
+      "best": 15.84813603013917,
+      "mean": 5.543164676657646,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 20.9
+    },
+    {
+      "generation": 117,
+      "best": 15.521803315906585,
+      "mean": 5.8237021164746325,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.1
+    },
+    {
+      "generation": 118,
+      "best": 13.553772121649454,
+      "mean": 6.402582874312494,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.9
+    },
+    {
+      "generation": 119,
+      "best": 15.100546851677501,
+      "mean": 6.314984735966516,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.3
+    },
+    {
+      "generation": 120,
+      "best": 13.842049053709331,
+      "mean": 4.8604874218634535,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.3
+    },
+    {
+      "generation": 121,
+      "best": 14.669850029604534,
+      "mean": 5.259413342347666,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.4
+    },
+    {
+      "generation": 122,
+      "best": 16.28980218463326,
+      "mean": 8.224218130225152,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.2
+    },
+    {
+      "generation": 123,
+      "best": 15.015038923292146,
+      "mean": 7.501988220002243,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.5
+    },
+    {
+      "generation": 124,
+      "best": 17.32937210330095,
+      "mean": 8.657490626586378,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.7
+    },
+    {
+      "generation": 125,
+      "best": 16.750084701752062,
+      "mean": 8.230045516177315,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.2
+    },
+    {
+      "generation": 126,
+      "best": 15.351492714316999,
+      "mean": 5.4323072397857635,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.3
+    },
+    {
+      "generation": 127,
+      "best": 15.394007019353445,
+      "mean": 8.60476047642741,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.2
+    },
+    {
+      "generation": 128,
+      "best": 15.426151379907575,
+      "mean": 7.779599985976245,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.1
+    },
+    {
+      "generation": 129,
+      "best": 16.31963217408852,
+      "mean": 8.36964362029519,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.5
+    },
+    {
+      "generation": 130,
+      "best": 18.306267124096944,
+      "mean": 7.851495701830743,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.6
+    },
+    {
+      "generation": 131,
+      "best": 16.941249098397225,
+      "mean": 9.908150517458568,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.0
+    },
+    {
+      "generation": 132,
+      "best": 18.705116728353097,
+      "mean": 7.026617102937517,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 20.9
+    },
+    {
+      "generation": 133,
+      "best": 17.640709095572912,
+      "mean": 7.773882328747246,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.1
+    },
+    {
+      "generation": 134,
+      "best": 18.886609814786503,
+      "mean": 8.106654527649253,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.4
+    },
+    {
+      "generation": 135,
+      "best": 17.1755976664909,
+      "mean": 9.589975333654202,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.7
+    },
+    {
+      "generation": 136,
+      "best": 18.242379611965863,
+      "mean": 8.659746129124374,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.3
+    },
+    {
+      "generation": 137,
+      "best": 18.408756409552364,
+      "mean": 10.376826491213585,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.9
+    },
+    {
+      "generation": 138,
+      "best": 19.216223137462052,
+      "mean": 5.007983265725933,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.1
+    },
+    {
+      "generation": 139,
+      "best": 18.919383110507358,
+      "mean": 9.316557841948072,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.1
+    },
+    {
+      "generation": 140,
+      "best": 20.554888152213685,
+      "mean": 10.498217831895767,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.7
+    },
+    {
+      "generation": 141,
+      "best": 23.151112203598426,
+      "mean": 7.976823641127691,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.1
+    },
+    {
+      "generation": 142,
+      "best": 22.542382241923814,
+      "mean": 7.979993269569031,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.1
+    },
+    {
+      "generation": 143,
+      "best": 20.338250963074604,
+      "mean": 7.84085546093663,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.0
+    },
+    {
+      "generation": 144,
+      "best": 21.793436944207265,
+      "mean": 10.2349703409612,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.7
+    },
+    {
+      "generation": 145,
+      "best": 20.19479728186083,
+      "mean": 7.76434553170063,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.8
+    },
+    {
+      "generation": 146,
+      "best": 17.07037122574878,
+      "mean": 10.198535911877594,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.4
+    },
+    {
+      "generation": 147,
+      "best": 19.85062645281293,
+      "mean": 12.233733299305849,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.0
+    },
+    {
+      "generation": 148,
+      "best": 19.360531642696383,
+      "mean": 11.335760209744825,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.4
+    },
+    {
+      "generation": 149,
+      "best": 24.483538936716347,
+      "mean": 13.556704933981598,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.0
+    },
+    {
+      "generation": 150,
+      "best": 19.386199400316205,
+      "mean": 9.751078017086348,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 21.6
+    },
+    {
+      "generation": 151,
+      "best": 21.847379263584124,
+      "mean": 9.638331759555593,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.1
+    },
+    {
+      "generation": 152,
+      "best": 20.3463413213143,
+      "mean": 13.776320406009937,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.5
+    },
+    {
+      "generation": 153,
+      "best": 22.264557950412808,
+      "mean": 13.438948309602814,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.3
+    },
+    {
+      "generation": 154,
+      "best": 20.720002271625656,
+      "mean": 12.151332376206376,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.9
+    },
+    {
+      "generation": 155,
+      "best": 23.95196540603606,
+      "mean": 10.985256925933669,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 22.9
+    },
+    {
+      "generation": 156,
+      "best": 24.867011330808662,
+      "mean": 12.045668164364189,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.0
+    },
+    {
+      "generation": 157,
+      "best": 19.661564436138544,
+      "mean": 12.8091257800015,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.5
+    },
+    {
+      "generation": 158,
+      "best": 21.734289121269445,
+      "mean": 13.791760836323311,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.1
+    },
+    {
+      "generation": 159,
+      "best": 24.21993578618121,
+      "mean": 14.117976948793514,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.5
+    },
+    {
+      "generation": 160,
+      "best": 22.481939738359824,
+      "mean": 11.161119810207154,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.2
+    },
+    {
+      "generation": 161,
+      "best": 21.393660856439592,
+      "mean": 16.7165571414435,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.6
+    },
+    {
+      "generation": 162,
+      "best": 21.439055466100264,
+      "mean": 13.8193422784424,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 26.9
+    },
+    {
+      "generation": 163,
+      "best": 20.768668369669236,
+      "mean": 12.398997424144078,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.9
+    },
+    {
+      "generation": 164,
+      "best": 23.591892747579827,
+      "mean": 13.217355982584474,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.1
+    },
+    {
+      "generation": 165,
+      "best": 20.561973381072377,
+      "mean": 13.78897852246682,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.6
+    },
+    {
+      "generation": 166,
+      "best": 21.796232440062827,
+      "mean": 15.204582223871029,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.4
+    },
+    {
+      "generation": 167,
+      "best": 25.500349807588286,
+      "mean": 15.684961207022752,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.8
+    },
+    {
+      "generation": 168,
+      "best": 23.999301504433788,
+      "mean": 14.027782916505933,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.1
+    },
+    {
+      "generation": 169,
+      "best": 20.46907268609051,
+      "mean": 15.660939693149587,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.0
+    },
+    {
+      "generation": 170,
+      "best": 20.990259424996683,
+      "mean": 15.178275968638678,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.2
+    },
+    {
+      "generation": 171,
+      "best": 22.35253921064163,
+      "mean": 16.070855136206134,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.7
+    },
+    {
+      "generation": 172,
+      "best": 24.358117877831933,
+      "mean": 10.37802873770652,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.7
+    },
+    {
+      "generation": 173,
+      "best": 23.596853764886934,
+      "mean": 10.570773244827247,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.9
+    },
+    {
+      "generation": 174,
+      "best": 22.25222311164404,
+      "mean": 16.133967515077867,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.5
+    },
+    {
+      "generation": 175,
+      "best": 22.0535794782129,
+      "mean": 12.244445461465284,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 30.3
+    },
+    {
+      "generation": 176,
+      "best": 20.143953490766602,
+      "mean": 13.110383831694874,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.1
+    },
+    {
+      "generation": 177,
+      "best": 20.39581098297602,
+      "mean": 14.446231505217076,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.5
+    },
+    {
+      "generation": 178,
+      "best": 22.455573566163,
+      "mean": 14.830298386618173,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.1
+    },
+    {
+      "generation": 179,
+      "best": 20.595063305629854,
+      "mean": 15.91387212509685,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.3
+    },
+    {
+      "generation": 180,
+      "best": 23.057944275882697,
+      "mean": 16.06399583989578,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.4
+    },
+    {
+      "generation": 181,
+      "best": 21.6781930315877,
+      "mean": 14.441316705216465,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.8
+    },
+    {
+      "generation": 182,
+      "best": 23.739865374191456,
+      "mean": 13.478493397343984,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.2
+    },
+    {
+      "generation": 183,
+      "best": 22.70565596660752,
+      "mean": 16.060367547510268,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.6
+    },
+    {
+      "generation": 184,
+      "best": 24.594362252583664,
+      "mean": 16.16009657284768,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.2
+    },
+    {
+      "generation": 185,
+      "best": 25.090041631749866,
+      "mean": 15.04867115024782,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.7
+    },
+    {
+      "generation": 186,
+      "best": 23.483339677127383,
+      "mean": 15.204545813087178,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.6
+    },
+    {
+      "generation": 187,
+      "best": 20.16168470585204,
+      "mean": 15.74214903524197,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.9
+    },
+    {
+      "generation": 188,
+      "best": 24.054205026060142,
+      "mean": 14.190636763286188,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.5
+    },
+    {
+      "generation": 189,
+      "best": 22.315720729690597,
+      "mean": 17.0458819607976,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.8
+    },
+    {
+      "generation": 190,
+      "best": 20.941108725793445,
+      "mean": 12.447629287639055,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.1
+    },
+    {
+      "generation": 191,
+      "best": 25.286719583443954,
+      "mean": 14.9362561842936,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.7
+    },
+    {
+      "generation": 192,
+      "best": 21.505427437894948,
+      "mean": 14.678752802240034,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.1
+    },
+    {
+      "generation": 193,
+      "best": 23.33179895842034,
+      "mean": 15.904557012351859,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 23.8
+    },
+    {
+      "generation": 194,
+      "best": 21.435262856871066,
+      "mean": 15.802907162812971,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.2
+    },
+    {
+      "generation": 195,
+      "best": 23.18190803907715,
+      "mean": 15.256041104240287,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.8
+    },
+    {
+      "generation": 196,
+      "best": 21.98800809510151,
+      "mean": 13.029457340197558,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 25.0
+    },
+    {
+      "generation": 197,
+      "best": 23.814488635375486,
+      "mean": 15.148617146399983,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.6
+    },
+    {
+      "generation": 198,
+      "best": 22.329095613295173,
+      "mean": 16.03767202584537,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.1
+    },
+    {
+      "generation": 199,
+      "best": 23.120846278242784,
+      "mean": 17.00219124189372,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.9
+    },
+    {
+      "generation": 200,
+      "best": 23.533014915713586,
+      "mean": 17.196333727796176,
+      "speed": 0.0,
+      "size": 0.0,
+      "seconds": 24.9
+    }
+  ]
+}
