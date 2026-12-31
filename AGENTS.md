@@ -105,18 +105,18 @@ when a world loads, and the renderer never knows which one runs.
   the genome; 1 when absent, and for a code from a link), `copies` (sown apart), `zoom` (its rule's radius and its
   pattern, read bilinearly, are scaled by it on cells of the usual size: it
   shows bigger, as sharp as the others. Bigger cells, tried first, cost less
-  but looked coarse; Aquarium swarm and replicator held at zoom 2 either way) and `exposure` (Aquarium matter is dense in all
+  but looked coarse; the Aquarium creatures, since removed, held at zoom 2 either way) and `exposure` (Menagerie's matter is dense in all
   three channels and burns to white at 1).
 - Only one copy of Hydrogeminium natans is sown: two copies that collide flood
   the whole field within ~1500 steps. Alone it ran 30 000 steps at constant mass.
-- Aquarium swarm and replicator (three channels, 15 kernels, from main):
-  several copies never flooded in 16 000 steps. Swarm copies die in
-  collisions until a few are left.
+- Aquarium swarm and replicator (three channels, 15 kernels) were curated
+  until 2026-12-31, then dropped for Menagerie, livelier. "Aquarium" is not
+  a species: it is the word at the head of Chan's 233.json.
 - Curated classic worlds are named after their creature (Hydrogeminium natans,
   Catenopteryx increscens…, its `species` in worlds.json; the cartel shows
   their genome's print, like any other, and ends with "d’après Bert Chan";
   another classic genome gets the `unknownClassic` text); their ids
-  (`swimmer`, `school`, `lanterns`, `colony`, `chain`) stay as they were.
+  (`swimmer`, `colony`, `chain`) stay as they were.
 - Colony ("division well", found #94 in Chan's 213.json) and Chain
   (Catenopteryx increscens, animals.json) came from a survey of 47 creatures
   of his catalogs whose kernels and growth match ours. Colony divides into
@@ -129,14 +129,16 @@ when a world loads, and the renderer never knows which one runs.
   pattern (`castMember` checks it), sown beside the genome's own pattern,
   all kept as far apart as the largest. Menagerie (`menagerie`) is rule
   5N7KKM of Chan's 233.json (3 channels, 15 kernels, R = 24, dt = 1), whose
-  12 recorded creatures share it; its genome is the rule alone, its cast one
-  lithos (a still stone), two limus, two gyrans (swimmers), a tardus (round,
-  slow) and an egg, which hatches into a swimmer within 100 steps. Each
-  ran 10 000 steps alone at constant mass. Collisions thin them: a swimmer
-  that hits the stone or another swimmer often dies. In a NumPy copy of
-  Chan's step (scratch, not kept; 432 × 243, seeds 11 to 55, 10 000 steps)
-  1 to 5 bodies were left; each extra stone cost swimmers (with two, 0 or 1
-  swimmer was left), hence one.
+  12 recorded creatures share it; its genome is the rule alone, its cast
+  24 creatures at zoom 0.7: two lithos (still stones), seven limus and
+  seven gyrans (swimmers, alike on screen), four tardus (round, slow) and
+  four eggs, which hatch into swimmers within 100 steps (a crowded seed
+  places fewer: 30 tries per copy). Each species ran 10 000 steps alone at
+  constant mass, at zoom 1. Collisions thin them fast, swimmers against
+  swimmers most: 6 to 10 bodies are left after 1500 steps (~8 s), 5 after
+  10 000, mostly stones; now and then a swimmer clings to a stone and
+  circles it (Chan's lithos+gyrans). Zoom 0.6 lost more, 0.8 about as
+  many; with 7 creatures at zoom 1, 1 to 5 were left.
 - `needsReseed` (checked every 5 s) sows again, with a fresh seed, after a
   flood (matter over a quarter of the cells) or an extinction.
 - `densityScale` (the seasons' `density`) has no effect on classic worlds.
