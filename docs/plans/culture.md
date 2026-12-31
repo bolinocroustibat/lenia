@@ -1,9 +1,9 @@
 # Plan: culture, a tool that grows creatures, starting with gliders
 
-Status: part 1 built (`culture/`, untested against the piece beyond its
-genome codes and kernel weights) and corrected after a first test run (see
-"What the test run taught"); part 2, parity tests and the first campaign,
-not started; classic Lenia (below, "Classic creatures") built
+Status: part 1 built (`culture/`) and corrected after a first test run
+(see "What the test run taught"); part 2: parity tests built (2026-12-31:
+codes, kernels and the step match the piece, see AGENTS.md), timing, noise
+and the first campaign not started; classic Lenia (below, "Classic creatures") built
 (2026-12-31), no campaign yet. The piece's side is done: Flow and classic
 rules are genome codes (see below).
 
@@ -37,9 +37,9 @@ piece, so other goals (liveliness, variety, size…) can be chosen later.
   with the code and a copy button.
 - Dev hooks (`window.lenia`, [src/main.ts](../../src/main.ts)):
   `load(id | code | genome, seed?)`, `steps(n)`, `field()`, and
-  `dump(steps, seed = 11)`, which runs the loaded Flow world on its own
-  64 × 64 grid and returns `{ world, seed, steps, field0, fieldN }` (fields
-  as base64 rgba32float), for the parity fixture.
+  `dump(steps, seed = 11, size = 64)`, which runs the loaded world, Flow
+  or classic, on its own grid and returns `{ code, seed, steps, field0,
+  fieldN }` (fields as base64 rgba32float), for the parity fixtures.
 - The physics, in [src/sim/flowWgsl.ts](../../src/sim/flowWgsl.ts):
   FFT affinity with Gaussian growth, unnormalized Sobel flow,
   reintegration tracking (`FLOW_DT 0.2`, `SPREAD 0.65`,
@@ -117,18 +117,21 @@ found nothing: best speed 0.0003 to 0.005 cells a step. Looking at why:
 - The first run says nothing about CMA-ES itself (its measure was blind):
   whether `sigma` suits a start like Pollen is still to see.
 
-### 2. Parity, then the first run: not started
+### 2. Parity, then the first run: parity built
 
-- `tests/test_genome.py`: every curated code decodes to the numbers TS
-  decodes (a fixture written by `bun culture/tools/dump_genomes.ts`), and
-  encodes back to the same code; vector ↔ code round trips.
-- `tests/test_kernels.py`: kernel weights equal `buildFlowKernel`'s (same
-  fixture script).
-- `tests/test_flow.py`: mass conserved to ~1e-5 over 500 steps; from the
-  64 × 64 fixture of `lenia.dump()` (Pollen), one step matches the WebGPU
-  field to ~1e-5, and after 100 steps the total mass per channel and the
-  histogram of matter match (the fields themselves drift apart,
-  chaotically).
+- Parity, built (2026-12-31): `tests/test_genome.py` (every curated code,
+  Flow, classic and Menagerie's cast, decodes to the numbers TS decodes and
+  encodes back to itself; vector ↔ code round trips), `test_kernels.py`
+  (Flow and classic kernel weights against `buildFlowKernel` and
+  `buildClassicKernel`, the classic weights per channel against
+  `kernelWeights`) and `test_step.py` (from `lenia.dump()`'s fixtures, one
+  step to 1e-5 on CPU, MPS and compiled; after 100 steps classic fields to
+  1e-3, Flow mass per kind and histograms; Flow mass held over 500
+  steps). Fixtures from `culture/tools/dump_genomes.ts` and
+  `dump_fields.ts`; measured margins in AGENTS.md. The parity the plan
+  feared (rounding, `torch.roll` against `wrapNear`, FFT differences)
+  holds on Apple Metal: a find that fails in the piece will fail through
+  chaos, not through a different physics.
 - Time a real generation at 192² (the bench says ~2.5 min) and note it in
   AGENTS.md.
 - Score the curated worlds and the first finds several times each, to see

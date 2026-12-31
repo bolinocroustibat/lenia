@@ -477,23 +477,34 @@ async function start(): Promise<void> {
 					pendingSeed = nextSeed
 				},
 				/**
-				 * For culture/'s parity test: the loaded Flow world on its own 64 × 64
-				 * grid, sown from `dumpSeed`, then `count` steps later. Fields are
-				 * base64 rgba32float, row by row.
+				 * For culture/'s parity test: the loaded world (Flow or classic)
+				 * on its own `size` × `size` grid, sown from `dumpSeed`, then
+				 * `count` steps later. A classic world gets one copy of its
+				 * pattern at zoom 1, as a link opens it. Fields are base64
+				 * rgba32float, row by row.
 				 */
-				dump: async (count: number, dumpSeed = 11) => {
-					if (world?.rule.engine !== "flow") throw new Error("not a Flow world")
-					const kernels = world.rule.genome
-					const probe = new FlowSimulation(gpu)
-					probe.resize(64, 64)
-					probe.setWorld(kernels)
+				dump: async (count: number, dumpSeed = 11, size = 64) => {
+					if (!world) throw new Error("no world loaded")
+					const rule = world.rule
+					let probe: FlowSimulation | ClassicSimulation
+					if (rule.engine === "flow") {
+						const flowProbe = new FlowSimulation(gpu)
+						flowProbe.resize(size, size)
+						flowProbe.setWorld(rule.genome)
+						probe = flowProbe
+					} else {
+						const classicProbe = new ClassicSimulation(gpu)
+						classicProbe.resize(size, size)
+						classicProbe.setGenome(rule.genome, { copies: 1, zoom: 1 })
+						probe = classicProbe
+					}
 					probe.seed(createRng(dumpSeed))
 					const read = async () => {
 						const field = await downloadTexture(
 							gpu.device,
 							probe.fieldTexture,
-							64,
-							64,
+							size,
+							size,
 						)
 						const bytes = new Uint8Array(
 							field.buffer,
@@ -509,7 +520,7 @@ async function start(): Promise<void> {
 					const fieldN = await read()
 					probe.dispose()
 					return {
-						world: kernels,
+						code: rule.code,
 						seed: dumpSeed,
 						steps: count,
 						field0,

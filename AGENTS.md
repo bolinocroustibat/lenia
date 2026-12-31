@@ -323,7 +323,8 @@ status line, or delete the file, when one gets built.
 (plan and later steps: [docs/plans/culture.md](docs/plans/culture.md)).
 It is a uv project (Python 3.14, PyTorch, cmaes, numpy, scipy, tqdm; Ruff's
 default rules, 100-character lines): `cd culture`, then `uv sync`,
-`uv run ruff format . && uv run ruff check .`, and `uv run lenia-culture …`:
+`uv run ruff format . && uv run ruff check .`, `uv run pytest` (3 s), and
+`uv run lenia-culture …`:
 `bench [--classic]`, `run --from <world id | world id/n (its cast) | code | random --matter n
 [--classic]> [--sow pattern|noise]`, `resume
 <name>`, `best <name>` (the best code and its `#genome=` link). Runs are
@@ -337,6 +338,20 @@ scores. Commit it: it is how a run is read on another machine, started
 again (`run --from <its best code>`), and not run twice: `run` refuses a
 search finds/ already holds (`--again` overrides). Raise the objective's
 `version` whenever its score changes.
+- Parity with the piece is tested (culture/tests/), against fixtures the
+  piece writes: `bun culture/tools/dump_genomes.ts` (every curated code,
+  Menagerie's cast too, as TS decodes it, and each kernel's footprint,
+  center row and sum of squares) and `bun culture/tools/dump_fields.ts`
+  (it starts Vite and a headless Chrome for Testing from Playwright's
+  cache, or `$CHROME`, and keeps `lenia.dump()`'s fields: Pollen,
+  Necklaces, Strangers, Colony and a limus of Menagerie, 64², seed 11).
+  Run them again, and the tests, when a code, a kernel, a shader or one of
+  those worlds changes. When written (2026-12-31, Apple Metal, which gave
+  the same bytes twice): one PyTorch step matched WebGPU to 3e-6 in every
+  world, on CPU, on MPS and compiled; after 100 steps classic fields
+  still matched to 1e-4, while Flow fields had parted (Pollen by 1.3 in
+  places), their mass per kind of matter alike to 1e-5 and their
+  histograms to 0.5 % of the cells.
 - [genome.py](culture/lenia_culture/genome.py) reads and writes the genome
   code exactly as genomeCode.ts does (checked: the 14 curated codes decode
   to the same numbers and the same prints). The search vector is each
@@ -425,8 +440,10 @@ queries; the first call starts timing; render-pass timestamps are wrong
 under Metal, ignore them), `grid`, `preview(look)` (show another
 `Ambiance`, for tuning), `season(i)` (jump to a season), `cycle`, `params`,
 `gpu` and `sim` (the active engine), for scripted surveys of worlds.
-`dump(steps, seed?)` runs the loaded Flow world on its own 64 × 64 grid and returns its first and
-last fields (base64 rgba32float), for culture's parity test.
+`dump(steps, seed?, size = 64)` runs the loaded world (Flow, or classic
+with one copy of its pattern at zoom 1) on its own grid and returns its
+code and its first and last fields (base64 rgba32float), for culture's
+parity tests.
 
 ## Survey of 2 and 4 kinds of matter
 
