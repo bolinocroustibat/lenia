@@ -245,8 +245,7 @@ async function start(): Promise<void> {
 		if (!world) return
 		// Only a language the URL asked for stays in it: a shared link should
 		// not force the sharer's browser language on whoever opens it.
-		const lang = askedLanguage ? `&lang=${askedLanguage}` : ""
-		const hash = `${worldHash(world, seed)}${settingsHash(params)}${lang}`
+		const hash = worldHash(world, seed, settingsHash(params), askedLanguage)
 		history.replaceState(null, "", hash)
 	}
 

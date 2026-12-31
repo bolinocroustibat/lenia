@@ -306,12 +306,21 @@ export function worldCode(world: World, language: string): string {
 }
 
 /**
- * URL hash for a world started from `seed`: `world=<id>` when curated, else
- * `genome=<code>`, then `seed=<n>`.
+ * URL hash for a world started from `seed`: `lang=<code>` when given, then
+ * `world=<id>` when curated, `seed=<n>` and `settings` (`&colors=…`, as
+ * settingsHash writes them), and last, for any other world, its
+ * `genome=<code>`: the long part, whose cut would spare the rest.
  */
-export function worldHash(world: World, seed: number): string {
-	const rule = world.id ? `world=${world.id}` : `genome=${world.rule.code}`
-	return `#${rule}&seed=${seed}`
+export function worldHash(
+	world: World,
+	seed: number,
+	settings = "",
+	lang?: string,
+): string {
+	const language = lang ? `lang=${lang}&` : ""
+	const named = world.id ? `world=${world.id}&` : ""
+	const code = world.id ? "" : `&genome=${world.rule.code}`
+	return `#${language}${named}seed=${seed}${settings}${code}`
 }
 
 /** The world a URL hash names (`world=<id>` or `genome=<code>`), if any. */

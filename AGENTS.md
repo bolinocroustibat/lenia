@@ -189,10 +189,14 @@ There is no stir any more: it moved matter without showing it.
   facing for classic, or noise when its genome has no pattern). It is drawn at random on each load unless the URL gives
   one. The same seed gives the same start, not the same history: frame
   timing, the visitor and GPU rounding make runs drift apart.
-- The URL: `#world=<id>` (curated) or `#genome=<code>` (Flow or classic), then `&seed=<n>`, then
-  `&colors=<palette>` (kebab case: `hot-spring`) and `&cells=<n>` (70000,
-  120000 or 170000) when they are not the default (`settingsHash`,
-  [src/params.ts](src/params.ts)), then `&lang=<code>` if the URL asked for one.
+- The URL (`worldHash`): `#lang=<code>` if the URL asked for one (only
+  then: a shared link must not force the sharer's language), `world=<id>`
+  for a curated world, `seed=<n>`, then `colors=<palette>` (kebab case:
+  `hot-spring`) and `cells=<n>` (70000, 120000 or 170000) when they are not
+  the default (`settingsHash`, [src/params.ts](src/params.ts)), and last,
+  for any other world, `genome=<code>` (Flow or classic): the longest part,
+  so a chat app that cuts the link spares the rest. Parameters are read by
+  name, in any order.
   A link pasted in an open tab applies its colors and definition too. Keys are English
   whatever the language shown, and so are world ids (the English name).
 - `WorldDeck` ([src/sim/worlds.ts](src/sim/worlds.ts)) deals the worlds (`N`, the
