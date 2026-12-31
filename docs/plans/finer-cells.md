@@ -39,7 +39,6 @@ kernels' size), finer cells now cost only their number.
 A scale factor `k` (1 today). Cells are `k` times smaller on each axis,
 kernels `k` times larger in cells: `k²` times more cells for the same
 picture.
-
 1. **The definition chooses `k`, not a cell count.** For example Basse
    `k = 1`, Moyenne `k = 1.3`, Haute `k = 1.6`, from a fixed base of about
    90 000 cells. The composition then no longer depends on the definition:

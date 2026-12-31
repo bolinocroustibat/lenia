@@ -45,13 +45,11 @@ bun run dev
 ## How it works
 
 Each simulation step runs three stages of WebGPU compute shaders over a three-channel float field:
-
 1. **Affinity**: 15 kernels (3 per channel, plus one per pair of channels) convolve the matter, by FFT, and a Gaussian growth function turns the result into an affinity map per channel.
 2. **Flow**: Sobel gradients. Matter climbs its affinity gradient, but where it gets dense it spreads down its own density gradient instead.
 3. **Reintegration tracking**: each cell sends its matter, as a small square, to where the flow points. Every cell gathers what lands on it. The overlaps of one square sum to 1, so the total of each channel is conserved.
 
 Rendering turns the field into an image in four steps:
-
 1. A smooth B-spline sampling of the field.
 2. Coloring: additive light (the renderer also has a subtractive ink mode).
 3. Relief from the density gradient, iridescence, and trails.

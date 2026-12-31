@@ -15,7 +15,6 @@ The last WebGL2 version is commit `d4713a4`.
 ## Tooling
 
 This folder uses **Bun** and **Biome**, not the generic Python workflow.
-
 - `bun install`
 - `bun run dev` (Vite dev server)
 - `bun run build` (Vite production build; this is the source-of-truth gate)
@@ -27,7 +26,6 @@ Do not use `uv` or `python` here.
 
 Code: [src/sim/flow.ts](src/sim/flow.ts), WGSL in [src/sim/flowWgsl.ts](src/sim/flowWgsl.ts).
 One step = three stages:
-
 1. The affinity `U[dest] = sum_k h_k * G_k(K_k * A[source])`, with Gaussian
    growth `2 exp(-((u - mu)/sigma)^2 / 2) - 1`. `FftConvolution`
    ([src/gpu/convolution.ts](src/gpu/convolution.ts), on the mixed-radix
@@ -100,7 +98,6 @@ rounded to whole cells, as in Bert Chan's code (main rounded them). Both
 engines implement `Simulation`
 ([src/sim/simulation.ts](src/sim/simulation.ts)); `main.ts` switches engine
 when a world loads, and the renderer never knows which one runs.
-
 - Each curated creature sets, in worlds.json beside its code (they are not
   the genome; 1 when absent, and for a code from a link), `copies` (sown apart), `zoom` (its rule's radius and its
   pattern, read bilinearly, are scaled by it on cells of the usual size: it
