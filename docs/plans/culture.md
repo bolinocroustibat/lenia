@@ -204,9 +204,15 @@ keeps its start's count: its finds have one kind. The pulsation find
 division with 2 to 4 kinds, each with its catch:
 - From Menagerie's creatures (3 kinds, classic; `--from menagerie/2`, a
   limus, or `/3`, a gyrans, `--objective division`; the rule alone, sown
-  with noise, dies within 20 steps). All of them scored 0 at calibration:
-  the search must find a first split from nothing, which may take long
-  (about 1 min a generation). The one to try first.
+  with noise, dies within 20 steps). All of them scored 0 at calibration,
+  and so did 240 variants around them (sigma 0.01 and 0.05, 2027-01-01,
+  `finds/rescores/menagerie-division-probe.json`; at 0.05 most die or
+  flood). Around Heartbeat, 2 of 48 split on one seed: the start to use,
+  with the search's tie-break by mean (see AGENTS.md). Started as
+  `heartbeat-division-2` (division version 2), stopped at generation 9:
+  best 0.21 (6106fb, 2 splits on its worst seed), not yet looked at in
+  the piece; `resume heartbeat-division-2` goes on (about 55 s a
+  generation).
 - From random classic rules with 2 or 3 kinds (`random --classic --matter
   n`, sown with noise): most of them die or flood (from noise, 2 and 4 of
   48 lived with 2 and 3 kinds), so many candidates score 0.

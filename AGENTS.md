@@ -446,7 +446,13 @@ best genomes of its generations (5, each code once), for `rescore`.
     parent's mass × to its shape)². Colony scores 0.2 to 1.8 (1 to 7
     splits a seed), the gliders and Menagerie's creatures 0; Flow halves
     cannot grow back (matter is conserved), and most Flow worlds score
-    0 to 0.5 from fragments, Necklaces up to 1.5.
+    0 to 0.5 from fragments, Necklaces up to 1.5. Since version 2
+    (2027-01-01) a parent must weigh a quarter of the heaviest body of its
+    reading: in version 1, a run from Heartbeat (`heartbeat-division-1`,
+    stopped at generation 27) found a glider of mass 1600 whose grains of
+    20 to 70, flickering around it, "split" 60 times (score 3.5). Version
+    2 scores that glider 0, Proliferation 21 and the Colony run's leaders
+    17 to 22 on their worst seed, as before.
   - [pulsation.py](culture/lenia_culture/objectives/pulsation.py): after
     1000 steps, a reading every 10 for 2000. Along each track, the mass
     and the radius, detrended: regularity (the autocorrelation's first
@@ -456,6 +462,12 @@ best genomes of its generations (5, each code once), for `rescore`.
     0.002); Colony and Tandems score 0.01 to 0.03.
 - [search.py](culture/lenia_culture/search.py): sep-CMA-ES, 24 candidates
   a generation (× 3 seeds = one batch), IPOP restarts from the best so far.
+  Candidates are ranked by their worst seed, then, among equals, by their
+  mean over the seeds (`rank_key`, since 2027-01-01): where every
+  candidate scores 0 on some seed, one that succeeds on another still
+  leads the search. From Heartbeat, no candidate split on all three seeds
+  (2 of 288 variants split on one); with the tie-break, the first
+  generation had one that did.
   A run searches with one number of kinds of matter, its start's.
 - First find: Tandems (291e5b), from a random 4-kind genome in 4
   generations (`finds/random4-first.json`). Its near-gliders are bodies

@@ -1,0 +1,344 @@
+{
+  "name": "menagerie-division-probe",
+  "updated": "2027-01-01T12:43:47+00:00",
+  "objective": {
+    "name": "division",
+    "version": 1,
+    "size": 192,
+    "warmup": 0,
+    "steps": 3000,
+    "every": 25
+  },
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "repeats": 1,
+  "genomes": [
+    {
+      "label": "menagerie/1",
+      "print": "978eca",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median": 0.0,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        }
+      ],
+      "code": "QA8B__8AYAABXG9SOCcgCgf__wABj0LbWcxOjxL__wACPUpQLQ0Rewz__wBABQLscUIg4RrXCwAA__8FAddj32_OKPYY__8FAh9l5zvlEtcbAMD__woBAIDTLW8hKRT__woB7FEvfRs-cQ3__woB4XpEa-FaHx3__wECe1RMVxFHZg6r6v__AgJSWBB49zUzEwDA__8EAhROd17qJPYY__-r6gYBrmcQOPotSBH__wgCrmePYmw4mhGrKv__CQHhWj81WSYzE___JCUDAAECADD_____AAI4__8AAf__ABV5AAr___8AA7AAEf8AEv8AD_8AE____wAM_zcABP______ABj__wAE___________Maf______AA7__wAE________________________AAT_AAb__3IABP_______________________wAE_wAG_wQABf________________________8AA_8nAAT_AAb__________________________wAD__8ABP8ABS3__________wAE__________8ABP8AA_8ABf__________AAf_________AAX_AAL_AAT_________AAr_______8ABf8AAZkABP________8ADf______AAT_fQAE__________8ADf______AAT__wAE__________8ADv______ZAAD_wwAA___________AA7_______8ABP8AA_________8ADv__________AAT_AAP_______8ADv__________AAT_AAMo______8ADv__________AAT_AAQv_____wAO_________wAD_wAB6wAF______8ADf________8AA_8AAv8ABFf_______8ACv________8ABP8AAv__AAT_________AAf_________VAAJ__8AA___________AAT__________wALLf8AA_________________________9YAAT__wAFDf8AA_________________________8ABP__AAz_______________________8ABP8ADf______________________AAX_AA_______-H___________8AEP__AAv_______8ABP8ADv8AEv__FgAh_wAU4v___wAj____AAE5_____1kAHmuiAP8AGqf__wAe9v______AAb__wAX______8ABf____8AFv_______wAE______8AFv__________________ABb_________________ABf_______________8AEv__AAP_________________ABL_______________________8AEv________________________8AEf______________________________AAz_______________________________-qAAuI______________________________8AEf________________________8AEU7_______________________8AEv________________8AA___ABH_________________ABf_________________ABb__________________wAV________AAT______wAX____BQAEtf______ABf__wAG______8AH___zwD_ABr______wAc______________8AFv____________________8AEqf_________________________AA______________________________AA3_______________________________8AC___________________________________xAAI_____________________________________3wABv_______________________________________wAG_________________________________________wAE____________________GwACdv__________________AAP__________________wAF_v________________8AAv______________AAr_________________rAAB_____________wkADP_______________wAB_____________wAP_____________wAB_____________wAP_____________wAB_____________wAP_____________xz_____________AA4E____________________________AA7_____________________________AA7_____________________________AA7______________z3____________9AA7______________wAB_____________wAOW_____________8AAf_______________wAM______________8AAf__________________AAkD_____________wACVv_________________qAAbp________________AAP___________________8AA____________________wAE_________________________________________wAF_________________________________________wAG______________________________________8ACP___________________________________wAK_________________________________wAMTP____________________________8AD_________________________8AEiP___________________8AF_____________8AHgQAEg",
+      "link": "http://localhost:5173/#seed=11&genome=QA8B__8AYAABXG9SOCcgCgf__wABj0LbWcxOjxL__wACPUpQLQ0Rewz__wBABQLscUIg4RrXCwAA__8FAddj32_OKPYY__8FAh9l5zvlEtcbAMD__woBAIDTLW8hKRT__woB7FEvfRs-cQ3__woB4XpEa-FaHx3__wECe1RMVxFHZg6r6v__AgJSWBB49zUzEwDA__8EAhROd17qJPYY__-r6gYBrmcQOPotSBH__wgCrmePYmw4mhGrKv__CQHhWj81WSYzE___JCUDAAECADD_____AAI4__8AAf__ABV5AAr___8AA7AAEf8AEv8AD_8AE____wAM_zcABP______ABj__wAE___________Maf______AA7__wAE________________________AAT_AAb__3IABP_______________________wAE_wAG_wQABf________________________8AA_8nAAT_AAb__________________________wAD__8ABP8ABS3__________wAE__________8ABP8AA_8ABf__________AAf_________AAX_AAL_AAT_________AAr_______8ABf8AAZkABP________8ADf______AAT_fQAE__________8ADf______AAT__wAE__________8ADv______ZAAD_wwAA___________AA7_______8ABP8AA_________8ADv__________AAT_AAP_______8ADv__________AAT_AAMo______8ADv__________AAT_AAQv_____wAO_________wAD_wAB6wAF______8ADf________8AA_8AAv8ABFf_______8ACv________8ABP8AAv__AAT_________AAf_________VAAJ__8AA___________AAT__________wALLf8AA_________________________9YAAT__wAFDf8AA_________________________8ABP__AAz_______________________8ABP8ADf______________________AAX_AA_______-H___________8AEP__AAv_______8ABP8ADv8AEv__FgAh_wAU4v___wAj____AAE5_____1kAHmuiAP8AGqf__wAe9v______AAb__wAX______8ABf____8AFv_______wAE______8AFv__________________ABb_________________ABf_______________8AEv__AAP_________________ABL_______________________8AEv________________________8AEf______________________________AAz_______________________________-qAAuI______________________________8AEf________________________8AEU7_______________________8AEv________________8AA___ABH_________________ABf_________________ABb__________________wAV________AAT______wAX____BQAEtf______ABf__wAG______8AH___zwD_ABr______wAc______________8AFv____________________8AEqf_________________________AA______________________________AA3_______________________________8AC___________________________________xAAI_____________________________________3wABv_______________________________________wAG_________________________________________wAE____________________GwACdv__________________AAP__________________wAF_v________________8AAv______________AAr_________________rAAB_____________wkADP_______________wAB_____________wAP_____________wAB_____________wAP_____________wAB_____________wAP_____________xz_____________AA4E____________________________AA7_____________________________AA7_____________________________AA7______________z3____________9AA7______________wAB_____________wAOW_____________8AAf_______________wAM______________8AAf__________________AAkD_____________wACVv_________________qAAbp________________AAP___________________8AA____________________wAE_________________________________________wAF_________________________________________wAG______________________________________8ACP___________________________________wAK_________________________________wAMTP____________________________8AD_________________________8AEiP___________________8AF_____________8AHgQAEg"
+    },
+    {
+      "label": "menagerie/2",
+      "print": "7bddd5",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median": 0.0,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        }
+      ],
+      "code": "QA8B__8AYAABXG9SOCcgCgf__wABj0LbWcxOjxL__wACPUpQLQ0Rewz__wBABQLscUIg4RrXCwAA__8FAddj32_OKPYY__8FAh9l5zvlEtcbAMD__woBAIDTLW8hKRT__woB7FEvfRs-cQ3__woB4XpEa-FaHx3__wECe1RMVxFHZg6r6v__AgJSWBB49zUzEwDA__8EAhROd17qJPYY__-r6gYBrmcQOPotSBH__wgCrmePYmw4mhGrKv__CQHhWj81WSYzE___KiYDAAECAJYkDgAjEwADdaF-GAAhPD0AAm7Kx1wAAwsuABsINUkTAAFks9qrRg0AAmWEOioAEVEACAYCAAEjhrrGnGQlAAECssO1kgAPDGUACwErgJW5l1YAAiLG8_MyAA49DgAFAgAHQmhtpHAMAAIkmchRAAMaAAoxAAVUnJJ6W0AzPFNrMTuUizEAAwkyGgADcYEACRwABJLV3d7Z19vg39TFYG2Tun8IAAnaiwAIBgkAA_X8_Pz9________3uXd28aAEgAIKeaBAAgTAAIg3f________________vy6MuLNgAGAVuYu2cABwQAAiOp____________7Nr____-9NupZhwAAwRdobmbejEABwYAARNx____________jjay_______2wYxnREZqm7q5m29GCwAIATrF__________-lAwGm_______nxKuvoKm7wrKRc1UxDAAIDWb___________N3AAKR__90bnuctbzi1tHItpZxXVAvKwEABxaA___________3pTsHCAMAAww_ir757NrFq4pjT0AjSgAIFXn____________nVQAHDl6t8_jn0rePVykCBjEACAta9___________4AAIA0SX3v_z5MqXOAACERYACAIytv__________dAAIAjiJ8v_469KRAAMOAAoVdv_______-mWAAkDLK3___vs0HsAAwMACgVH7_____rSmDEAClD_____7cxXAA8uu_____G-ew0ACFjB6______yzBYADyGZ____9s2RLAAHjvzx5f_____20kAADxZ7_____ujAdwAGGf__________-N-ZMwAOCFfn____--zHdAAFpv_________89u3RhgYADiWh_______11Iw7CRVt7v________vz9PTgmx4ADgREv_______-uTApajS_________ff4-_jglwAQBkG2_________vv9_______________8zwASASqS-________________________8IABAIAEBdjwf_____________________XJgADXAASCTiBvez________________uVwADagAUAx5GZHeNrNX________blkAAAglIABQECg4VGBogKjlMW2BbTTkiCAACDCkAFgEUIRkCAAMCAwIBAAUHDQAZAQwSCQAKAgD_AJcwHwAnraQEACb1_MUdACQh____8GwAHQYWAAMOSt______tgAbBShceEgAAkOc_______eNAAaHF2dxadWV7H________xawAZAi-B0uLf5________9X_-ZspABgDN5j_-Pz_______-6nPj-wG4gABcBM6H________-__icmv7_04UtABgkl_________3_9rfG__3HdSgAGBJ5____________6u_-2JRfUA0AFwRPyv____________bQi1ZdkZhfMz15OwATKHnS___________hlUAraMP__-fit4ReUmIAAwUADA07atf_________zG4WGXTf_____MufrrzV6ObPmAANFy59_________8xxHiaB7f___8EsAAEYs_753rdIAA0GEETa________4Z1XVZ72___pIwADkv_uuXQADwMdg_________rZraXQ____mQAE3f_bigARAzGy_________fDr-P__7H0AA4f__cYkABIBKJD______________-elWEWi___0gQAVCzaMwtz8________89zQ6____8gAGBdDfrHg_________P_____mMQAZDTR1uv_____________tfwAbD1uw_P__________97dIABsEUaDZ_f_________qtCYAGwQ7dZ2vs8P2______fPcTIFABoUNFJlanCN1P_____sqXM6ABsDDiAxQFeBu-3747eGUhoAHgIMHDJLXWBROh4GAB0GEhQLACQ_b3t_e2tMGAAhmMDKzcvCrotUAgAeEcv1-fr59ezZt4AzAB062v________7x06NlJwAbR8____________3pxZ14VC0AFwE8sP_____________66tfCqYlhMAAUAiSA9P________________zz48yshFEAEw5Mof____________________3y3b8fABIEIVuq_______________________3ewATBihZn_______________________wQkAEwokTIrh____________________4g4AFAgZOnC____________________kMAAGS51fCwAIAgIAAQIPLVyd9v_______________7s5AAUj3enKlkoACAQFAAIKJU-K4P_____________5ljIABSr___rnvXsrAAcFBgACBh1EfdP____________jjzQABRji____-NihYSsIAAUGBwACAhU6csj__________-OeTgAFLL_______um_k3JdRSEAAwUHAAMOL2W2__________bDfS4ABC-2________9Nm_rp2CVxsAAgMGAAMHI1Sc-_________TCfjAAAwqV__________zu4tjIqns7AAIBAwADAhdBfsf________815tYFwABDm_4___________89u_hxZRQAAMBAAQMLl6Uzf________HJm3Bhgtj_______________vv1aReCAAHAxs_Z5LL________9ODOzOb_________________996vZgwACAojQ2mc2v______________________________--W1aAcACQ0lRnGgx-b____________________________86LZiAAoBDidHaIScvO___________________________eivRgALAQ8nQVhujLz9_________________________eRvAA0BDyU7UmyWz_________________________x_AA8BDCE4UnWo6f_____________________4fAASCBozU4G-____________________2HAAFAMTLVGCuvH_______z4_P___-m2aAMAFQENJEFfeIiRk5OTlpykrK6kiFUSABcBCRUgKC81PEJJUFddYV9TOBEAGgMFBwoOEhgdIycqKycbCAAfAQIEBwkLDAsHAQBHAgMBACUBBAgLCwkGAwAkAwUHBwYEAgAP",
+      "link": "http://localhost:5173/#seed=11&genome=QA8B__8AYAABXG9SOCcgCgf__wABj0LbWcxOjxL__wACPUpQLQ0Rewz__wBABQLscUIg4RrXCwAA__8FAddj32_OKPYY__8FAh9l5zvlEtcbAMD__woBAIDTLW8hKRT__woB7FEvfRs-cQ3__woB4XpEa-FaHx3__wECe1RMVxFHZg6r6v__AgJSWBB49zUzEwDA__8EAhROd17qJPYY__-r6gYBrmcQOPotSBH__wgCrmePYmw4mhGrKv__CQHhWj81WSYzE___KiYDAAECAJYkDgAjEwADdaF-GAAhPD0AAm7Kx1wAAwsuABsINUkTAAFks9qrRg0AAmWEOioAEVEACAYCAAEjhrrGnGQlAAECssO1kgAPDGUACwErgJW5l1YAAiLG8_MyAA49DgAFAgAHQmhtpHAMAAIkmchRAAMaAAoxAAVUnJJ6W0AzPFNrMTuUizEAAwkyGgADcYEACRwABJLV3d7Z19vg39TFYG2Tun8IAAnaiwAIBgkAA_X8_Pz9________3uXd28aAEgAIKeaBAAgTAAIg3f________________vy6MuLNgAGAVuYu2cABwQAAiOp____________7Nr____-9NupZhwAAwRdobmbejEABwYAARNx____________jjay_______2wYxnREZqm7q5m29GCwAIATrF__________-lAwGm_______nxKuvoKm7wrKRc1UxDAAIDWb___________N3AAKR__90bnuctbzi1tHItpZxXVAvKwEABxaA___________3pTsHCAMAAww_ir757NrFq4pjT0AjSgAIFXn____________nVQAHDl6t8_jn0rePVykCBjEACAta9___________4AAIA0SX3v_z5MqXOAACERYACAIytv__________dAAIAjiJ8v_469KRAAMOAAoVdv_______-mWAAkDLK3___vs0HsAAwMACgVH7_____rSmDEAClD_____7cxXAA8uu_____G-ew0ACFjB6______yzBYADyGZ____9s2RLAAHjvzx5f_____20kAADxZ7_____ujAdwAGGf__________-N-ZMwAOCFfn____--zHdAAFpv_________89u3RhgYADiWh_______11Iw7CRVt7v________vz9PTgmx4ADgREv_______-uTApajS_________ff4-_jglwAQBkG2_________vv9_______________8zwASASqS-________________________8IABAIAEBdjwf_____________________XJgADXAASCTiBvez________________uVwADagAUAx5GZHeNrNX________blkAAAglIABQECg4VGBogKjlMW2BbTTkiCAACDCkAFgEUIRkCAAMCAwIBAAUHDQAZAQwSCQAKAgD_AJcwHwAnraQEACb1_MUdACQh____8GwAHQYWAAMOSt______tgAbBShceEgAAkOc_______eNAAaHF2dxadWV7H________xawAZAi-B0uLf5________9X_-ZspABgDN5j_-Pz_______-6nPj-wG4gABcBM6H________-__icmv7_04UtABgkl_________3_9rfG__3HdSgAGBJ5____________6u_-2JRfUA0AFwRPyv____________bQi1ZdkZhfMz15OwATKHnS___________hlUAraMP__-fit4ReUmIAAwUADA07atf_________zG4WGXTf_____MufrrzV6ObPmAANFy59_________8xxHiaB7f___8EsAAEYs_753rdIAA0GEETa________4Z1XVZ72___pIwADkv_uuXQADwMdg_________rZraXQ____mQAE3f_bigARAzGy_________fDr-P__7H0AA4f__cYkABIBKJD______________-elWEWi___0gQAVCzaMwtz8________89zQ6____8gAGBdDfrHg_________P_____mMQAZDTR1uv_____________tfwAbD1uw_P__________97dIABsEUaDZ_f_________qtCYAGwQ7dZ2vs8P2______fPcTIFABoUNFJlanCN1P_____sqXM6ABsDDiAxQFeBu-3747eGUhoAHgIMHDJLXWBROh4GAB0GEhQLACQ_b3t_e2tMGAAhmMDKzcvCrotUAgAeEcv1-fr59ezZt4AzAB062v________7x06NlJwAbR8____________3pxZ14VC0AFwE8sP_____________66tfCqYlhMAAUAiSA9P________________zz48yshFEAEw5Mof____________________3y3b8fABIEIVuq_______________________3ewATBihZn_______________________wQkAEwokTIrh____________________4g4AFAgZOnC____________________kMAAGS51fCwAIAgIAAQIPLVyd9v_______________7s5AAUj3enKlkoACAQFAAIKJU-K4P_____________5ljIABSr___rnvXsrAAcFBgACBh1EfdP____________jjzQABRji____-NihYSsIAAUGBwACAhU6csj__________-OeTgAFLL_______um_k3JdRSEAAwUHAAMOL2W2__________bDfS4ABC-2________9Nm_rp2CVxsAAgMGAAMHI1Sc-_________TCfjAAAwqV__________zu4tjIqns7AAIBAwADAhdBfsf________815tYFwABDm_4___________89u_hxZRQAAMBAAQMLl6Uzf________HJm3Bhgtj_______________vv1aReCAAHAxs_Z5LL________9ODOzOb_________________996vZgwACAojQ2mc2v______________________________--W1aAcACQ0lRnGgx-b____________________________86LZiAAoBDidHaIScvO___________________________eivRgALAQ8nQVhujLz9_________________________eRvAA0BDyU7UmyWz_________________________x_AA8BDCE4UnWo6f_____________________4fAASCBozU4G-____________________2HAAFAMTLVGCuvH_______z4_P___-m2aAMAFQENJEFfeIiRk5OTlpykrK6kiFUSABcBCRUgKC81PEJJUFddYV9TOBEAGgMFBwoOEhgdIycqKycbCAAfAQIEBwkLDAsHAQBHAgMBACUBBAgLCwkGAwAkAwUHBwYEAgAP"
+    },
+    {
+      "label": "menagerie/3",
+      "print": "6401a7",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median": 0.0,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        }
+      ],
+      "code": "QA8B__8AYAABXG9SOCcgCgf__wABj0LbWcxOjxL__wACPUpQLQ0Rewz__wBABQLscUIg4RrXCwAA__8FAddj32_OKPYY__8FAh9l5zvlEtcbAMD__woBAIDTLW8hKRT__woB7FEvfRs-cQ3__woB4XpEa-FaHx3__wECe1RMVxFHZg6r6v__AgJSWBB49zUzEwDA__8EAhROd17qJPYY__-r6gYBrmcQOPotSBH__wgCrmePYmw4mhGrKv__CQHhWj81WSYzE___IiwDAAECAAoFEQsHCgYAGgMYEx0jMT0-Mx0MABYVGiw8V2qGmJ6Yg184EwATFyUzXYGsxuv-___526dqLgARCx0rXJvQ____________6ptEBgAPEhVEkOH_______________-_TwQADQoMJXDR___________________LSgANCwpDqf_____________________JPgAMDhZm4_______________________ty0ACwwmhv______________6ez_______-JDQAJAgMflP_____________rtpzG9v______SQACAQAICnz____________1wGwtTKzy_____6gGAAtH-f________3txngPAAIvsf______QwALE7X_____58GumWcRAARP3v____-mAgALe_____-eOxoQAAer______88AAs7_____1EACnz______5EADP____8XAApX_______nFwABAQAJ8____wIACkH_______8wAAuT____IQAKPf_______zkACy7___9_AAkRTf_______zUAAgMAAy4ABA38____SBQABg0vff_______yYAAggAArb_AQADSff____DaSYHAAMQJ1ew________FAACEAAB8___DgYAApr3_____9d2OBwUFitGgP________8MAAIWmf__tDgiBwABt_T6_____9SFUz06U26s_________wIAAhhJjjJaZToMR7va4fD_____2p96d4ed5P_______8gAAgMTAAIDdXY3AnagrLvU8P_____iv7fB3f________-FAAIbCAACCmNZOVd1d4Ocvdrt_v__-ezx___________2RAACLgAEMoN9a1NLXH-qytTZ18_J7P_________99O8FAAI8AAEv2f__tndJJSM_cKG7sJyGUWjA-______88-7r6QADPAABPcH__3BAGgMUP3mdm3VJBgABEozW9__98uTZ1-G8AAMcAAKn0kgMBQIDLmWNjmciAARmsN7p3cu8tL7aQwACAwAJL2-dm2gdAAVZmLy7q5iKiaa5AAM7AAghda-1ghgABQtcipeKdl9SX40AAwQACEGn4tKKFAoBAAQzZXtwVjskHTkABDwABlmn6f__nAQABhdEXVg6FQAGBhYACDuDroMABBEwKBhBRDIVABklRTgoT0UaABoOAgACIisIAOcFExwhIx4UBgAYESM8UmBrcm5bOhUAFQsnUHCWrr3M1NXJqGwoABMUQHGs1_7__________6M1ABESRYnK________________yCYADwQ0fcz__________________6sADxNSp_j___________________88AA4dZLf_____________________2AAOG2C2______________________8ZAA0NTqL2_____________________9MADi-F4v______________________DgANDV7L___________7-vz-_______CDQANLar_______________r08_r___80CQANdf_____________98uHZ5PX__2UqAgAMKc7y6PT_______ns2cCxvtn5__FWHwQADCpPQoLQ9P_448-8qpF-i7Hn__-EUSsdFwIADXWvwLOTgHFrV0VTg9D__7OOdGRRGwANClRbSikaGCIcECFbvP__28vJx6dGABcEQ6z__-_3____dgIAFz-f_________5sLABUJGlOa6vX______7MPABQhPVZzn9HX8P____-9DgATIXKiqKWutsDK_____7wJABNh5v_w1smpvMv_____qAAUr_____HWudr____-938AFPX____z39j____fztJEABTo___V3en___bNopWnABQ22PKxk73v_-m4cU1UdgAUfduybFuo5tedSwACBxUAEz2vxno2PZy-gSQAGGergzUHImBVABoOIgD_AP8ANgIDAwEAHAEGCw8QDQUAGwgSHCMlIxsOAwEAFwYUJTQ_RUQ-MiISDggCABMCDyY-VGVvc3BnWkc1KxoHABIGHj9ggJqqsrOuppiAZkkjAgARDjFgj7zg-f_____85LWFTRUAERdJicr_____________zIM4BwgKBgANIWS5________________xWskHCEZCQAMKoLx_________________7FeQEQ0GQcACzCg____________________rHNxWC8UBwAKML7_____________________uaeGTygUBgAJK9j______________________-a_eUImFgYACBbh_______________s7f_______qpkQS8ZCAAI1v_____________1vLXe_______gjmdUOBwMAwACAQAD4v_____________liG6l7v______wZqHZTwcCwQDBAEAAuj_____________11UnYsj________ex5pfMBUHBAYEAAKS8P___________8cjAAEimvD_________zX5DHAoFBwUAAhau9P__________tgADduD__________ZxQIwsFCAYAA0rF-_________-nAANw4P__________sl0nCwMGBgAEhOL_________mQ0AAQeX9v__________wWQoCQEEBAAEPrjz________ejMfYt_____________NZycGAAiG2Pr_____321eZ9b_____________zWcjAgAIVbXo_f__-nl3fNf______________8phIAMACCiR0O_48W1fcKb_______________-9WhsFAAlttNbaVjxDYvD_______________-vUhoHAAlIjmgiGh8ymu38______________-fSh0HAA4MYMrm-f_____________4j0IeBgAOOqvI5vr_____________3YBBGwMADR6NrMzq_P_____________GbjsTAA0BW4mv0er6_____________6ljLQYADkV-qcfd7vn__________-WMTBYADydkjanB2Oz5_________7BqKAARMlt8nLvY7fn______9F-NgATIUt1m7zX7Pb8___fgTcAFSFPeJ680t_o7NRwKAAXLVl7ma27xK9MBwAYDjRWbYCOcxoAGwwmPU4jAB8CABE",
+      "link": "http://localhost:5173/#seed=11&genome=QA8B__8AYAABXG9SOCcgCgf__wABj0LbWcxOjxL__wACPUpQLQ0Rewz__wBABQLscUIg4RrXCwAA__8FAddj32_OKPYY__8FAh9l5zvlEtcbAMD__woBAIDTLW8hKRT__woB7FEvfRs-cQ3__woB4XpEa-FaHx3__wECe1RMVxFHZg6r6v__AgJSWBB49zUzEwDA__8EAhROd17qJPYY__-r6gYBrmcQOPotSBH__wgCrmePYmw4mhGrKv__CQHhWj81WSYzE___IiwDAAECAAoFEQsHCgYAGgMYEx0jMT0-Mx0MABYVGiw8V2qGmJ6Yg184EwATFyUzXYGsxuv-___526dqLgARCx0rXJvQ____________6ptEBgAPEhVEkOH_______________-_TwQADQoMJXDR___________________LSgANCwpDqf_____________________JPgAMDhZm4_______________________ty0ACwwmhv______________6ez_______-JDQAJAgMflP_____________rtpzG9v______SQACAQAICnz____________1wGwtTKzy_____6gGAAtH-f________3txngPAAIvsf______QwALE7X_____58GumWcRAARP3v____-mAgALe_____-eOxoQAAer______88AAs7_____1EACnz______5EADP____8XAApX_______nFwABAQAJ8____wIACkH_______8wAAuT____IQAKPf_______zkACy7___9_AAkRTf_______zUAAgMAAy4ABA38____SBQABg0vff_______yYAAggAArb_AQADSff____DaSYHAAMQJ1ew________FAACEAAB8___DgYAApr3_____9d2OBwUFitGgP________8MAAIWmf__tDgiBwABt_T6_____9SFUz06U26s_________wIAAhhJjjJaZToMR7va4fD_____2p96d4ed5P_______8gAAgMTAAIDdXY3AnagrLvU8P_____iv7fB3f________-FAAIbCAACCmNZOVd1d4Ocvdrt_v__-ezx___________2RAACLgAEMoN9a1NLXH-qytTZ18_J7P_________99O8FAAI8AAEv2f__tndJJSM_cKG7sJyGUWjA-______88-7r6QADPAABPcH__3BAGgMUP3mdm3VJBgABEozW9__98uTZ1-G8AAMcAAKn0kgMBQIDLmWNjmciAARmsN7p3cu8tL7aQwACAwAJL2-dm2gdAAVZmLy7q5iKiaa5AAM7AAghda-1ghgABQtcipeKdl9SX40AAwQACEGn4tKKFAoBAAQzZXtwVjskHTkABDwABlmn6f__nAQABhdEXVg6FQAGBhYACDuDroMABBEwKBhBRDIVABklRTgoT0UaABoOAgACIisIAOcFExwhIx4UBgAYESM8UmBrcm5bOhUAFQsnUHCWrr3M1NXJqGwoABMUQHGs1_7__________6M1ABESRYnK________________yCYADwQ0fcz__________________6sADxNSp_j___________________88AA4dZLf_____________________2AAOG2C2______________________8ZAA0NTqL2_____________________9MADi-F4v______________________DgANDV7L___________7-vz-_______CDQANLar_______________r08_r___80CQANdf_____________98uHZ5PX__2UqAgAMKc7y6PT_______ns2cCxvtn5__FWHwQADCpPQoLQ9P_448-8qpF-i7Hn__-EUSsdFwIADXWvwLOTgHFrV0VTg9D__7OOdGRRGwANClRbSikaGCIcECFbvP__28vJx6dGABcEQ6z__-_3____dgIAFz-f_________5sLABUJGlOa6vX______7MPABQhPVZzn9HX8P____-9DgATIXKiqKWutsDK_____7wJABNh5v_w1smpvMv_____qAAUr_____HWudr____-938AFPX____z39j____fztJEABTo___V3en___bNopWnABQ22PKxk73v_-m4cU1UdgAUfduybFuo5tedSwACBxUAEz2vxno2PZy-gSQAGGergzUHImBVABoOIgD_AP8ANgIDAwEAHAEGCw8QDQUAGwgSHCMlIxsOAwEAFwYUJTQ_RUQ-MiISDggCABMCDyY-VGVvc3BnWkc1KxoHABIGHj9ggJqqsrOuppiAZkkjAgARDjFgj7zg-f_____85LWFTRUAERdJicr_____________zIM4BwgKBgANIWS5________________xWskHCEZCQAMKoLx_________________7FeQEQ0GQcACzCg____________________rHNxWC8UBwAKML7_____________________uaeGTygUBgAJK9j______________________-a_eUImFgYACBbh_______________s7f_______qpkQS8ZCAAI1v_____________1vLXe_______gjmdUOBwMAwACAQAD4v_____________liG6l7v______wZqHZTwcCwQDBAEAAuj_____________11UnYsj________ex5pfMBUHBAYEAAKS8P___________8cjAAEimvD_________zX5DHAoFBwUAAhau9P__________tgADduD__________ZxQIwsFCAYAA0rF-_________-nAANw4P__________sl0nCwMGBgAEhOL_________mQ0AAQeX9v__________wWQoCQEEBAAEPrjz________ejMfYt_____________NZycGAAiG2Pr_____321eZ9b_____________zWcjAgAIVbXo_f__-nl3fNf______________8phIAMACCiR0O_48W1fcKb_______________-9WhsFAAlttNbaVjxDYvD_______________-vUhoHAAlIjmgiGh8ymu38______________-fSh0HAA4MYMrm-f_____________4j0IeBgAOOqvI5vr_____________3YBBGwMADR6NrMzq_P_____________GbjsTAA0BW4mv0er6_____________6ljLQYADkV-qcfd7vn__________-WMTBYADydkjanB2Oz5_________7BqKAARMlt8nLvY7fn______9F-NgATIUt1m7zX7Pb8___fgTcAFSFPeJ680t_o7NRwKAAXLVl7ma27xK9MBwAYDjRWbYCOcxoAGwwmPU4jAB8CABE"
+    },
+    {
+      "label": "menagerie/4",
+      "print": "d63d44",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median": 0.0,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        }
+      ],
+      "code": "QA8B__8AYAABXG9SOCcgCgf__wABj0LbWcxOjxL__wACPUpQLQ0Rewz__wBABQLscUIg4RrXCwAA__8FAddj32_OKPYY__8FAh9l5zvlEtcbAMD__woBAIDTLW8hKRT__woB7FEvfRs-cQ3__woB4XpEa-FaHx3__wECe1RMVxFHZg6r6v__AgJSWBB49zUzEwDA__8EAhROd17qJPYY__-r6gYBrmcQOPotSBH__wgCrmePYmw4mhGrKv__CQHhWj81WSYzE___KCUDAAECABIEAAIEACARNwABEKmVafhLABwEHWCPAAON____AAP_qQAWCjNXeXoABU5tEQADwf___1oAEiEkABDA__8AEi4kAAQMK1V7jodpQyAIAAgTsAANMToAAyZ67P____________9xAAf_AAwrPAACEWn___________________-RAAWt5QAKGT0AAhyY_______________________mRAAES3kACAFAAAITkP_________________________riQANJCcAAQJb_____________________________bEADEgAAiDA___________2zqKJnOn____________RHAADEgAFDUkAAlj__________8wGAAf__________b4aAAIuAAUpKAABEKb__________5wACRT________shgACIgAFPwACLv___________5YAClb_______u4JAABBB4ABDgAAlH___________FXAAoe________0FIAAhsAAwMiAAJr___________BAAsMzf______4W4AAg8AAwUgAAJs_________-NTAAwy_______whQACCAADATUAAlX________qUAAONf_____5mQACCAAEQxcAAS7________lAA8Ejv____qlBAABCQAEMVcAAQ3T________IwAPVP____ahBwABDAAEF2UAAmv________oAA9D6P__6o8AAg8ABAhOAAIa_________7MADQhT0f__1nAAAhUABSwAA2T_________rgALC0ml_P_2ukYAAhwABREAAwKm__________8ABQguMyI_jv3____ikRAAAhUABQNAaSkAAQfD____________DAs2pv__________9b1YAAIUAActzP9QAAEGxf__________________________1oQLAAIhAAgr_5kAAgKg________________________45guAAIZAAkB0FwABF7____________________-25Y1AAIGFwAKPAAGFs7________________qvXgaAAMhAA-lXAAEcdfY8v_____87MqTSAADAiEAD____5wABj5mn8PDso5VBwADEB0AECQj__8AER8DABNs_wAPCBMAGXL___8ABSAsHQgAG5olIN97CAABC1RDACIwAP8ANxI0U2daGAAhHGnF______99AB4RavD__________7AAGwRJ0_______________hgAZI5f_________________-wAXBlz3____________________ggAVIaH______________________7oAFEXj_________________________40AEQVi__________Tk__________________8EAA4Kbv_________vyP__________________8sMADQlu_________________v____________uuQAANBGD________________-___XfFyT____-nwADz3y__________________hnAARC__-NAA8PfP_________________3TQAEDZj_pQAQA2H_________________wgAEEXfAcAATm________________-0AAgdClJwWABWv_________________8TJyXYAGDby_______________9zTUAGwiTzf_______-uhKAAh____9poEACMB__KPACeCDgD_AIABDylIZHd-empOKAUAGgcoW5ne____________6m4DABUDJ2i4_____________________zQAEgxHo___________________________bwAPElnH______________________________-EAAwPWtD_________________________________3ygACQhLwP___________________________________-JJAAgwn_______________________________________2EAABhNv_P_______________________________________sAaAAU4tf___________________uvd3u_________________zlwAEC2X9__________________fPmnBbYIPf_______________UVQADHpT________________836FKAAUby______________xnAADNMH_______________bCZwAIPfz____________8xUEAAQFI5v_____________6w1AACm______________3HIAAQNY_______________gdgALC6z____________qkQABBF3______________sQqAAwt9f__________8aQSA1j______________bkEAAwBWP__________9bAnAAFM-P____________69BQANEpr_________-LYyAAE53v_____________FFQANBWD_________-LYzAAEiuv_____________RNwANBFb_________9rIsAAENiv_____________jbQANC2P_________8qgbAAJV______________WoDwAMJIv_________65YAAyK-_____________9JpAAsUXd7_________3XsAAwJh______________WuPQAHAQopZ9H__________MdUAAQYqv_____________5vnNDKDhHYHuRqt3____________upB8ABTnx_______________________________________91HIAB1n______________________________________-umLAAHAm7____________________________________2xGMACQFq__________________________________rTgwQAC0T_______________________________rYkiIADQ7F___________________________31ZMsABBB________________________8MmHIwATaf__________________-OCyawcAFj3____________-9uG8hTgAG9Lq8fLv59jBn3AxACAjNjMgAA8",
+      "link": "http://localhost:5173/#seed=11&genome=QA8B__8AYAABXG9SOCcgCgf__wABj0LbWcxOjxL__wACPUpQLQ0Rewz__wBABQLscUIg4RrXCwAA__8FAddj32_OKPYY__8FAh9l5zvlEtcbAMD__woBAIDTLW8hKRT__woB7FEvfRs-cQ3__woB4XpEa-FaHx3__wECe1RMVxFHZg6r6v__AgJSWBB49zUzEwDA__8EAhROd17qJPYY__-r6gYBrmcQOPotSBH__wgCrmePYmw4mhGrKv__CQHhWj81WSYzE___KCUDAAECABIEAAIEACARNwABEKmVafhLABwEHWCPAAON____AAP_qQAWCjNXeXoABU5tEQADwf___1oAEiEkABDA__8AEi4kAAQMK1V7jodpQyAIAAgTsAANMToAAyZ67P____________9xAAf_AAwrPAACEWn___________________-RAAWt5QAKGT0AAhyY_______________________mRAAES3kACAFAAAITkP_________________________riQANJCcAAQJb_____________________________bEADEgAAiDA___________2zqKJnOn____________RHAADEgAFDUkAAlj__________8wGAAf__________b4aAAIuAAUpKAABEKb__________5wACRT________shgACIgAFPwACLv___________5YAClb_______u4JAABBB4ABDgAAlH___________FXAAoe________0FIAAhsAAwMiAAJr___________BAAsMzf______4W4AAg8AAwUgAAJs_________-NTAAwy_______whQACCAADATUAAlX________qUAAONf_____5mQACCAAEQxcAAS7________lAA8Ejv____qlBAABCQAEMVcAAQ3T________IwAPVP____ahBwABDAAEF2UAAmv________oAA9D6P__6o8AAg8ABAhOAAIa_________7MADQhT0f__1nAAAhUABSwAA2T_________rgALC0ml_P_2ukYAAhwABREAAwKm__________8ABQguMyI_jv3____ikRAAAhUABQNAaSkAAQfD____________DAs2pv__________9b1YAAIUAActzP9QAAEGxf__________________________1oQLAAIhAAgr_5kAAgKg________________________45guAAIZAAkB0FwABF7____________________-25Y1AAIGFwAKPAAGFs7________________qvXgaAAMhAA-lXAAEcdfY8v_____87MqTSAADAiEAD____5wABj5mn8PDso5VBwADEB0AECQj__8AER8DABNs_wAPCBMAGXL___8ABSAsHQgAG5olIN97CAABC1RDACIwAP8ANxI0U2daGAAhHGnF______99AB4RavD__________7AAGwRJ0_______________hgAZI5f_________________-wAXBlz3____________________ggAVIaH______________________7oAFEXj_________________________40AEQVi__________Tk__________________8EAA4Kbv_________vyP__________________8sMADQlu_________________v____________uuQAANBGD________________-___XfFyT____-nwADz3y__________________hnAARC__-NAA8PfP_________________3TQAEDZj_pQAQA2H_________________wgAEEXfAcAATm________________-0AAgdClJwWABWv_________________8TJyXYAGDby_______________9zTUAGwiTzf_______-uhKAAh____9poEACMB__KPACeCDgD_AIABDylIZHd-empOKAUAGgcoW5ne____________6m4DABUDJ2i4_____________________zQAEgxHo___________________________bwAPElnH______________________________-EAAwPWtD_________________________________3ygACQhLwP___________________________________-JJAAgwn_______________________________________2EAABhNv_P_______________________________________sAaAAU4tf___________________uvd3u_________________zlwAEC2X9__________________fPmnBbYIPf_______________UVQADHpT________________836FKAAUby______________xnAADNMH_______________bCZwAIPfz____________8xUEAAQFI5v_____________6w1AACm______________3HIAAQNY_______________gdgALC6z____________qkQABBF3______________sQqAAwt9f__________8aQSA1j______________bkEAAwBWP__________9bAnAAFM-P____________69BQANEpr_________-LYyAAE53v_____________FFQANBWD_________-LYzAAEiuv_____________RNwANBFb_________9rIsAAENiv_____________jbQANC2P_________8qgbAAJV______________WoDwAMJIv_________65YAAyK-_____________9JpAAsUXd7_________3XsAAwJh______________WuPQAHAQopZ9H__________MdUAAQYqv_____________5vnNDKDhHYHuRqt3____________upB8ABTnx_______________________________________91HIAB1n______________________________________-umLAAHAm7____________________________________2xGMACQFq__________________________________rTgwQAC0T_______________________________rYkiIADQ7F___________________________31ZMsABBB________________________8MmHIwATaf__________________-OCyawcAFj3____________-9uG8hTgAG9Lq8fLv59jBn3AxACAjNjMgAA8"
+    },
+    {
+      "label": "menagerie/5",
+      "print": "faa5b8",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median": 0.0,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        }
+      ],
+      "code": "QA8B__8AYAABXG9SOCcgCgf__wABj0LbWcxOjxL__wACPUpQLQ0Rewz__wBABQLscUIg4RrXCwAA__8FAddj32_OKPYY__8FAh9l5zvlEtcbAMD__woBAIDTLW8hKRT__woB7FEvfRs-cQ3__woB4XpEa-FaHx3__wECe1RMVxFHZg6r6v__AgJSWBB49zUzEwDA__8EAhROd17qJPYY__-r6gYBrmcQOPotSBH__wgCrmePYmw4mhGrKv__CQHhWj81WSYzE___HiQDAAECAA0NAwAcPjMABAkAFgw1JwAEBAABOAAVESsAAQcABTwAE0Fxf38ABFYeAAIBQQAPGIy5ytB7O2hqQTkbBTOnIwAOndXv____4f_UhGQxBBzVggANhub__________6yMRgcEKhxWAAym___________6waBrFwABAnkADJT__________7eXnqCCNQADESUACTXI________fXRvcJiRpW8AAgM7dwAIP5f_______-RMDE0N15ql4ggAAEuYIkACJr3______93AAMDERonV2MmCkSdrQAHH83______-IACA4mEwYwpvgmAAe3______9xAAwOhv9KAAdS______8qAAwXfJ8ACAfN____1RoADD2VmAAJZf___7smAAsib7fZAAlH___2sjwAC1Sg_9EACUbq_--0VwAKDY3I_8MACTn5__G8ayAHIwwABkfB__-LAAkko__5x3pKSneotnMBAAN5____fQAJDpD__9KOaIC96Pn14s7O6_____9uAAkDZeH_57CNtuz_____8uP0_____08ACka8___ZvNb________q-f____8yAAosgeL__-Xt________7f_____cAAsUXKP_____________9P____8tAAoHBSp81f________________9HEAALEgs9nfP_____________33YoAAwXDRVVtP_____z8fX6-duOQRAADRoKJmrT_____-nb3N67YxYAAQUADAcWDTB4uenu2byklHxSIQwHAA4FEgslVH-LgGhPOSQcEgMAEQwKEyo1MygcExIPABUIExocHBgNAHILGRsAGCBJaoWUV0FiRCYgAA8qcYOWs9Dc2OPf1LdiT1UyAA43q8_e____9___87PChX1TDwAMJJmsyeD____8_-3mwevDt55dAAsjc52wucbQ_____-G6h_qo6tO0AAooUbiJeHONu______3umvhhdjGPgAJKTxRaV1GOlLW______-wlwYgVHSKCwAHGSksOEtFIxUwxP_______zMAAhRkq4wABw8TFSQ7LwoCE4T_______9bBgACH3qLAAoNJxYAAgMfZf______mDEAAgNnMAAKARMKAAMEKH3_____tFcWAAIJDAALBAAGlP______ezEIAAI0ABEUqc7______66JUQATMcHp_________80SABIY2vD__________6EAEYja6fb__________6sAEMzp8PT___________-xAA4Ww_L________________DAA5I5f_________________jAA5u8v__________________dwANQfn__________________7cADWj4___________________rEwAMZ_j___________________96AAxY9f___________________x4ADGL____________________SAA1Pz__________________bbAANIZb________________gcxMADQ9b7______________miCsADggzhf___________-eMOQkADyBiqt39_______NgDoOABASQYS53u_y6cuWXicIABIdS3iapZmAXjAUABUVKDxBNSYSAKgTGwwFAAEBABYYOUdFKRQAFxNPbm5eMQwDAwMBABNThp2PaCsEAgIBAgIAETOSt76gaCAAFgJy0erRoWUaABYuofr_1ppbFAAUAQABcv_____udTUAAwoAEBGi______-7cDIAAQQTJigPFBwwAAxf_______k5KQbIjRKRxtaAAEKAAETAAgVIv_________-vchHVmRaXwACAwAKJTn__________-v6e3p_Z1YADpn______________6afeDEABQMACMP_____________7v__tTsABQQBAAZN0v________________-6XgAFAQAHWN__________________95Q7NAALX-f___________________-iURAACkxY_____________________FUYAAoDcP___________________6ieVAALFNb_________________-_-kWgALAbT________________n1e6NRQAMef_________________NU2ooAAxD________________01gqWBwADbue_________9L__60vIAEADhS1____________-lA5GQAQSLWz_9n______NctFgEAEAQ4n_b_qKbn-0MuZQcEABEHOTNDTE2SP35gGAIAEwYUICouLikhFgoBABQCCRIXGBYSDQYAFwMGCAgHBAEADg",
+      "link": "http://localhost:5173/#seed=11&genome=QA8B__8AYAABXG9SOCcgCgf__wABj0LbWcxOjxL__wACPUpQLQ0Rewz__wBABQLscUIg4RrXCwAA__8FAddj32_OKPYY__8FAh9l5zvlEtcbAMD__woBAIDTLW8hKRT__woB7FEvfRs-cQ3__woB4XpEa-FaHx3__wECe1RMVxFHZg6r6v__AgJSWBB49zUzEwDA__8EAhROd17qJPYY__-r6gYBrmcQOPotSBH__wgCrmePYmw4mhGrKv__CQHhWj81WSYzE___HiQDAAECAA0NAwAcPjMABAkAFgw1JwAEBAABOAAVESsAAQcABTwAE0Fxf38ABFYeAAIBQQAPGIy5ytB7O2hqQTkbBTOnIwAOndXv____4f_UhGQxBBzVggANhub__________6yMRgcEKhxWAAym___________6waBrFwABAnkADJT__________7eXnqCCNQADESUACTXI________fXRvcJiRpW8AAgM7dwAIP5f_______-RMDE0N15ql4ggAAEuYIkACJr3______93AAMDERonV2MmCkSdrQAHH83______-IACA4mEwYwpvgmAAe3______9xAAwOhv9KAAdS______8qAAwXfJ8ACAfN____1RoADD2VmAAJZf___7smAAsib7fZAAlH___2sjwAC1Sg_9EACUbq_--0VwAKDY3I_8MACTn5__G8ayAHIwwABkfB__-LAAkko__5x3pKSneotnMBAAN5____fQAJDpD__9KOaIC96Pn14s7O6_____9uAAkDZeH_57CNtuz_____8uP0_____08ACka8___ZvNb________q-f____8yAAosgeL__-Xt________7f_____cAAsUXKP_____________9P____8tAAoHBSp81f________________9HEAALEgs9nfP_____________33YoAAwXDRVVtP_____z8fX6-duOQRAADRoKJmrT_____-nb3N67YxYAAQUADAcWDTB4uenu2byklHxSIQwHAA4FEgslVH-LgGhPOSQcEgMAEQwKEyo1MygcExIPABUIExocHBgNAHILGRsAGCBJaoWUV0FiRCYgAA8qcYOWs9Dc2OPf1LdiT1UyAA43q8_e____9___87PChX1TDwAMJJmsyeD____8_-3mwevDt55dAAsjc52wucbQ_____-G6h_qo6tO0AAooUbiJeHONu______3umvhhdjGPgAJKTxRaV1GOlLW______-wlwYgVHSKCwAHGSksOEtFIxUwxP_______zMAAhRkq4wABw8TFSQ7LwoCE4T_______9bBgACH3qLAAoNJxYAAgMfZf______mDEAAgNnMAAKARMKAAMEKH3_____tFcWAAIJDAALBAAGlP______ezEIAAI0ABEUqc7______66JUQATMcHp_________80SABIY2vD__________6EAEYja6fb__________6sAEMzp8PT___________-xAA4Ww_L________________DAA5I5f_________________jAA5u8v__________________dwANQfn__________________7cADWj4___________________rEwAMZ_j___________________96AAxY9f___________________x4ADGL____________________SAA1Pz__________________bbAANIZb________________gcxMADQ9b7______________miCsADggzhf___________-eMOQkADyBiqt39_______NgDoOABASQYS53u_y6cuWXicIABIdS3iapZmAXjAUABUVKDxBNSYSAKgTGwwFAAEBABYYOUdFKRQAFxNPbm5eMQwDAwMBABNThp2PaCsEAgIBAgIAETOSt76gaCAAFgJy0erRoWUaABYuofr_1ppbFAAUAQABcv_____udTUAAwoAEBGi______-7cDIAAQQTJigPFBwwAAxf_______k5KQbIjRKRxtaAAEKAAETAAgVIv_________-vchHVmRaXwACAwAKJTn__________-v6e3p_Z1YADpn______________6afeDEABQMACMP_____________7v__tTsABQQBAAZN0v________________-6XgAFAQAHWN__________________95Q7NAALX-f___________________-iURAACkxY_____________________FUYAAoDcP___________________6ieVAALFNb_________________-_-kWgALAbT________________n1e6NRQAMef_________________NU2ooAAxD________________01gqWBwADbue_________9L__60vIAEADhS1____________-lA5GQAQSLWz_9n______NctFgEAEAQ4n_b_qKbn-0MuZQcEABEHOTNDTE2SP35gGAIAEwYUICouLikhFgoBABQCCRIXGBYSDQYAFwMGCAgHBAEADg"
+    },
+    {
+      "label": "heartbeat",
+      "print": "0863fe",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median": 0.0,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 1.0,
+            "likeness": 0.0,
+            "regrowth": 0.0,
+            "shape": 0.0,
+            "splits": 0.0
+          }
+        }
+      ],
+      "code": "QA8B1PYAYAABWmrbNi4e3AAx-QAB40gdT49QNREz_AACX0iTJwQX4AwN9l9CBQIFcLUjTx9uBNkFHvsFAWlkFGt3LbIeVPsFAl5hs0FWE9sUob9D-QoBioKYLLQh6RnS_QoBzk4VeUtBlg399woBPHcwaehhOh9i9wECslJ8UBZEIgqH7Fb9AgL4XuB1xzEsFgzLt_sEAttOW2gIJCIUEv-G6wYBVWpKO6YyLAWy-QgCJG3VV8I3wRKZI8r5CQE0V2EyGyrKD5z4KiYDAAECAJYkDgAjEwADdaF-GAAhPD0AAm7Kx1wAAwsuABsINUkTAAFks9qrRg0AAmWEOioAEVEACAYCAAEjhrrGnGQlAAECssO1kgAPDGUACwErgJW5l1YAAiLG8_MyAA49DgAFAgAHQmhtpHAMAAIkmchRAAMaAAoxAAVUnJJ6W0AzPFNrMTuUizEAAwkyGgADcYEACRwABJLV3d7Z19vg39TFYG2Tun8IAAnaiwAIBgkAA_X8_Pz9________3uXd28aAEgAIKeaBAAgTAAIg3f________________vy6MuLNgAGAVuYu2cABwQAAiOp____________7Nr____-9NupZhwAAwRdobmbejEABwYAARNx____________jjay_______2wYxnREZqm7q5m29GCwAIATrF__________-lAwGm_______nxKuvoKm7wrKRc1UxDAAIDWb___________N3AAKR__90bnuctbzi1tHItpZxXVAvKwEABxaA___________3pTsHCAMAAww_ir757NrFq4pjT0AjSgAIFXn____________nVQAHDl6t8_jn0rePVykCBjEACAta9___________4AAIA0SX3v_z5MqXOAACERYACAIytv__________dAAIAjiJ8v_469KRAAMOAAoVdv_______-mWAAkDLK3___vs0HsAAwMACgVH7_____rSmDEAClD_____7cxXAA8uu_____G-ew0ACFjB6______yzBYADyGZ____9s2RLAAHjvzx5f_____20kAADxZ7_____ujAdwAGGf__________-N-ZMwAOCFfn____--zHdAAFpv_________89u3RhgYADiWh_______11Iw7CRVt7v________vz9PTgmx4ADgREv_______-uTApajS_________ff4-_jglwAQBkG2_________vv9_______________8zwASASqS-________________________8IABAIAEBdjwf_____________________XJgADXAASCTiBvez________________uVwADagAUAx5GZHeNrNX________blkAAAglIABQECg4VGBogKjlMW2BbTTkiCAACDCkAFgEUIRkCAAMCAwIBAAUHDQAZAQwSCQAKAgD_AJcwHwAnraQEACb1_MUdACQh____8GwAHQYWAAMOSt______tgAbBShceEgAAkOc_______eNAAaHF2dxadWV7H________xawAZAi-B0uLf5________9X_-ZspABgDN5j_-Pz_______-6nPj-wG4gABcBM6H________-__icmv7_04UtABgkl_________3_9rfG__3HdSgAGBJ5____________6u_-2JRfUA0AFwRPyv____________bQi1ZdkZhfMz15OwATKHnS___________hlUAraMP__-fit4ReUmIAAwUADA07atf_________zG4WGXTf_____MufrrzV6ObPmAANFy59_________8xxHiaB7f___8EsAAEYs_753rdIAA0GEETa________4Z1XVZ72___pIwADkv_uuXQADwMdg_________rZraXQ____mQAE3f_bigARAzGy_________fDr-P__7H0AA4f__cYkABIBKJD______________-elWEWi___0gQAVCzaMwtz8________89zQ6____8gAGBdDfrHg_________P_____mMQAZDTR1uv_____________tfwAbD1uw_P__________97dIABsEUaDZ_f_________qtCYAGwQ7dZ2vs8P2______fPcTIFABoUNFJlanCN1P_____sqXM6ABsDDiAxQFeBu-3747eGUhoAHgIMHDJLXWBROh4GAB0GEhQLACQ_b3t_e2tMGAAhmMDKzcvCrotUAgAeEcv1-fr59ezZt4AzAB062v________7x06NlJwAbR8____________3pxZ14VC0AFwE8sP_____________66tfCqYlhMAAUAiSA9P________________zz48yshFEAEw5Mof____________________3y3b8fABIEIVuq_______________________3ewATBihZn_______________________wQkAEwokTIrh____________________4g4AFAgZOnC____________________kMAAGS51fCwAIAgIAAQIPLVyd9v_______________7s5AAUj3enKlkoACAQFAAIKJU-K4P_____________5ljIABSr___rnvXsrAAcFBgACBh1EfdP____________jjzQABRji____-NihYSsIAAUGBwACAhU6csj__________-OeTgAFLL_______um_k3JdRSEAAwUHAAMOL2W2__________bDfS4ABC-2________9Nm_rp2CVxsAAgMGAAMHI1Sc-_________TCfjAAAwqV__________zu4tjIqns7AAIBAwADAhdBfsf________815tYFwABDm_4___________89u_hxZRQAAMBAAQMLl6Uzf________HJm3Bhgtj_______________vv1aReCAAHAxs_Z5LL________9ODOzOb_________________996vZgwACAojQ2mc2v______________________________--W1aAcACQ0lRnGgx-b____________________________86LZiAAoBDidHaIScvO___________________________eivRgALAQ8nQVhujLz9_________________________eRvAA0BDyU7UmyWz_________________________x_AA8BDCE4UnWo6f_____________________4fAASCBozU4G-____________________2HAAFAMTLVGCuvH_______z4_P___-m2aAMAFQENJEFfeIiRk5OTlpykrK6kiFUSABcBCRUgKC81PEJJUFddYV9TOBEAGgMFBwoOEhgdIycqKycbCAAfAQIEBwkLDAsHAQBHAgMBACUBBAgLCwkGAwAkAwUHBwYEAgAP",
+      "link": "http://localhost:5173/#seed=11&genome=QA8B1PYAYAABWmrbNi4e3AAx-QAB40gdT49QNREz_AACX0iTJwQX4AwN9l9CBQIFcLUjTx9uBNkFHvsFAWlkFGt3LbIeVPsFAl5hs0FWE9sUob9D-QoBioKYLLQh6RnS_QoBzk4VeUtBlg399woBPHcwaehhOh9i9wECslJ8UBZEIgqH7Fb9AgL4XuB1xzEsFgzLt_sEAttOW2gIJCIUEv-G6wYBVWpKO6YyLAWy-QgCJG3VV8I3wRKZI8r5CQE0V2EyGyrKD5z4KiYDAAECAJYkDgAjEwADdaF-GAAhPD0AAm7Kx1wAAwsuABsINUkTAAFks9qrRg0AAmWEOioAEVEACAYCAAEjhrrGnGQlAAECssO1kgAPDGUACwErgJW5l1YAAiLG8_MyAA49DgAFAgAHQmhtpHAMAAIkmchRAAMaAAoxAAVUnJJ6W0AzPFNrMTuUizEAAwkyGgADcYEACRwABJLV3d7Z19vg39TFYG2Tun8IAAnaiwAIBgkAA_X8_Pz9________3uXd28aAEgAIKeaBAAgTAAIg3f________________vy6MuLNgAGAVuYu2cABwQAAiOp____________7Nr____-9NupZhwAAwRdobmbejEABwYAARNx____________jjay_______2wYxnREZqm7q5m29GCwAIATrF__________-lAwGm_______nxKuvoKm7wrKRc1UxDAAIDWb___________N3AAKR__90bnuctbzi1tHItpZxXVAvKwEABxaA___________3pTsHCAMAAww_ir757NrFq4pjT0AjSgAIFXn____________nVQAHDl6t8_jn0rePVykCBjEACAta9___________4AAIA0SX3v_z5MqXOAACERYACAIytv__________dAAIAjiJ8v_469KRAAMOAAoVdv_______-mWAAkDLK3___vs0HsAAwMACgVH7_____rSmDEAClD_____7cxXAA8uu_____G-ew0ACFjB6______yzBYADyGZ____9s2RLAAHjvzx5f_____20kAADxZ7_____ujAdwAGGf__________-N-ZMwAOCFfn____--zHdAAFpv_________89u3RhgYADiWh_______11Iw7CRVt7v________vz9PTgmx4ADgREv_______-uTApajS_________ff4-_jglwAQBkG2_________vv9_______________8zwASASqS-________________________8IABAIAEBdjwf_____________________XJgADXAASCTiBvez________________uVwADagAUAx5GZHeNrNX________blkAAAglIABQECg4VGBogKjlMW2BbTTkiCAACDCkAFgEUIRkCAAMCAwIBAAUHDQAZAQwSCQAKAgD_AJcwHwAnraQEACb1_MUdACQh____8GwAHQYWAAMOSt______tgAbBShceEgAAkOc_______eNAAaHF2dxadWV7H________xawAZAi-B0uLf5________9X_-ZspABgDN5j_-Pz_______-6nPj-wG4gABcBM6H________-__icmv7_04UtABgkl_________3_9rfG__3HdSgAGBJ5____________6u_-2JRfUA0AFwRPyv____________bQi1ZdkZhfMz15OwATKHnS___________hlUAraMP__-fit4ReUmIAAwUADA07atf_________zG4WGXTf_____MufrrzV6ObPmAANFy59_________8xxHiaB7f___8EsAAEYs_753rdIAA0GEETa________4Z1XVZ72___pIwADkv_uuXQADwMdg_________rZraXQ____mQAE3f_bigARAzGy_________fDr-P__7H0AA4f__cYkABIBKJD______________-elWEWi___0gQAVCzaMwtz8________89zQ6____8gAGBdDfrHg_________P_____mMQAZDTR1uv_____________tfwAbD1uw_P__________97dIABsEUaDZ_f_________qtCYAGwQ7dZ2vs8P2______fPcTIFABoUNFJlanCN1P_____sqXM6ABsDDiAxQFeBu-3747eGUhoAHgIMHDJLXWBROh4GAB0GEhQLACQ_b3t_e2tMGAAhmMDKzcvCrotUAgAeEcv1-fr59ezZt4AzAB062v________7x06NlJwAbR8____________3pxZ14VC0AFwE8sP_____________66tfCqYlhMAAUAiSA9P________________zz48yshFEAEw5Mof____________________3y3b8fABIEIVuq_______________________3ewATBihZn_______________________wQkAEwokTIrh____________________4g4AFAgZOnC____________________kMAAGS51fCwAIAgIAAQIPLVyd9v_______________7s5AAUj3enKlkoACAQFAAIKJU-K4P_____________5ljIABSr___rnvXsrAAcFBgACBh1EfdP____________jjzQABRji____-NihYSsIAAUGBwACAhU6csj__________-OeTgAFLL_______um_k3JdRSEAAwUHAAMOL2W2__________bDfS4ABC-2________9Nm_rp2CVxsAAgMGAAMHI1Sc-_________TCfjAAAwqV__________zu4tjIqns7AAIBAwADAhdBfsf________815tYFwABDm_4___________89u_hxZRQAAMBAAQMLl6Uzf________HJm3Bhgtj_______________vv1aReCAAHAxs_Z5LL________9ODOzOb_________________996vZgwACAojQ2mc2v______________________________--W1aAcACQ0lRnGgx-b____________________________86LZiAAoBDidHaIScvO___________________________eivRgALAQ8nQVhujLz9_________________________eRvAA0BDyU7UmyWz_________________________x_AA8BDCE4UnWo6f_____________________4fAASCBozU4G-____________________2HAAFAMTLVGCuvH_______z4_P___-m2aAMAFQENJEFfeIiRk5OTlpykrK6kiFUSABcBCRUgKC81PEJJUFddYV9TOBEAGgMFBwoOEhgdIycqKycbCAAfAQIEBwkLDAsHAQBHAgMBACUBBAgLCwkGAwAkAwUHBwYEAgAP"
+    }
+  ]
+}
