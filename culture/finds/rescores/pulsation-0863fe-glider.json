@@ -1,0 +1,68 @@
+{
+  "name": "pulsation-0863fe-glider",
+  "updated": "2027-01-01T11:44:16+00:00",
+  "objective": {
+    "name": "glider",
+    "version": 3,
+    "size": 192,
+    "warmup": 1000,
+    "steps": 2000,
+    "every": 25
+  },
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "repeats": 1,
+  "genomes": [
+    {
+      "label": "0863fe",
+      "print": "0863fe",
+      "sow": "pattern",
+      "worst": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "median": 0.0,
+      "seeds": [
+        {
+          "seed": 11,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 2.3209876543209877
+          }
+        },
+        {
+          "seed": 22,
+          "fitness": [
+            0.07629321303057032
+          ],
+          "traits": {
+            "bodies": 2.271604938271605,
+            "drift": 3.8816470859903696e-05,
+            "mass_stability": 0.8633070712085462,
+            "shape_stability": 0.9003390139850783,
+            "size": 1178.2175270363136,
+            "span": 0.325,
+            "speed": 0.5611002911566684
+          }
+        },
+        {
+          "seed": 33,
+          "fitness": [
+            0.0
+          ],
+          "traits": {
+            "bodies": 2.111111111111111
+          }
+        }
+      ],
+      "code": "QA8B1PYAYAABWmrbNi4e3AAx-QAB40gdT49QNREz_AACX0iTJwQX4AwN9l9CBQIFcLUjTx9uBNkFHvsFAWlkFGt3LbIeVPsFAl5hs0FWE9sUob9D-QoBioKYLLQh6RnS_QoBzk4VeUtBlg399woBPHcwaehhOh9i9wECslJ8UBZEIgqH7Fb9AgL4XuB1xzEsFgzLt_sEAttOW2gIJCIUEv-G6wYBVWpKO6YyLAWy-QgCJG3VV8I3wRKZI8r5CQE0V2EyGyrKD5z4KiYDAAECAJYkDgAjEwADdaF-GAAhPD0AAm7Kx1wAAwsuABsINUkTAAFks9qrRg0AAmWEOioAEVEACAYCAAEjhrrGnGQlAAECssO1kgAPDGUACwErgJW5l1YAAiLG8_MyAA49DgAFAgAHQmhtpHAMAAIkmchRAAMaAAoxAAVUnJJ6W0AzPFNrMTuUizEAAwkyGgADcYEACRwABJLV3d7Z19vg39TFYG2Tun8IAAnaiwAIBgkAA_X8_Pz9________3uXd28aAEgAIKeaBAAgTAAIg3f________________vy6MuLNgAGAVuYu2cABwQAAiOp____________7Nr____-9NupZhwAAwRdobmbejEABwYAARNx____________jjay_______2wYxnREZqm7q5m29GCwAIATrF__________-lAwGm_______nxKuvoKm7wrKRc1UxDAAIDWb___________N3AAKR__90bnuctbzi1tHItpZxXVAvKwEABxaA___________3pTsHCAMAAww_ir757NrFq4pjT0AjSgAIFXn____________nVQAHDl6t8_jn0rePVykCBjEACAta9___________4AAIA0SX3v_z5MqXOAACERYACAIytv__________dAAIAjiJ8v_469KRAAMOAAoVdv_______-mWAAkDLK3___vs0HsAAwMACgVH7_____rSmDEAClD_____7cxXAA8uu_____G-ew0ACFjB6______yzBYADyGZ____9s2RLAAHjvzx5f_____20kAADxZ7_____ujAdwAGGf__________-N-ZMwAOCFfn____--zHdAAFpv_________89u3RhgYADiWh_______11Iw7CRVt7v________vz9PTgmx4ADgREv_______-uTApajS_________ff4-_jglwAQBkG2_________vv9_______________8zwASASqS-________________________8IABAIAEBdjwf_____________________XJgADXAASCTiBvez________________uVwADagAUAx5GZHeNrNX________blkAAAglIABQECg4VGBogKjlMW2BbTTkiCAACDCkAFgEUIRkCAAMCAwIBAAUHDQAZAQwSCQAKAgD_AJcwHwAnraQEACb1_MUdACQh____8GwAHQYWAAMOSt______tgAbBShceEgAAkOc_______eNAAaHF2dxadWV7H________xawAZAi-B0uLf5________9X_-ZspABgDN5j_-Pz_______-6nPj-wG4gABcBM6H________-__icmv7_04UtABgkl_________3_9rfG__3HdSgAGBJ5____________6u_-2JRfUA0AFwRPyv____________bQi1ZdkZhfMz15OwATKHnS___________hlUAraMP__-fit4ReUmIAAwUADA07atf_________zG4WGXTf_____MufrrzV6ObPmAANFy59_________8xxHiaB7f___8EsAAEYs_753rdIAA0GEETa________4Z1XVZ72___pIwADkv_uuXQADwMdg_________rZraXQ____mQAE3f_bigARAzGy_________fDr-P__7H0AA4f__cYkABIBKJD______________-elWEWi___0gQAVCzaMwtz8________89zQ6____8gAGBdDfrHg_________P_____mMQAZDTR1uv_____________tfwAbD1uw_P__________97dIABsEUaDZ_f_________qtCYAGwQ7dZ2vs8P2______fPcTIFABoUNFJlanCN1P_____sqXM6ABsDDiAxQFeBu-3747eGUhoAHgIMHDJLXWBROh4GAB0GEhQLACQ_b3t_e2tMGAAhmMDKzcvCrotUAgAeEcv1-fr59ezZt4AzAB062v________7x06NlJwAbR8____________3pxZ14VC0AFwE8sP_____________66tfCqYlhMAAUAiSA9P________________zz48yshFEAEw5Mof____________________3y3b8fABIEIVuq_______________________3ewATBihZn_______________________wQkAEwokTIrh____________________4g4AFAgZOnC____________________kMAAGS51fCwAIAgIAAQIPLVyd9v_______________7s5AAUj3enKlkoACAQFAAIKJU-K4P_____________5ljIABSr___rnvXsrAAcFBgACBh1EfdP____________jjzQABRji____-NihYSsIAAUGBwACAhU6csj__________-OeTgAFLL_______um_k3JdRSEAAwUHAAMOL2W2__________bDfS4ABC-2________9Nm_rp2CVxsAAgMGAAMHI1Sc-_________TCfjAAAwqV__________zu4tjIqns7AAIBAwADAhdBfsf________815tYFwABDm_4___________89u_hxZRQAAMBAAQMLl6Uzf________HJm3Bhgtj_______________vv1aReCAAHAxs_Z5LL________9ODOzOb_________________996vZgwACAojQ2mc2v______________________________--W1aAcACQ0lRnGgx-b____________________________86LZiAAoBDidHaIScvO___________________________eivRgALAQ8nQVhujLz9_________________________eRvAA0BDyU7UmyWz_________________________x_AA8BDCE4UnWo6f_____________________4fAASCBozU4G-____________________2HAAFAMTLVGCuvH_______z4_P___-m2aAMAFQENJEFfeIiRk5OTlpykrK6kiFUSABcBCRUgKC81PEJJUFddYV9TOBEAGgMFBwoOEhgdIycqKycbCAAfAQIEBwkLDAsHAQBHAgMBACUBBAgLCwkGAwAkAwUHBwYEAgAP",
+      "link": "http://localhost:5173/#seed=11&genome=QA8B1PYAYAABWmrbNi4e3AAx-QAB40gdT49QNREz_AACX0iTJwQX4AwN9l9CBQIFcLUjTx9uBNkFHvsFAWlkFGt3LbIeVPsFAl5hs0FWE9sUob9D-QoBioKYLLQh6RnS_QoBzk4VeUtBlg399woBPHcwaehhOh9i9wECslJ8UBZEIgqH7Fb9AgL4XuB1xzEsFgzLt_sEAttOW2gIJCIUEv-G6wYBVWpKO6YyLAWy-QgCJG3VV8I3wRKZI8r5CQE0V2EyGyrKD5z4KiYDAAECAJYkDgAjEwADdaF-GAAhPD0AAm7Kx1wAAwsuABsINUkTAAFks9qrRg0AAmWEOioAEVEACAYCAAEjhrrGnGQlAAECssO1kgAPDGUACwErgJW5l1YAAiLG8_MyAA49DgAFAgAHQmhtpHAMAAIkmchRAAMaAAoxAAVUnJJ6W0AzPFNrMTuUizEAAwkyGgADcYEACRwABJLV3d7Z19vg39TFYG2Tun8IAAnaiwAIBgkAA_X8_Pz9________3uXd28aAEgAIKeaBAAgTAAIg3f________________vy6MuLNgAGAVuYu2cABwQAAiOp____________7Nr____-9NupZhwAAwRdobmbejEABwYAARNx____________jjay_______2wYxnREZqm7q5m29GCwAIATrF__________-lAwGm_______nxKuvoKm7wrKRc1UxDAAIDWb___________N3AAKR__90bnuctbzi1tHItpZxXVAvKwEABxaA___________3pTsHCAMAAww_ir757NrFq4pjT0AjSgAIFXn____________nVQAHDl6t8_jn0rePVykCBjEACAta9___________4AAIA0SX3v_z5MqXOAACERYACAIytv__________dAAIAjiJ8v_469KRAAMOAAoVdv_______-mWAAkDLK3___vs0HsAAwMACgVH7_____rSmDEAClD_____7cxXAA8uu_____G-ew0ACFjB6______yzBYADyGZ____9s2RLAAHjvzx5f_____20kAADxZ7_____ujAdwAGGf__________-N-ZMwAOCFfn____--zHdAAFpv_________89u3RhgYADiWh_______11Iw7CRVt7v________vz9PTgmx4ADgREv_______-uTApajS_________ff4-_jglwAQBkG2_________vv9_______________8zwASASqS-________________________8IABAIAEBdjwf_____________________XJgADXAASCTiBvez________________uVwADagAUAx5GZHeNrNX________blkAAAglIABQECg4VGBogKjlMW2BbTTkiCAACDCkAFgEUIRkCAAMCAwIBAAUHDQAZAQwSCQAKAgD_AJcwHwAnraQEACb1_MUdACQh____8GwAHQYWAAMOSt______tgAbBShceEgAAkOc_______eNAAaHF2dxadWV7H________xawAZAi-B0uLf5________9X_-ZspABgDN5j_-Pz_______-6nPj-wG4gABcBM6H________-__icmv7_04UtABgkl_________3_9rfG__3HdSgAGBJ5____________6u_-2JRfUA0AFwRPyv____________bQi1ZdkZhfMz15OwATKHnS___________hlUAraMP__-fit4ReUmIAAwUADA07atf_________zG4WGXTf_____MufrrzV6ObPmAANFy59_________8xxHiaB7f___8EsAAEYs_753rdIAA0GEETa________4Z1XVZ72___pIwADkv_uuXQADwMdg_________rZraXQ____mQAE3f_bigARAzGy_________fDr-P__7H0AA4f__cYkABIBKJD______________-elWEWi___0gQAVCzaMwtz8________89zQ6____8gAGBdDfrHg_________P_____mMQAZDTR1uv_____________tfwAbD1uw_P__________97dIABsEUaDZ_f_________qtCYAGwQ7dZ2vs8P2______fPcTIFABoUNFJlanCN1P_____sqXM6ABsDDiAxQFeBu-3747eGUhoAHgIMHDJLXWBROh4GAB0GEhQLACQ_b3t_e2tMGAAhmMDKzcvCrotUAgAeEcv1-fr59ezZt4AzAB062v________7x06NlJwAbR8____________3pxZ14VC0AFwE8sP_____________66tfCqYlhMAAUAiSA9P________________zz48yshFEAEw5Mof____________________3y3b8fABIEIVuq_______________________3ewATBihZn_______________________wQkAEwokTIrh____________________4g4AFAgZOnC____________________kMAAGS51fCwAIAgIAAQIPLVyd9v_______________7s5AAUj3enKlkoACAQFAAIKJU-K4P_____________5ljIABSr___rnvXsrAAcFBgACBh1EfdP____________jjzQABRji____-NihYSsIAAUGBwACAhU6csj__________-OeTgAFLL_______um_k3JdRSEAAwUHAAMOL2W2__________bDfS4ABC-2________9Nm_rp2CVxsAAgMGAAMHI1Sc-_________TCfjAAAwqV__________zu4tjIqns7AAIBAwADAhdBfsf________815tYFwABDm_4___________89u_hxZRQAAMBAAQMLl6Uzf________HJm3Bhgtj_______________vv1aReCAAHAxs_Z5LL________9ODOzOb_________________996vZgwACAojQ2mc2v______________________________--W1aAcACQ0lRnGgx-b____________________________86LZiAAoBDidHaIScvO___________________________eivRgALAQ8nQVhujLz9_________________________eRvAA0BDyU7UmyWz_________________________x_AA8BDCE4UnWo6f_____________________4fAASCBozU4G-____________________2HAAFAMTLVGCuvH_______z4_P___-m2aAMAFQENJEFfeIiRk5OTlpykrK6kiFUSABcBCRUgKC81PEJJUFddYV9TOBEAGgMFBwoOEhgdIycqKycbCAAfAQIEBwkLDAsHAQBHAgMBACUBBAgLCwkGAwAkAwUHBwYEAgAP"
+    }
+  ]
+}

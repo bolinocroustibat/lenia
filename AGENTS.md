@@ -473,11 +473,13 @@ best genomes of its generations (5, each code once), for `rescore`.
   where Colony itself scores 0 to 1.5: its slow splits come and go with
   rounding. Not yet looked at in the piece.
 - First pulsation run, from Menagerie's limus (`finds/limus-pulsation-1.json`,
-  stopped at generation 128 of 200; `resume limus-pulsation-1` on the
-  machine that holds runs/): by generation 17 a limus swings its mass by
-  14 % on a 200-step cycle, regular to 0.99 (score 0.63, the limus 0.002);
-  nothing beat it since (0.35 to 0.51 a generation).
-  Not yet looked at in the piece.
+  200 generations, ~55 s each): by generation 17 a limus (0863fe) swings
+  its mass by 14 % on a 200-step cycle, regular to 0.99 (score 0.63, the
+  limus 0.002); nothing beat it after. Scored again on seeds 11 to 66,
+  its 5 leaders hold 0.59 to 0.63 on every seed
+  (`finds/rescores/limus-pulsation-1-menagerie-2-pulsation.json`). Seen
+  in the piece (2027-01-01): liked; it swims too (0.56 cells a step on
+  seed 22, `finds/rescores/pulsation-0863fe-glider.json`).
 - Every find must be checked in the piece (its link, seeds 11, 22, 33, 4000
   steps) before it gets a name: the two physics drift apart.
 

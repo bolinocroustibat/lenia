@@ -7,9 +7,10 @@ measured and `rescore` built; a generation timed (Flow 142 s, classic 48
 to 52 s); gliders dropped as the goal (2026-12-31: speed does not make a
 find interesting) for division and pulsation, both objectives built and
 calibrated (see AGENTS.md), a first run of each (division done,
-pulsation stopped at generation 128), their finds not yet looked at in the
-piece; classic Lenia (below, "Classic creatures") built
-(2026-12-31), no campaign yet. The piece's side is done: Flow and classic
+pulsation done: its find 0863fe, seen and liked), the division find 0f0c24
+opened in the piece, not yet judged; classic Lenia (below, "Classic creatures") built
+(2026-12-31), no campaign yet; division with several kinds of matter
+to search (below). The piece's side is done: Flow and classic
 rules are genome codes (see below).
 
 ## Intent
@@ -194,6 +195,32 @@ their patterns (`--from menagerie/2`, a limus, and `menagerie/3`, a gyrans;
 worlds.json; a limus keeps its mass over 300 steps), then from random 2-
 and 3-kind rules sown with noise. Its creatures run at zoom 0.7 in the
 piece and zoom 1 in culture, as a link opens them.
+
+## Division with several kinds of matter: to do
+
+The first division run started from Colony, one kind of matter, and a run
+keeps its start's count: its finds have one kind. The pulsation find
+(0863fe, from a limus) has Menagerie's three. Searches to run for
+division with 2 to 4 kinds, each with its catch:
+- From Menagerie's creatures (3 kinds, classic; `--from menagerie/2`, a
+  limus, or `/3`, a gyrans, `--objective division`; the rule alone, sown
+  with noise, dies within 20 steps). All of them scored 0 at calibration:
+  the search must find a first split from nothing, which may take long
+  (about 1 min a generation). The one to try first.
+- From random classic rules with 2 or 3 kinds (`random --classic --matter
+  n`, sown with noise): most of them die or flood (from noise, 2 and 4 of
+  48 lived with 2 and 3 kinds), so many candidates score 0.
+- From Flow worlds (2 to 4 kinds): matter is conserved, so halves cannot
+  grow back to their parent's mass, and the division objective rates Flow
+  splits 0 to 0.5 (Necklaces up to 1.5). Tandems divides, into smaller
+  halves. Needs a variant of the objective that does not ask halves to
+  grow back (likeness and shape only, or halves that grow back by
+  gathering the spread-out matter around them).
+
+The pulsation find swims too (0.56 cells a step on seed 22, by the glider
+objective, which loses its track on seeds 11 and 33: it reads about 2
+bodies). Whether its pulse drives its swim (its speed read against the
+cycle's phase) is to measure.
 
 ## Cost and risks
 
