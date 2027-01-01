@@ -48,14 +48,35 @@ def evaluate(
     model: Model = FLOW,
     sow: str = "pattern",
 ) -> list[Score]:
-    """Each genome's score: its worst over the seeds, all worlds in one batch."""
+    """Each genome's score: its worst over the seeds, all worlds in one batch.
+    Its descriptors add `seed_mean`, the mean over the seeds, which breaks
+    ties (see `ranks`)."""
     worlds = [(genome, seed) for genome in genomes for seed in seeds]
     scores = score_worlds(worlds, objective, device, model, sow)
     per_genome = []
     for g in range(len(genomes)):
         mine = scores[g * len(seeds) : (g + 1) * len(seeds)]
-        per_genome.append(min(mine, key=lambda score: score.fitness))
+        worst = min(mine, key=lambda score: score.fitness)
+        mean = float(np.mean([score.fitness for score in mine]))
+        per_genome.append(Score(worst.fitness, {**worst.descriptors, "seed_mean": mean}))
     return per_genome
+
+
+def rank_key(score: Score) -> tuple[float, float]:
+    """How candidates are ordered: by their worst seed, then, among equals
+    (most often all at 0, before any candidate succeeds on every seed), by
+    their mean over the seeds, so a search still follows what works on one."""
+    return score.fitness, score.descriptors.get("seed_mean", score.fitness)
+
+
+def ranks(scores: Sequence[Score]) -> list[int]:
+    """Each score's place, 0 the best, for the optimizer (CMA-ES only uses
+    the order of the values it is told)."""
+    order = sorted(range(len(scores)), key=lambda i: rank_key(scores[i]), reverse=True)
+    places = [0] * len(scores)
+    for place, index in enumerate(order):
+        places[index] = place
+    return places
 
 
 def score_worlds(
@@ -153,8 +174,8 @@ class Run:
         scores = evaluate(
             genomes, self.objective, self.config.seeds, device, model, self.config.sow or "pattern"
         )
-        optimizer.tell([(v, -s.fitness) for v, s in zip(snapped, scores, strict=True)])
-        best = max(range(len(scores)), key=lambda i: scores[i].fitness)
+        optimizer.tell(list(zip(snapped, ranks(scores), strict=True)))
+        best = max(range(len(scores)), key=lambda i: rank_key(scores[i]))
         if scores[best].fitness > state.best_fitness:
             state.best_fitness = scores[best].fitness
             state.best_code = model.encode(genomes[best])

@@ -46,6 +46,17 @@ def test_no_split_without_halves_that_last():
     assert Division().score(crumbs).fitness == 0
 
 
+def test_grains_around_a_bigger_body_are_no_parents():
+    """A glider's grains split and grow back, but they are specks beside it."""
+    grain = [sample(body(1600, 100, 100), body(40, 100, 130))] * 3
+    grain.append(sample(body(1600, 100, 100), body(20, 100, 126), body(19, 100, 134)))
+    for grown in np.linspace(22, 40, 10):
+        grain.append(sample(body(1600, 100, 100), body(grown, 100, 120), body(grown, 100, 140)))
+    assert Division().score(grain).fitness == 0
+    alone = [sample(*b.bodies[1:]) for b in grain]  # the same grains, alone
+    assert Division().score(alone).descriptors["splits"] == 1
+
+
 def test_a_flood_scores_nothing():
     readings = [sample(body(200, 50, 50))] * 3
     readings.append(Sample(5000, 0.5, (body(200, 50, 50),)))

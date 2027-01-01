@@ -11,6 +11,9 @@ Flow matter is conserved, so its halves cannot grow back: Flow splits
 score a quarter at best.
 A world that floods or dies out scores 0.
 
+A parent must weigh at least a quarter of the heaviest body of its
+reading, so that specks shed by a bigger creature are not cells.
+
 Measured on the references (2026-12-31, 192², seeds 11, 22, 33, 3000
 steps): Colony split 1 to 4 times, its halves alike to 0.75 to 0.99; the
 classic gliders and Menagerie's creatures never.
@@ -26,6 +29,11 @@ from .glider import MAX_COVERED
 
 MIN_PARENT = 20.0
 """Bodies lighter than this do not count as parents."""
+PARENT_SHARE = 0.25
+"""Nor do bodies lighter than this share of the heaviest body of their
+reading (version 2): the grains that flicker around a glider, which split
+and merge again, scored version 1's splits (a run from Heartbeat found a
+glider of mass 1600 whose grains of 20 to 70 "split" 60 times)."""
 LIKENESS = 0.5
 """The lighter half must weigh at least this share of the heavier."""
 SHARE = (0.75, 2.0)
@@ -63,7 +71,7 @@ def _likeness(a: float, b: float) -> float:
 @dataclass
 class Division:
     name: str = "division"
-    version: int = 1
+    version: int = 2
     """Raise it whenever the score changes."""
     size: int = 192
     warmup: int = 0
@@ -79,8 +87,9 @@ class Division:
         found = []
         for t in range(len(samples) - 1 - HOLD):
             after = samples[t + 1]
-            for parent in samples[t].bodies:
-                if parent.mass < MIN_PARENT:
+            bodies = samples[t].bodies
+            for parent in bodies:
+                if parent.mass < max(MIN_PARENT, PARENT_SHARE * bodies[0].mass):
                     continue
                 reach = _near(parent, self.size)
                 near = [b for b in after.bodies if distance(parent, b, self.size) < reach]
