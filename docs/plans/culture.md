@@ -7,8 +7,8 @@ measured and `rescore` built; a generation timed (Flow 142 s, classic 48
 to 52 s); gliders dropped as the goal (2026-12-31: speed does not make a
 find interesting) for division and pulsation, both objectives built and
 calibrated (see AGENTS.md), a first run of each (division done,
-pulsation done: its find 0863fe, seen and liked), the division find 0f0c24
-opened in the piece, not yet judged; classic Lenia (below, "Classic creatures") built
+pulsation done), their finds curated on 2027-01-01 (Proliferation, 0f0c24,
+and Heartbeat, 0863fe); classic Lenia (below, "Classic creatures") built
 (2026-12-31), no campaign yet; division with several kinds of matter
 to search (below). The piece's side is done: Flow and classic
 rules are genome codes (see below).

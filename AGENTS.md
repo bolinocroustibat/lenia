@@ -110,6 +110,10 @@ when a world loads, and the renderer never knows which one runs.
 - Aquarium swarm and replicator (three channels, 15 kernels) were curated
   until 2026-12-31, then dropped for Menagerie, livelier. "Aquarium" is not
   a species: it is the word at the head of Chan's 233.json.
+- Two curated classic worlds are culture's finds (see Culture): Proliferation
+  (from Colony) and Heartbeat (from Menagerie's limus). Their `species`
+  ("Found #94 (culture)", "limus (culture)") keeps "d’après Bert Chan" on
+  their cartel: rule and pattern start from his.
 - Curated classic worlds are named after their creature (Hydrogeminium natans,
   Catenopteryx increscens…, its `species` in worlds.json; the cartel shows
   their genome's print, like any other, and ends with "d’après Bert Chan";
@@ -471,7 +475,10 @@ best genomes of its generations (5, each code once), for `rescore`.
   on its worst seed (score 25.5); its 5 leaders, scored again on seeds 11
   to 66, keep 14.5 to 21.6 on their worst seed (0f0c24 the steadiest),
   where Colony itself scores 0 to 1.5: its slow splits come and go with
-  rounding. Not yet looked at in the piece.
+  rounding. Curated on 2027-01-01 as Proliferation (`proliferation`): in
+  the piece (~124 000 cells, seeds 11, 22, 33) its cells divide on and on,
+  5 bodies to about 115 and 19 % of the cells by 4000 steps, so it floods
+  and is sown again after ~5000 steps (~30 s).
 - First pulsation run, from Menagerie's limus (`finds/limus-pulsation-1.json`,
   200 generations, ~55 s each): by generation 17 a limus (0863fe) swings
   its mass by 14 % on a 200-step cycle, regular to 0.99 (score 0.63, the
@@ -479,7 +486,10 @@ best genomes of its generations (5, each code once), for `rescore`.
   its 5 leaders hold 0.59 to 0.63 on every seed
   (`finds/rescores/limus-pulsation-1-menagerie-2-pulsation.json`). Seen
   in the piece (2027-01-01): liked; it swims too (0.56 cells a step on
-  seed 22, `finds/rescores/pulsation-0863fe-glider.json`).
+  seed 22, `finds/rescores/pulsation-0863fe-glider.json`). Curated as
+  Heartbeat (`heartbeat`, one copy, zoom 1, exposure 1, as its link shows
+  it): in the piece (seeds 11, 22, 33) its mass held 1150 to 1440 for
+  4000 steps.
 - Every find must be checked in the piece (its link, seeds 11, 22, 33, 4000
   steps) before it gets a name: the two physics drift apart.
 
