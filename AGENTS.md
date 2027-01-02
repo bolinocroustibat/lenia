@@ -278,7 +278,7 @@ mode (0) with the subtractive ink mode (1).
 
 ## Page and sharing
 
-`index.html` holds the title ("lenia · adrien carpentier", as on the
+`index.html` holds the Google tag (`GTM-5G27B5XR`, analytics), the title ("lenia · adrien carpentier", as on the
 author's other sites), description, canonical URL
 (https://lenia.adriencarpentier.com/) and Open Graph tags. [public/](public/):
 `favicon.svg` (a soft creature in the Lagoon colors: a body of matter 1, a
